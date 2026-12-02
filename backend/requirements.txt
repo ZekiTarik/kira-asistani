@@ -1,1 +1,2 @@
 fastapi[standard]==0.165.0
+pdfplumber==0.11.11
