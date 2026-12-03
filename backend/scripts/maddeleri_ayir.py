@@ -1,5 +1,7 @@
 """
 TBK metnini maddelere ayırır ve kira hükümlerini (madde 299-356) JSON dosyasına kaydeder.
+Her madde için başlık hiyerarşisini de çıkarır, örneğin:
+  "Genel olarak" → ["Kiracının borçları", "Kira bedelini ... ödeme borcu", "Genel olarak"]
 Kullanım (backend klasöründeyken):  python scripts/maddeleri_ayir.py
 """
 import json
@@ -17,31 +19,32 @@ SON_MADDE = 356
 KONUT_ILK_MADDE = 339
 
 # "MADDE 299- Kira sözleşmesi..." satırlarını yakalar.
-# (\d+) → madde numarası, (.*) → aynı satırdaki metnin devamı.
 MADDE_KALIBI = re.compile(r"^MADDE\s+(\d+)\s*[-–]\s*(.*)$")
 
-# "A. Tanımı", "II. Kiraya verenin borçları", "1. Genel olarak" gibi sıralı başlıklar.
-# İlk parantez → "A" / "II" / "1", ikinci parantez → başlığın kendisi.
+# "A. Tanımı", "II. Kiraya verenin borçları", "1. Genel olarak", "a. ..." gibi sıralı başlıklar.
+# İlk parantez → işaret ("A", "II", "1", "a"), ikinci parantez → başlığın kendisi.
 SIRALI_BASLIK_KALIBI = re.compile(r"^([A-ZÇĞİÖŞÜ]|[IVXL]+|\d+|[a-zçğıöşü])\.\s+(.+)$")
+
+# Roma rakamları: I, II, III, IV, V, VI...
+ROMA_RAKAMI_KALIBI = re.compile(r"^[IVX]+$")
 
 
 def baslik_mi(satir, onceki_satir):
     """Bir satırın madde metni mi yoksa başlık mı olduğunu tahmin eder."""
-    if len(satir) > 80:  # Başlıklar kısadır.
+    if len(satir) > 80:
         return False
-    if SIRALI_BASLIK_KALIBI.match(satir):  # "A. Tanımı"
+    if SIRALI_BASLIK_KALIBI.match(satir):
         return True
-    if satir.isupper():  # "DÖRDÜNCÜ BÖLÜM", "BİRİNCİ AYIRIM"
+    if satir.isupper():
         return True
     if onceki_satir is not None and onceki_satir.isupper():
-        return True  # "Kira Sözleşmesi" → büyük harfli bölüm satırının altındaki ad
+        return True
     return False
 
 
 def sondaki_basliklari_ayir(govde):
     """Gövdenin sonundaki başlık satırlarını keser. Bunlar BİR SONRAKİ maddeye aittir."""
     basliklar = []
-    # len(govde) > 1 → "MADDE n-" satırındaki ilk metin satırına asla dokunma.
     while len(govde) > 1:
         if baslik_mi(govde[-1], govde[-2]):
             basliklar.insert(0, govde.pop())
@@ -55,20 +58,62 @@ def paragraflari_birlestir(satirlar):
     paragraflar = []
     for satir in satirlar:
         if paragraflar and not paragraflar[-1].endswith((".", ":")):
-            paragraflar[-1] += " " + satir  # Cümle bitmemiş → önceki satıra ekle.
+            paragraflar[-1] += " " + satir
         else:
-            paragraflar.append(satir)  # Cümle bitmiş → yeni paragraf (fıkra).
+            paragraflar.append(satir)
     return "\n".join(paragraflar)
 
 
-def baslik_metni(basliklar):
-    """Başlık satırlarından maddenin kendi başlığını alır: "A. Tanımı" → "Tanımı"."""
-    for satir in reversed(basliklar):
+def baslik_temizle(metin):
+    """Sondaki dipnot rakamını siler (ek güvence; dipnotlar zaten PDF aşamasında ayıklanıyor)."""
+    return re.sub(r"\d+$", "", metin).strip()
+
+
+def seviye_bul(isaret, onceki_seviye):
+    """
+    Başlığın hiyerarşideki seviyesini başındaki işarete göre bulur:
+      A, B, C, Ç... → 1     I, II, III, IV... → 2
+      1, 2, 3...    → 3     a, b, c...        → 4
+    "I" hem harf (H'den sonra) hem Roma rakamı olabilir. Roma rakamı "I" her zaman
+    harfli bir başlığın İLK alt başlığıdır, yani hemen onun arkasından gelir.
+    """
+    if isaret.isdigit():
+        return 3
+    if isaret.islower():
+        return 4
+    if isaret == "I":
+        return 2 if onceki_seviye == 1 else 1
+    if ROMA_RAKAMI_KALIBI.match(isaret):
+        return 2
+    return 1
+
+
+def hiyerarsiyi_guncelle(hiyerarsi, baslik_satirlari):
+    """
+    Bir maddenin önündeki başlık satırlarını okuyup hiyerarşi sözlüğünü günceller.
+    Sıralı başlık bulduysa True, hiç bulamadıysa False döndürür.
+    """
+    baslik_bulundu = False
+    onceki_seviye = None
+    for satir in baslik_satirlari:
+        if satir.isupper():
+            # "DÖRDÜNCÜ BÖLÜM", "BİRİNCİ AYIRIM" → yeni bölüm, numaralandırma baştan başlar.
+            hiyerarsi.clear()
+            onceki_seviye = None
+            continue
         eslesme = SIRALI_BASLIK_KALIBI.match(satir)
-        if eslesme:
-                        # Sondaki dipnot rakamını sil: "Kiracının güvence vermesi2" → "Kiracının güvence vermesi"
-            return re.sub(r"\d+$", "", eslesme.group(2)).strip()
-    return ""
+        if not eslesme:
+            continue  # "Kira Sözleşmesi" gibi bölüm adlarını hiyerarşiye katmıyoruz.
+
+        seviye = seviye_bul(eslesme.group(1), onceki_seviye)
+        hiyerarsi[seviye] = baslik_temizle(eslesme.group(2))
+        # Bu seviyeden daha derindeki eski başlıkları sil: yeni bir dala geçtik.
+        for derin_seviye in [s for s in hiyerarsi if s > seviye]:
+            del hiyerarsi[derin_seviye]
+
+        onceki_seviye = seviye
+        baslik_bulundu = True
+    return baslik_bulundu
 
 
 def main():
@@ -86,8 +131,9 @@ def main():
         if eslesme:
             baslangiclar.append((i, int(eslesme.group(1)), eslesme.group(2)))
 
-    # 3) Her maddenin metni, bir sonraki "MADDE" satırına kadar olan satırlardır.
+    # 3) Maddeleri sırayla işle; başlık hiyerarşisini ilerledikçe güncelle.
     maddeler = {}
+    hiyerarsi = {}
     bu_maddenin_basliklari = []
     for k, (satir_no, madde_no, ilk_satir) in enumerate(baslangiclar):
         if k + 1 < len(baslangiclar):
@@ -97,51 +143,52 @@ def main():
         govde = [ilk_satir] + satirlar[satir_no + 1 : bitis]
         govde, sonraki_maddenin_basliklari = sondaki_basliklari_ayir(govde)
 
+        baslik_bulundu = hiyerarsiyi_guncelle(hiyerarsi, bu_maddenin_basliklari)
+        baslik_yolu = [hiyerarsi[s] for s in sorted(hiyerarsi)]
+
         if madde_no in maddeler:
             print(f"UYARI: MADDE {madde_no} birden fazla kez bulundu, ilki kullanıldı.")
         else:
             maddeler[madde_no] = {
-                "madde_no": madde_no,
-                "baslik": baslik_metni(bu_maddenin_basliklari),
+                "baslik_bulundu": baslik_bulundu,
+                "baslik_yolu": baslik_yolu,
                 "metin": paragraflari_birlestir(govde),
             }
         bu_maddenin_basliklari = sonraki_maddenin_basliklari
 
-    # 4) Sadece kira maddelerini al ve eksik olan var mı kontrol et.
+    # 4) Sadece kira maddelerini al ve kontrol et.
     kira_maddeleri = []
     for no in range(ILK_MADDE, SON_MADDE + 1):
         if no not in maddeler:
             print(f"HATA: MADDE {no} bulunamadı!")
             continue
         madde = maddeler[no]
+        if not madde["baslik_bulundu"]:
+            print(f"UYARI: MADDE {no} için başlık bulunamadı.")
         if no >= KONUT_ILK_MADDE:
             bolum = "Konut ve çatılı işyeri kiraları"
         else:
             bolum = "Genel hükümler"
         kira_maddeleri.append({
             "madde_no": no,
-            "baslik": madde["baslik"],
+            "baslik": madde["baslik_yolu"][-1] if madde["baslik_yolu"] else "",
+            "baslik_yolu": madde["baslik_yolu"],
             "bolum": bolum,
             "metin": madde["metin"],
         })
-        if not madde["baslik"]:
-            print(f"UYARI: MADDE {no} için başlık bulunamadı.")
 
-    # 5) JSON olarak kaydet. ensure_ascii=False → Türkçe karakterler olduğu gibi yazılsın.
+    # 5) JSON olarak kaydet.
     JSON_YOLU.write_text(
         json.dumps(kira_maddeleri, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # 6) Kontrol raporu
+    # 6) Kontrol raporu: her maddenin başlık yolunu yazdır.
     print(f"Kanunda bulunan toplam madde sayısı: {len(maddeler)}")
     print(f"Kaydedilen kira maddesi: {len(kira_maddeleri)} / {SON_MADDE - ILK_MADDE + 1}")
     print(f"Dosya: {JSON_YOLU}")
-    for ornek_no in (299, 342):
-        for madde in kira_maddeleri:
-            if madde["madde_no"] == ornek_no:
-                print("-" * 60)
-                print(f"MADDE {ornek_no} | {madde['baslik']} | {madde['bolum']}")
-                print(madde["metin"])
+    print("-" * 60)
+    for madde in kira_maddeleri:
+        print(f"{madde['madde_no']} | {' > '.join(madde['baslik_yolu'])}")
 
 
 if __name__ == "__main__":
