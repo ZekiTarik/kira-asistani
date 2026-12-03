@@ -1,0 +1,3 @@
+# Sadece yerel deneyler için. Canlı sunucuya kurulmaz.
+-r requirements.txt
+sentence-transformers==6.3.0
