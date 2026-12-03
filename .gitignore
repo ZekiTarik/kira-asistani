@@ -17,3 +17,7 @@ Thumbs.db
 
 # Ham veri dosyaları (kaynaktan tekrar indirilebilir)
 backend/data/raw/
+
+
+# API'den alınan vektörlerin önbelleği (tekrar üretilebilir)
+backend/data/onbellek/

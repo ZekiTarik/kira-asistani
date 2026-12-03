@@ -30,3 +30,35 @@
   Üretim için API tabanlı embedding değerlendirilecek.
 
 **Sonraki adım:** Sözleşme cümlesini aramadan önce LLM ile hukuki terimlere çevirmek.
+
+## Deney 2 — Gemini embedding modelleri (3 Aralık 2026)
+
+**Soru:** API tabanlı embedding modelleri, yerel modellere göre nasıl?
+
+**Ayarlar:** 768 boyutlu vektörler. gemini-embedding-001 için RETRIEVAL_QUERY / RETRIEVAL_DOCUMENT
+görev tipi, gemini-embedding-2 için `task: search result | query:` ve `title: ... | text:` biçimi.
+
+| Model                        | Parçalama | İsabet@1  | İsabet@5  |
+| ---------------------------- | --------- | --------- | --------- |
+| bge-m3 (Deney 1'in en iyisi) | fıkra     | 7/23      | 17/23     |
+| gemini-embedding-001         | madde     | 16/23     | 21/23     |
+| gemini-embedding-001         | fıkra     | 18/23     | 22/23     |
+| **gemini-embedding-2**       | madde     | **18/23** | **23/23** |
+| **gemini-embedding-2**       | fıkra     | **18/23** | **23/23** |
+
+**Bulgular:**
+
+- gemini-embedding-2, yerel modellerin bulamadığı dil uçurumu vakalarını da çözdü
+  ("peşin istenir" ↔ "muaccel", "boyatmak" ↔ "eskime").
+- Model sunucusu Google'da çalıştığı için canlı ortamdaki bellek sorunu da ortadan kalkıyor.
+
+**Kararlar:**
+
+- Embedding modeli olarak gemini-embedding-2 seçildi.
+- LLM ile sorgu yeniden yazma adımı şimdilik eklenmedi; ölçümler ihtiyaç göstermiyor.
+
+**Kısıtlar:**
+
+- %100 isabet, test setinin artık modelleri ayırt edemediğini gösteriyor (tavan etkisi).
+- Test cümleleri kısa ve tek konulu; gerçek sözleşme maddeleri daha uzun ve karmaşık.
+  Daha büyük ve gerçekçi bir test seti hazırlanacak.
