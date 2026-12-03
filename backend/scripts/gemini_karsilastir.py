@@ -10,7 +10,10 @@ from google.genai import types
 
 BACKEND_KLASORU = Path(__file__).resolve().parent.parent
 MADDELER_YOLU = BACKEND_KLASORU / "data" / "tbk_kira.json"
-TEST_SETI_YOLU = BACKEND_KLASORU / "data" / "test_seti.json"
+TEST_SETLERI = {
+    "sentetik": BACKEND_KLASORU / "data" / "test_seti.json",
+    "matbu_form": BACKEND_KLASORU / "data" / "test_seti_matbu.json",
+}
 ONBELLEK_KLASORU = BACKEND_KLASORU / "data" / "onbellek"
 
 load_dotenv(BACKEND_KLASORU / ".env")
@@ -112,42 +115,54 @@ def ilk_5_madde(benzerlikler, parcalar):
     return sorted(madde_puanlari, key=madde_puanlari.get, reverse=True)[:5]
 
 
+def degerlendir(model_adi, yontem, maddeler, test_seti):
+    sorgu_vektorleri = vektorle(
+        model_adi, [sorgu_metni(model_adi, t["cumle"]) for t in test_seti], "sorgu"
+    )
+    parcalar = parcalari_olustur(maddeler, yontem)
+    parca_vektorleri = vektorle(
+        model_adi, [belge_metni(model_adi, p["baslik"], p["metin"]) for p in parcalar], "belge"
+    )
+    tablo = sorgu_vektorleri @ parca_vektorleri.T
+
+    isabet_1 = isabet_5 = 0
+    kacirilanlar = []
+    for i, test in enumerate(test_seti):
+        ilk_5 = ilk_5_madde(tablo[i], parcalar)
+        if ilk_5[0] in test["beklenen"]:
+            isabet_1 += 1
+        if any(no in test["beklenen"] for no in ilk_5):
+            isabet_5 += 1
+        else:
+            etiket = test.get("kaynak") or test["cumle"][:50]
+            kacirilanlar.append((etiket, test["beklenen"], ilk_5))
+    return isabet_1, isabet_5, kacirilanlar
+
+
 def main():
     maddeler = json.loads(MADDELER_YOLU.read_text(encoding="utf-8"))
-    test_seti = json.loads(TEST_SETI_YOLU.read_text(encoding="utf-8"))
-    toplam = len(test_seti)
 
     sonuclar = []
-    for model_adi in MODELLER:
-        sorgu_vektorleri = vektorle(
-            model_adi, [sorgu_metni(model_adi, t["cumle"]) for t in test_seti], "sorgu"
-        )
-        for yontem in PARCALAMA_YONTEMLERI:
-            print(f"=== {model_adi} | {yontem} ===")
-            parcalar = parcalari_olustur(maddeler, yontem)
-            parca_vektorleri = vektorle(
-                model_adi, [belge_metni(model_adi, p["baslik"], p["metin"]) for p in parcalar], "belge"
-            )
-            tablo = sorgu_vektorleri @ parca_vektorleri.T
+    for set_adi, yol in TEST_SETLERI.items():
+        tum_cumleler = json.loads(yol.read_text(encoding="utf-8"))
+        # Kanunda karşılığı olmayan cümleler (beklenen: []) arama ölçümüne katılmaz.
+        test_seti = [t for t in tum_cumleler if t["beklenen"]]
+        n = len(test_seti)
+        print(f"\n##### {set_adi}: {n} cümle "
+              f"({len(tum_cumleler) - n} karşılıksız cümle bu ölçüme dahil değil) #####")
 
-            isabet_1 = isabet_5 = 0
-            for i, test in enumerate(test_seti):
-                ilk_5 = ilk_5_madde(tablo[i], parcalar)
-                if ilk_5[0] in test["beklenen"]:
-                    isabet_1 += 1
-                if any(no in test["beklenen"] for no in ilk_5):
-                    isabet_5 += 1
-                else:
-                    print(f"   ✗ {test['cumle']}  beklenen: {test['beklenen']}  bulunan: {ilk_5}")
-            print(f"İsabet@1: {isabet_1}/{toplam}   İsabet@5: {isabet_5}/{toplam}\n")
-            sonuclar.append((model_adi, yontem, isabet_1, isabet_5))
+        for model_adi in MODELLER:
+            for yontem in PARCALAMA_YONTEMLERI:
+                i1, i5, kacirilanlar = degerlendir(model_adi, yontem, maddeler, test_seti)
+                print(f"{model_adi} | {yontem}:  İsabet@1: {i1}/{n}   İsabet@5: {i5}/{n}")
+                for kaynak, beklenen, ilk_5 in kacirilanlar:
+                    print(f"   ✗ {kaynak}  beklenen: {beklenen}  bulunan: {ilk_5}")
+                sonuclar.append((set_adi, model_adi, yontem, i1, i5, n))
 
-    print("=" * 60)
-    print(f"{'Model':<24}{'Yöntem':<8}{'İsabet@1':>12}{'İsabet@5':>12}")
-    for ad, yontem, i1, i5 in sonuclar:
-        print(f"{ad:<24}{yontem:<8}{f'{i1}/{toplam}':>12}{f'{i5}/{toplam}':>12}")
-    print("\nKarşılaştırma için (Deney 1'den): bge-m3 | fikra  →  İsabet@1: 7/23  İsabet@5: 17/23")
-
+    print("\n" + "=" * 70)
+    print(f"{'Test seti':<12}{'Model':<24}{'Yöntem':<8}{'İsabet@1':>12}{'İsabet@5':>12}")
+    for set_adi, ad, yontem, i1, i5, n in sonuclar:
+        print(f"{set_adi:<12}{ad:<24}{yontem:<8}{f'{i1}/{n}':>12}{f'{i5}/{n}':>12}")
 
 if __name__ == "__main__":
     main()

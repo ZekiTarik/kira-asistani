@@ -62,3 +62,28 @@ görev tipi, gemini-embedding-2 için `task: search result | query:` ve `title: 
 - %100 isabet, test setinin artık modelleri ayırt edemediğini gösteriyor (tavan etkisi).
 - Test cümleleri kısa ve tek konulu; gerçek sözleşme maddeleri daha uzun ve karmaşık.
   Daha büyük ve gerçekçi bir test seti hazırlanacak.
+
+## Deney 3 — Gerçek sözleşme maddeleri (3 Aralık 2026)
+
+**Soru:** Sentetik cümlelerdeki başarı gerçek sözleşme maddelerinde de sürüyor mu?
+
+**Test seti:** İnternette yaygın kullanılan bir matbu kira sözleşmesi formunun 29 maddesi
+(`backend/data/test_seti_matbu.json`). 4 madde kanunda karşılığı olmadığı için ölçüme alınmadı.
+
+| Test seti       | Model              | Parçalama | İsabet@1 | İsabet@5 |
+| --------------- | ------------------ | --------- | -------- | -------- |
+| sentetik (23)   | gemini-embedding-2 | madde     | 18/23    | 23/23    |
+| sentetik (23)   | gemini-embedding-2 | fıkra     | 18/23    | 23/23    |
+| matbu form (25) | gemini-embedding-2 | madde     | 20/25    | 25/25    |
+| matbu form (25) | gemini-embedding-2 | fıkra     | 22/25    | 25/25    |
+
+**Bulgular:**
+
+- Gerçek maddeler beklenenin aksine daha kolay çıktı: matbu formlar kanun diline yakın yazılıyor.
+  En zor durum, kullanıcının günlük dille yazılmış ifadeleri (sentetik set).
+- Çok konulu maddelerde mevcut ölçü cömert: beklenen maddelerden herhangi birinin bulunması yeterli sayılıyor.
+
+**Kararlar:**
+
+- Arama yapılandırması: gemini-embedding-2, fıkra parçalama, 768 boyut.
+- Arama aşaması bu kapsam için yeterli kabul edildi. Sıradaki odak: riskin LLM ile değerlendirilmesi.
