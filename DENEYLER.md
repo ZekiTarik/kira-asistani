@@ -87,3 +87,31 @@ görev tipi, gemini-embedding-2 için `task: search result | query:` ve `title: 
 
 - Arama yapılandırması: gemini-embedding-2, fıkra parçalama, 768 boyut.
 - Arama aşaması bu kapsam için yeterli kabul edildi. Sıradaki odak: riskin LLM ile değerlendirilmesi.
+
+## Deney 4 — LLM ile risk değerlendirmesi (4 Aralık 2026)
+
+**Soru:** Model, sözleşme maddesinin riskli olup olmadığını doğru tespit edebiliyor mu?
+
+**Kurulum:** Her madde için arama ilk 5 TBK maddesini buluyor; LLM bunlara dayanarak
+kırmızı/sarı/yeşil/ilgisiz ve açıklama döndürüyor (yapılandırılmış JSON çıktı).
+Talimat 2'de "sözleşmenin sessiz kalması risk değildir, kanun hükmü yine uygulanır" kuralı eklendi.
+
+Karşılaştırma, flash'ın kotası dolmadan tamamladığı ilk 21 madde üzerinden:
+
+|                      | flash, talimat 1 | flash, talimat 2 | flash-lite, talimat 2 |
+| -------------------- | ---------------- | ---------------- | --------------------- |
+| Riski yakalama       | 4/4              | 4/4              | 3/4                   |
+| Yanlış alarm vermeme | 7/13             | 10/13            | 12/13                 |
+| Kapsam dışını tanıma | 2/2              | 2/2              | 2/2                   |
+
+flash-lite tüm 29 maddede: riski yakalama 4/5, yanlış alarm vermeme 16/17, kapsam dışı 4/4.
+
+**Bulgular:**
+
+- Sessizlik kuralı aynı modelde yanlış alarmları yarıya indirdi; yakalanan risklerde kayıp olmadı.
+- flash-lite daha az yanlış alarm verdi ama gerçek bir riski (G18) kaçırdı. flash aynı talimatla yakaladı.
+- Kaçırılan risk yanlış alarmdan daha maliyetli olduğu için analizde flash tercih edilecek.
+- İki model de G9'u riskli buldu; etiket hukukçu kontrolüne gönderilecek (G11 ile birlikte).
+- `gemini-3.5-flash` isteği, kota kayıtlarında `gemini-3.6-flash` olarak görünüyor. Gerçek sürüm artık kaydediliyor.
+
+**Kısıt:** Ücretsiz katmanda flash için günlük 20 istek sınırı var; tek bir test turu (29 madde) bile bir günde bitmiyor.
