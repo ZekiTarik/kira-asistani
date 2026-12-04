@@ -1,53 +1,53 @@
 """
-TBK'nın PDF dosyasını düz metin dosyasına çevirir.
-Dipnotları ve dipnot işaretlerini, ana metinden küçük puntoyla yazıldıkları için ayıklar.
-Kullanım (backend klasöründeyken):  python scripts/pdf_to_text.py
+Converts the TBK PDF into a plain-text file.
+Footnotes and footnote markers are removed because they are set in a smaller font than the body text.
+Usage (from the backend folder):  python -m scripts.pdf_to_text
 """
 from pathlib import Path
 
 import pdfplumber
 
-BACKEND_KLASORU = Path(__file__).resolve().parent.parent
-PDF_YOLU = BACKEND_KLASORU / "data" / "raw" / "tbk.pdf"
-TXT_YOLU = BACKEND_KLASORU / "data" / "raw" / "tbk.txt"
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+PDF_PATH = BACKEND_DIR / "data" / "raw" / "tbk.pdf"
+TXT_PATH = BACKEND_DIR / "data" / "raw" / "tbk.txt"
 
-# font_boyutlari.py ile ölçtük: madde metni 12 pt, dipnotlar 11 pt,
-# dipnot işaretleri 7-9 pt. Bu eşiğin altındaki harfler ayıklanır.
-ESIK_PUNTO = 11.5
-
-
-def ana_metin_mi(nesne):
-    """Harf değilse (çizgi, kutu vb.) dokunma; harfse boyutu eşiğin üstünde mi bak."""
-    return nesne["object_type"] != "char" or nesne["size"] >= ESIK_PUNTO
+# Measured with scripts/font_sizes.py: body text is 12 pt, footnotes 11 pt,
+# footnote markers 7-9 pt. Characters below this threshold are removed.
+FONT_SIZE_THRESHOLD = 11.5
 
 
-def kucuk_yazi_mi(nesne):
-    """Ayıklanacak harfler: eşiğin altındaki boyuttakiler."""
-    return nesne["object_type"] == "char" and nesne["size"] < ESIK_PUNTO
+def is_body_text(obj):
+    """Keep non-character objects (lines, boxes); keep characters at or above the threshold."""
+    return obj["object_type"] != "char" or obj["size"] >= FONT_SIZE_THRESHOLD
+
+
+def is_small_text(obj):
+    """Characters to remove: those below the threshold."""
+    return obj["object_type"] == "char" and obj["size"] < FONT_SIZE_THRESHOLD
 
 
 def main():
-    sayfa_metinleri = []
+    page_texts = []
 
-    with pdfplumber.open(PDF_YOLU) as pdf:
-        print(f"PDF açıldı: {len(pdf.pages)} sayfa")
+    with pdfplumber.open(PDF_PATH) as pdf:
+        print(f"PDF opened: {len(pdf.pages)} pages")
 
-        for sayfa_no, sayfa in enumerate(pdf.pages, start=1):
-            # Sadece ana metni tutan bir sayfa görünümü oluşturup onun metnini alıyoruz.
-            metin = sayfa.filter(ana_metin_mi).extract_text() or ""
-            sayfa_metinleri.append(metin)
+        for page_no, page in enumerate(pdf.pages, start=1):
+            # Extract text from a view of the page that only contains body text.
+            text = page.filter(is_body_text).extract_text() or ""
+            page_texts.append(text)
 
-            # Kontrol için: bu sayfadan neyi attığımızı ekrana yazdır.
-            atilan = sayfa.filter(kucuk_yazi_mi).extract_text() or ""
-            if atilan.strip():
-                print(f"\n--- Sayfa {sayfa_no}: ayıklanan küçük yazı ---")
-                print(atilan)
+            # For verification: print what was removed from this page.
+            removed = page.filter(is_small_text).extract_text() or ""
+            if removed.strip():
+                print(f"\n--- Page {page_no}: removed small text ---")
+                print(removed)
 
-    tum_metin = "\n".join(sayfa_metinleri)
-    TXT_YOLU.write_text(tum_metin, encoding="utf-8")
+    full_text = "\n".join(page_texts)
+    TXT_PATH.write_text(full_text, encoding="utf-8")
 
-    print(f"\nMetin kaydedildi: {TXT_YOLU}")
-    print(f"Toplam karakter sayısı: {len(tum_metin):,}")
+    print(f"\nText saved: {TXT_PATH}")
+    print(f"Total characters: {len(full_text):,}")
 
 
 if __name__ == "__main__":

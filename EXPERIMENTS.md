@@ -1,0 +1,130 @@
+# Experiment Log
+
+Every design decision in this project is backed by a measurement. This log records each
+experiment, its results and the decision it led to. Test sets live in `backend/data/eval/`
+and every experiment can be re-run with the scripts in `backend/experiments/`.
+
+> 🇹🇷 Bu dosya, projedeki her tasarım kararının dayandığı ölçümleri kaydeder.
+
+## Experiment 1 — Local embedding models and chunking (3 Dec 2026)
+
+**Question:** Which embedding model best finds the right TBK article for a contract sentence?
+
+**Test set:** 23 sentences (`retrieval_synthetic.json`), 58 articles (TBK 299–356).
+
+**Metrics:** Hit@1 (is the correct article ranked first?), Hit@5 (is it in the top 5?).
+
+| Model                 | Chunking  | Hit@1 | Hit@5     |
+| --------------------- | --------- | ----- | --------- |
+| multilingual-e5-small | article   | 5/23  | 7/23      |
+| multilingual-e5-base  | article   | 8/23  | 14/23     |
+| multilingual-e5-base  | paragraph | 4/23  | 16/23     |
+| bge-m3                | article   | 8/23  | 15/23     |
+| **bge-m3**            | **paragraph** | 7/23 | **17/23** |
+
+**Findings:**
+
+- Larger models are clearly better than the small one.
+- Paragraph-level chunking raised Hit@5 and lowered Hit@1 for both models. Hit@5 is the
+  metric that matters, because the top 5 results are passed to the LLM.
+- All remaining misses come from the gap between everyday language and legal language
+  (e.g. "kalan ayların kirası peşin istenir" ↔ "muacceliyet"); a different model is not expected to fix this.
+
+**Limitations:**
+
+- The test set is small; differences of 1–2 sentences are not meaningful.
+- Local models (bge-m3 is ~2.3 GB) do not fit in the memory of free hosting tiers.
+
+## Experiment 2 — Gemini embedding models (3 Dec 2026)
+
+**Question:** How do API-based embedding models compare with local ones?
+
+**Setup:** 768-dimensional vectors. Task types RETRIEVAL_QUERY / RETRIEVAL_DOCUMENT for
+gemini-embedding-001; the `task: search result | query:` and `title: ... | text:` formats for gemini-embedding-2.
+
+| Model                             | Chunking  | Hit@1     | Hit@5     |
+| --------------------------------- | --------- | --------- | --------- |
+| bge-m3 (best of Experiment 1)     | paragraph | 7/23      | 17/23     |
+| gemini-embedding-001              | article   | 16/23     | 21/23     |
+| gemini-embedding-001              | paragraph | 18/23     | 22/23     |
+| **gemini-embedding-2**            | article   | **18/23** | **23/23** |
+| **gemini-embedding-2**            | paragraph | **18/23** | **23/23** |
+
+**Findings:**
+
+- gemini-embedding-2 also bridged the language gap the local models missed
+  ("peşin istenir" ↔ "muaccel", "boyatmak" ↔ "eskime").
+- The model runs on Google's servers, which also removes the memory problem in production.
+
+**Decisions:**
+
+- gemini-embedding-2 chosen as the embedding model.
+- No LLM query-rewriting step for now: the measurements show no need for it.
+
+**Limitations:**
+
+- 100% Hit@5 means the test set can no longer tell the models apart (ceiling effect).
+- The test sentences are short and single-topic; real clauses are longer and more complex.
+
+## Experiment 3 — Real contract clauses (3 Dec 2026)
+
+**Question:** Does the performance on synthetic sentences carry over to real contract clauses?
+
+**Test set:** The 29 clauses of a template rental contract widely used online
+(`template_contract.json`). 4 clauses have no matching article in the law and were excluded.
+
+| Test set        | Model              | Chunking  | Hit@1 | Hit@5 |
+| --------------- | ------------------ | --------- | ----- | ----- |
+| synthetic (23)  | gemini-embedding-2 | article   | 18/23 | 23/23 |
+| synthetic (23)  | gemini-embedding-2 | paragraph | 18/23 | 23/23 |
+| template (25)   | gemini-embedding-2 | article   | 20/25 | 25/25 |
+| template (25)   | gemini-embedding-2 | paragraph | 22/25 | 25/25 |
+
+**Findings:**
+
+- Contrary to expectations, the real clauses were easier: template contracts are written close
+  to the wording of the law. The hardest case is everyday language (the synthetic set).
+- For multi-topic clauses the metric is lenient: finding any one of the expected articles counts as a hit.
+
+**Decisions:**
+
+- Retrieval configuration: gemini-embedding-2, paragraph chunking, 768 dimensions.
+- Retrieval is considered sufficient for this scope. Next focus: risk assessment with an LLM.
+
+## Experiment 4 — Risk assessment with an LLM (4 Dec 2026)
+
+**Question:** Can the model correctly tell whether a contract clause is risky?
+
+**Setup:** For each clause, retrieval returns the top 5 TBK articles; the LLM returns a risk level
+(red / yellow / green / out of scope) and an explanation as structured JSON.
+Prompt v2 added the rule "a contract being silent on a topic is not a risk; the law still applies".
+
+Comparison on the first 21 clauses (the ones flash completed before its quota ran out):
+
+|                          | flash, prompt v1 | flash, prompt v2 | flash-lite, prompt v2 |
+| ------------------------ | ---------------- | ---------------- | --------------------- |
+| Risk detection           | 4/4              | 4/4              | 3/4                   |
+| No false alarm           | 7/13             | 10/13            | 12/13                 |
+| Out-of-scope recognition | 2/2              | 2/2              | 2/2                   |
+
+flash-lite on all 29 clauses: risk detection 4/5, no false alarm 16/17, out of scope 4/4.
+
+**Findings:**
+
+- The silence rule halved false alarms on the same model without losing any detected risk.
+- flash-lite raised fewer false alarms but missed a real risk (Genel 18); flash caught it with the same prompt.
+- A missed risk costs more than a false alarm, so flash is preferred for analysis.
+- Both models flagged Genel 9 as risky; that label goes to legal review (together with Genel 11).
+- Requests for `gemini-3.5-flash` appear as `gemini-3.6-flash` in quota logs; the actual model version is now recorded.
+
+**Limitation:** The free tier allows 20 flash requests per day; a single test run (29 clauses) does not fit in one day.
+This led to batch analysis (several clauses per request), which is also how the application will work.
+
+## Notes
+
+- **4 Dec 2026 — English refactor:** Code, file names and JSON keys were translated to English.
+  Risk codes changed from `kirmizi/sari/yesil/ilgisiz` to `red/yellow/green/out_of_scope`, so the
+  prompt versions were bumped (single: 2 → 3, batch: 3 → 4); the prompts are otherwise unchanged.
+  Saved results of the older versions were converted and can still be shown, e.g.
+  `python -m experiments.eval_clause_analysis --model gemini-3.5-flash-lite --prompt-version 2`.
+  All retrieval and analysis results were verified to be identical after the refactor.
