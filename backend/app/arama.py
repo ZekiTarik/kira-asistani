@@ -59,15 +59,21 @@ class KanunArama:
                 })
         self.parca_vektorleri = vektorle([p["metin"] for p in self.parcalar], "belge")
 
-    def ara(self, cumle, kac_madde=5):
-        """Cümleye en yakın maddeleri döndürür. Maddenin puanı, en iyi eşleşen fıkrasının puanıdır."""
-        sorgu_vektoru = vektorle([f"task: search result | query: {cumle}"], "sorgu")[0]
+    def _en_yakin_maddeler(self, sorgu_vektoru, kac_madde):
+        """Bir sorgu vektörüne en yakın maddeleri bulur. Maddenin puanı, en iyi fıkrasının puanıdır."""
         puanlar = self.parca_vektorleri @ sorgu_vektoru
-
         madde_puanlari = {}
         for parca, puan in zip(self.parcalar, puanlar):
             no = parca["madde_no"]
             madde_puanlari[no] = max(puan, madde_puanlari.get(no, -1.0))
-
         en_iyiler = sorted(madde_puanlari, key=madde_puanlari.get, reverse=True)[:kac_madde]
         return [self.maddeler[no] for no in en_iyiler]
+
+    def ara(self, cumle, kac_madde=5):
+        """Tek bir cümleye en yakın maddeleri döndürür."""
+        return self.ara_coklu([cumle], kac_madde)[0]
+
+    def ara_coklu(self, cumleler, kac_madde=5):
+        """Birden fazla cümleyi tek seferde arar; vektörler toplu hesaplanır."""
+        sorgu_vektorleri = vektorle([f"task: search result | query: {c}" for c in cumleler], "sorgu")
+        return [self._en_yakin_maddeler(v, kac_madde) for v in sorgu_vektorleri]

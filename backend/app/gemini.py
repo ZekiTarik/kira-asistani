@@ -15,7 +15,7 @@ load_dotenv(BACKEND_KLASORU / ".env")
 istemci = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 # Model adlarını .env'den okuyoruz; değiştirmek için koda dokunmak gerekmesin.
-METIN_MODELI = os.getenv("GEMINI_METIN_MODELI", "gemini-3.5-flash")
+METIN_MODELI = os.getenv("GEMINI_METIN_MODELI", "gemini-3.6-flash")
 EMBEDDING_MODELI = "gemini-embedding-2"
 
 # Geçici hatalar: hız sınırı (429) ve sunucunun anlık yoğunluğu (503).
@@ -41,7 +41,8 @@ def tekrar_deneyerek(islem, deneme_sayisi=5):
             if any(kod in str(hata) for kod in GECICI_HATALAR):
                 son_hata = hata
                 bekleme = 30 * (deneme + 1)
-                print(f"   Geçici API hatası, {bekleme} sn bekleniyor...")
+                                # Hatanın ilk kısmını göster: 429 (hız sınırı) mı, 503 (sunucu yoğun) mu anlayalım.
+                print(f"   Geçici API hatası ({str(hata)[:70]}), {bekleme} sn bekleniyor...")
                 time.sleep(bekleme)
             else:
                 raise
