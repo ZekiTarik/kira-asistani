@@ -1,0 +1,97 @@
+"""
+Semantic search over the rental provisions of the Turkish Code of Obligations (TBK).
+Configuration chosen from the measurements in EXPERIMENTS.md:
+gemini-embedding-2, paragraph-level chunks, 768 dimensions.
+"""
+import json
+
+import numpy as np
+from google.genai import types
+
+from app.gemini_client import BACKEND_DIR, EMBEDDING_MODEL, call_with_retry, client
+
+ARTICLES_PATH = BACKEND_DIR / "data" / "tbk_rental_articles.json"
+EMBEDDING_DIM = 768
+EMBED_BATCH_SIZE = 20
+CACHE_PATH = BACKEND_DIR / "data" / "cache" / f"{EMBEDDING_MODEL}_{EMBEDDING_DIM}.json"
+
+
+def _embed_via_api(texts):
+    # gemini-embedding-2: each text must be its own Content, otherwise one combined vector is returned.
+    contents = [types.Content(parts=[types.Part(text=t)]) for t in texts]
+    response = call_with_retry(lambda: client.models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=contents,
+        config=types.EmbedContentConfig(output_dimensionality=EMBEDDING_DIM),
+    ))
+    return [e.values for e in response.embeddings]
+
+
+def embed(texts, role):
+    """
+    Converts texts to unit-length vectors. Previously computed vectors are read from the cache.
+    role: "query" or "document" (the same text can have different vectors in each role).
+    """
+    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    cache = json.loads(CACHE_PATH.read_text(encoding="utf-8")) if CACHE_PATH.exists() else {}
+
+    def key(text):
+        return f"{role}|{text}"
+
+    missing = list(dict.fromkeys(t for t in texts if key(t) not in cache))
+    for i in range(0, len(missing), EMBED_BATCH_SIZE):
+        batch = missing[i : i + EMBED_BATCH_SIZE]
+        for text, vector in zip(batch, _embed_via_api(batch)):
+            cache[key(text)] = vector
+        # Save after every batch so progress survives an interruption.
+        CACHE_PATH.write_text(json.dumps(cache), encoding="utf-8")
+
+    matrix = np.array([cache[key(t)] for t in texts])
+    return matrix / np.linalg.norm(matrix, axis=1, keepdims=True)
+
+
+def document_text(heading, content):
+    """Document format recommended for gemini-embedding-2."""
+    return f"title: {heading} | text: {content}"
+
+
+def query_text(sentence):
+    """Query format recommended for gemini-embedding-2."""
+    return f"task: search result | query: {sentence}"
+
+
+class LawRetriever:
+    """Loads the articles once, prepares their vectors, then answers any number of searches."""
+
+    def __init__(self):
+        articles = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
+        self.articles = {a["article_no"]: a for a in articles}
+
+        self.chunks = []
+        for article in articles:
+            heading = " > ".join(article["heading_path"])
+            for paragraph in article["text"].split("\n"):
+                self.chunks.append({
+                    "article_no": article["article_no"],
+                    "text": document_text(heading, paragraph),
+                })
+        self.chunk_vectors = embed([c["text"] for c in self.chunks], "document")
+
+    def _top_articles(self, query_vector, k):
+        """Finds the articles closest to a query vector. An article scores as its best paragraph."""
+        scores = self.chunk_vectors @ query_vector
+        article_scores = {}
+        for chunk, score in zip(self.chunks, scores):
+            no = chunk["article_no"]
+            article_scores[no] = max(score, article_scores.get(no, -1.0))
+        best = sorted(article_scores, key=article_scores.get, reverse=True)[:k]
+        return [self.articles[no] for no in best]
+
+    def search(self, sentence, k=5):
+        """Returns the k articles closest to a single sentence."""
+        return self.search_many([sentence], k)[0]
+
+    def search_many(self, sentences, k=5):
+        """Searches several sentences at once; their vectors are computed in one go."""
+        query_vectors = embed([query_text(s) for s in sentences], "query")
+        return [self._top_articles(v, k) for v in query_vectors]

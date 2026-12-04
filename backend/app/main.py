@@ -1,11 +1,10 @@
 from fastapi import FastAPI
 
-# Uygulamamızı oluşturuyoruz. title, otomatik dokümantasyon sayfasında görünecek.
+# The title appears on the auto-generated documentation page (/docs).
 app = FastAPI(title="Kira Asistanı API")
 
 
-# "/health" adresine GET isteği gelince bu fonksiyon çalışır.
-# Sunucunun ayakta olup olmadığını kontrol etmek için kullanılır.
+# Health check: lets us (and the hosting platform) see that the server is up.
 @app.get("/health")
 def health():
-    return {"durum": "çalışıyor"}
+    return {"status": "ok"}

@@ -3,21 +3,20 @@
 __pycache__/
 *.pyc
 
-# Gizli anahtarlar (API anahtarları buraya yazılacak, ASLA GitHub'a gitmemeli)
+# Secrets (API keys go here; must NEVER be pushed to GitHub)
 .env
 
-# Node.js / Next.js (frontend için, ileride)
+# Node.js / Next.js (frontend, later)
 node_modules/
 .next/
 out/
 
-# İşletim sistemi ve editör
+# OS and editor files
 .DS_Store
 Thumbs.db
 
-# Ham veri dosyaları (kaynaktan tekrar indirilebilir)
+# Raw data (can be downloaded again from the source)
 backend/data/raw/
 
-
-# API'den alınan vektörlerin önbelleği (tekrar üretilebilir)
-backend/data/onbellek/
+# Cache of vectors returned by the API (can be regenerated)
+backend/data/cache/
