@@ -8,6 +8,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BACKEND_DIR / ".env")
@@ -17,16 +18,24 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 # Model names are read from .env so they can be changed without touching the code.
 # "gemini-3.5-flash" was routed to gemini-3.6-flash in quota logs, so the version is pinned explicitly.
 TEXT_MODEL = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.6-flash")
+# Used by the API when the main model is overloaded or out of quota. flash-lite was measured
+# in EXPERIMENTS.md (Experiment 4) and has its own quota. Set to an empty value to disable.
+FALLBACK_TEXT_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 EMBEDDING_MODEL = "gemini-embedding-2"
 
 # Transient errors: rate limit (429) and temporary server overload (503).
 TRANSIENT_ERRORS = ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE")
 
 
-def call_with_retry(operation, max_attempts=5):
+class AIServiceUnavailable(Exception):
+    """Raised when no model could answer (overload, quota, repeated transient errors)."""
+
+
+def call_with_retry(operation, max_attempts=5, base_delay=30):
     """
     Runs the given operation and retries with a growing delay on transient errors.
     Usage: call_with_retry(lambda: client.models.generate_content(...))
+    Experiments use the patient defaults; the API passes short values so users are not kept waiting.
     """
     last_error = None
     for attempt in range(max_attempts):
@@ -35,18 +44,50 @@ def call_with_retry(operation, max_attempts=5):
         except Exception as error:
             if "PerDay" in str(error):
                 # The daily quota is exhausted; waiting will not help, so stop right away.
-                raise RuntimeError(
+                raise AIServiceUnavailable(
                     "Daily free-tier quota exhausted; it resets the next day. "
                     "Saved results are kept, so the script can be re-run later."
                 ) from error
             if any(code in str(error) for code in TRANSIENT_ERRORS):
                 last_error = error
-                delay = 30 * (attempt + 1)
-                # Show the start of the error so we can tell a 429 (rate limit) from a 503 (overload).
-                print(f"   Transient API error ({str(error)[:70]}), retrying in {delay} s...")
-                time.sleep(delay)
+                if attempt + 1 < max_attempts:
+                    delay = base_delay * (attempt + 1)
+                    # Show the start of the error so we can tell a 429 (rate limit) from a 503 (overload).
+                    print(f"   Transient API error ({str(error)[:70]}), retrying in {delay} s...")
+                    time.sleep(delay)
             else:
                 raise
-    raise RuntimeError(
+    raise AIServiceUnavailable(
         f"API did not respond after {max_attempts} attempts. Last error: {last_error}"
     ) from last_error
+
+
+def generate_json(prompt, system_prompt, schema, *, quick=False, use_fallback=False):
+    """
+    Asks the text model for a JSON answer that matches the given pydantic schema.
+    quick=True        -> short retries (for web requests).
+    use_fallback=True -> if the main model fails, try FALLBACK_TEXT_MODEL.
+    Returns the raw response; response.model_version tells which model actually answered.
+    """
+    models = [TEXT_MODEL]
+    if use_fallback and FALLBACK_TEXT_MODEL and FALLBACK_TEXT_MODEL != TEXT_MODEL:
+        models.append(FALLBACK_TEXT_MODEL)
+    max_attempts, base_delay = (2, 3) if quick else (5, 30)
+
+    config = types.GenerateContentConfig(
+        system_instruction=system_prompt,
+        response_mime_type="application/json",
+        response_schema=schema,
+    )
+    last_error = None
+    for model in models:
+        try:
+            return call_with_retry(
+                lambda: client.models.generate_content(model=model, contents=prompt, config=config),
+                max_attempts=max_attempts,
+                base_delay=base_delay,
+            )
+        except AIServiceUnavailable as error:
+            last_error = error
+            print(f"   {model} unavailable, trying the next model if any...")
+    raise last_error

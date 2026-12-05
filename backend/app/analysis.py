@@ -8,10 +8,9 @@ explanations shown to users must be in Turkish.
 """
 from typing import Literal
 
-from google.genai import types
 from pydantic import BaseModel, Field
 
-from app.gemini_client import TEXT_MODEL, call_with_retry, client
+from app.gemini_client import generate_json
 
 
 class ClauseAnalysis(BaseModel):
@@ -82,21 +81,16 @@ def _format_articles(articles):
     return "\n\n".join(blocks)
 
 
-def analyze_clause(clause_text, articles):
-    """Evaluates a single clause. Returns (ClauseAnalysis, actual model version)."""
+def analyze_clause(clause_text, articles, *, quick=False, use_fallback=False):
+    """
+    Evaluates a single clause. Returns (ClauseAnalysis, actual model version).
+    quick / use_fallback: see gemini_client.generate_json.
+    """
     prompt = (
         f"SÖZLEŞME MADDESİ:\n{clause_text}\n\n"
         f"İLGİLİ OLABİLECEK KANUN MADDELERİ:\n{_format_articles(articles)}"
     )
-    response = call_with_retry(lambda: client.models.generate_content(
-        model=TEXT_MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            response_schema=ClauseAnalysis,
-        ),
-    ))
+    response = generate_json(prompt, SYSTEM_PROMPT, ClauseAnalysis, quick=quick, use_fallback=use_fallback)
     analysis = response.parsed or ClauseAnalysis.model_validate_json(response.text)
 
     # Guardrail: drop any article number the LLM cites that it was not given.
@@ -105,7 +99,7 @@ def analyze_clause(clause_text, articles):
     return analysis, response.model_version
 
 
-def analyze_clauses_batch(items):
+def analyze_clauses_batch(items, *, quick=False, use_fallback=False):
     """
     Evaluates several contract clauses in a single request.
     items: [{"clause_id": "Genel 1", "text": "...", "articles": [...]}, ...]
@@ -130,15 +124,9 @@ def analyze_clauses_batch(items):
         + "\n\nKANUN MADDELERİ:\n\n"
         + _format_articles(sorted(all_articles.values(), key=lambda a: a["article_no"]))
     )
-    response = call_with_retry(lambda: client.models.generate_content(
-        model=TEXT_MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=BATCH_SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            response_schema=BatchAnalysisResponse,
-        ),
-    ))
+    response = generate_json(
+        prompt, BATCH_SYSTEM_PROMPT, BatchAnalysisResponse, quick=quick, use_fallback=use_fallback
+    )
     batch = response.parsed or BatchAnalysisResponse.model_validate_json(response.text)
 
     # Guardrail: each answer may only cite the candidates provided for that clause.

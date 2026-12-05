@@ -16,21 +16,28 @@ EMBED_BATCH_SIZE = 20
 CACHE_PATH = BACKEND_DIR / "data" / "cache" / f"{EMBEDDING_MODEL}_{EMBEDDING_DIM}.json"
 
 
-def _embed_via_api(texts):
+def _embed_via_api(texts, quick=False):
     # gemini-embedding-2: each text must be its own Content, otherwise one combined vector is returned.
     contents = [types.Content(parts=[types.Part(text=t)]) for t in texts]
-    response = call_with_retry(lambda: client.models.embed_content(
-        model=EMBEDDING_MODEL,
-        contents=contents,
-        config=types.EmbedContentConfig(output_dimensionality=EMBEDDING_DIM),
-    ))
+    max_attempts, base_delay = (2, 3) if quick else (5, 30)
+    response = call_with_retry(
+        lambda: client.models.embed_content(
+            model=EMBEDDING_MODEL,
+            contents=contents,
+            config=types.EmbedContentConfig(output_dimensionality=EMBEDDING_DIM),
+        ),
+        max_attempts=max_attempts,
+        base_delay=base_delay,
+    )
     return [e.values for e in response.embeddings]
 
 
-def embed(texts, role):
+def embed(texts, role, *, quick=False, save_to_cache=True):
     """
     Converts texts to unit-length vectors. Previously computed vectors are read from the cache.
     role: "query" or "document" (the same text can have different vectors in each role).
+    quick: short retries (for web requests).
+    save_to_cache: False for user contracts, so their text is never written to disk.
     """
     CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     cache = json.loads(CACHE_PATH.read_text(encoding="utf-8")) if CACHE_PATH.exists() else {}
@@ -41,10 +48,11 @@ def embed(texts, role):
     missing = list(dict.fromkeys(t for t in texts if key(t) not in cache))
     for i in range(0, len(missing), EMBED_BATCH_SIZE):
         batch = missing[i : i + EMBED_BATCH_SIZE]
-        for text, vector in zip(batch, _embed_via_api(batch)):
+        for text, vector in zip(batch, _embed_via_api(batch, quick)):
             cache[key(text)] = vector
-        # Save after every batch so progress survives an interruption.
-        CACHE_PATH.write_text(json.dumps(cache), encoding="utf-8")
+        if save_to_cache:
+            # Save after every batch so progress survives an interruption.
+            CACHE_PATH.write_text(json.dumps(cache), encoding="utf-8")
 
     matrix = np.array([cache[key(t)] for t in texts])
     return matrix / np.linalg.norm(matrix, axis=1, keepdims=True)
@@ -91,7 +99,9 @@ class LawRetriever:
         """Returns the k articles closest to a single sentence."""
         return self.search_many([sentence], k)[0]
 
-    def search_many(self, sentences, k=5):
+    def search_many(self, sentences, k=5, *, quick=False, save_to_cache=True):
         """Searches several sentences at once; their vectors are computed in one go."""
-        query_vectors = embed([query_text(s) for s in sentences], "query")
+        query_vectors = embed(
+            [query_text(s) for s in sentences], "query", quick=quick, save_to_cache=save_to_cache
+        )
         return [self._top_articles(v, k) for v in query_vectors]
