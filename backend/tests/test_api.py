@@ -1,0 +1,128 @@
+"""
+API tests. The law retriever and the LLM are replaced with fakes:
+  - FakeRetriever returns fixed candidate articles without any embedding call.
+  - fake_generate_json answers like the LLM, based on the clause ids in the prompt.
+"""
+from types import SimpleNamespace
+
+import pytest
+from fastapi.testclient import TestClient
+
+import app.analysis as analysis
+import app.main as main
+from app.gemini_client import AIServiceUnavailable
+
+ARTICLE_344 = {
+    "article_no": 344,
+    "title": "Belirlenmesi",
+    "heading_path": ["Kira bedeli", "Belirlenmesi"],
+    "section": "Konut ve çatılı işyeri kiraları",
+    "text": "Tarafların yenilenen kira dönemlerinde uygulanacak kira bedeline ilişkin anlaşmaları...",
+}
+
+CONTRACT = (
+    "GENEL KOŞULLAR\n"
+    "1- Kira bedeline her yıl yüzde 50 zam yapılır.\n"
+    "2- Kiracı, kiralananı özenle kullanmak zorundadır.\n"
+    "3- Kiraya veren (TC: 12345678901) kirayı TR12 0006 1005 1978 6457 8413 26 hesabına alır."
+)
+
+
+class FakeRetriever:
+    def __init__(self):
+        self.articles = {344: ARTICLE_344}
+
+    def search_many(self, sentences, k=5, *, quick=False, save_to_cache=True):
+        assert save_to_cache is False, "the API must not cache user text"
+        return [[ARTICLE_344] for _ in sentences]
+
+
+def clause_ids_in(prompt):
+    return [line.split("clause_id: ")[1].rstrip("]") for line in prompt.splitlines() if line.startswith("[clause_id:")]
+
+
+def fake_generate_json(prompt, system_prompt, schema, *, quick=False, use_fallback=False):
+    assert quick and use_fallback, "the API must use quick retries and the fallback model"
+    analyses = [
+        analysis.BatchClauseAnalysis(
+            clause_id=clause_id,
+            risk="red" if i == 0 else "green",
+            cited_articles=[344, 999],  # 999 was never provided and must be dropped
+            explanation="Test açıklaması.",
+        )
+        for i, clause_id in enumerate(clause_ids_in(prompt))
+    ]
+    return SimpleNamespace(parsed=analysis.BatchAnalysisResponse(analyses=analyses), model_version="fake-model")
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setattr(main, "LawRetriever", FakeRetriever)
+    monkeypatch.setattr(analysis, "generate_json", fake_generate_json)
+    main.limiter.reset()  # each test starts with a fresh rate limit
+    with TestClient(main.app) as test_client:  # "with" runs the startup (lifespan) code
+        yield test_client
+
+
+def test_health(client):
+    assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_analyze_returns_clause_results(client):
+    response = client.post("/analyze", json={"text": CONTRACT})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert [c["clause_id"] for c in body["clauses"]] == ["Genel 1", "Genel 2", "Genel 3"]
+    assert body["summary"] == {"red": 1, "yellow": 0, "green": 2, "out_of_scope": 0}
+    assert body["model_version"] == "fake-model"
+
+    first = body["clauses"][0]
+    assert first["risk"] == "red"
+    # Only provided articles are cited, and their text comes from our data.
+    assert [a["article_no"] for a in first["cited_articles"]] == [344]
+    assert first["cited_articles"][0]["text"] == ARTICLE_344["text"]
+
+
+def test_personal_data_is_masked_before_analysis(client):
+    third = client.post("/analyze", json={"text": CONTRACT}).json()["clauses"][2]
+    assert "[TCKN]" in third["text"] and "[IBAN]" in third["text"]
+    assert "12345678901" not in third["text"]
+
+
+def test_rejects_too_short_text(client):
+    assert client.post("/analyze", json={"text": "kısa"}).status_code == 422
+
+
+def test_rejects_too_many_clauses(client):
+    text = "\n".join(f"{i}- Kiracı bu maddeye göre yükümlüdür." for i in range(1, main.MAX_CLAUSES + 2))
+    response = client.post("/analyze", json={"text": text})
+    assert response.status_code == 413
+
+
+def test_ai_unavailable_returns_503(client, monkeypatch):
+    def unavailable(*args, **kwargs):
+        raise AIServiceUnavailable("overloaded")
+
+    monkeypatch.setattr(analysis, "generate_json", unavailable)
+    response = client.post("/analyze", json={"text": CONTRACT})
+    assert response.status_code == 503
+    assert "yoğun" in response.json()["detail"]
+
+
+def test_unexpected_error_returns_500_without_details(client, monkeypatch):
+    def broken(*args, **kwargs):
+        raise ValueError("internal detail that must not leak")
+
+    monkeypatch.setattr(analysis, "generate_json", broken)
+    response = client.post("/analyze", json={"text": CONTRACT})
+    assert response.status_code == 500
+    assert "internal detail" not in response.text
+
+
+def test_rate_limit(client):
+    limit = int(main.RATE_LIMIT_PER_IP.split("/")[0])
+    for _ in range(limit):
+        assert client.post("/analyze", json={"text": CONTRACT}).status_code == 200
+    response = client.post("/analyze", json={"text": CONTRACT})
+    assert response.status_code == 429

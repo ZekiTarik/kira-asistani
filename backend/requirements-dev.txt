@@ -1,3 +1,4 @@
 # Local experiments only. Not installed on the production server.
 -r requirements.txt
 sentence-transformers==6.3.0
+pytest==9.2.0
