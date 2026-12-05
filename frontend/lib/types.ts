@@ -1,0 +1,27 @@
+// The shapes returned by the backend's POST /analyze endpoint.
+// They mirror the pydantic models in backend/app/main.py; keep the two in sync.
+
+export type Risk = "red" | "yellow" | "green" | "out_of_scope";
+
+export interface CitedArticle {
+  article_no: number;
+  title: string;
+  heading_path: string[];
+  text: string;
+}
+
+export interface ClauseResult {
+  clause_id: string;
+  text: string;
+  risk: Risk;
+  explanation: string;
+  suggestion: string | null;
+  cited_articles: CitedArticle[];
+}
+
+export interface AnalyzeResponse {
+  clauses: ClauseResult[];
+  summary: Record<Risk, number>;
+  model_version: string | null;
+  disclaimer: string;
+}

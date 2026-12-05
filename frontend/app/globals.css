@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. The palette comes from the world of Turkish rental contracts:
+  the cool blue-grey of printed forms, fountain-pen ink, the violet of official stamps,
+  and the three pens a lawyer marks a contract with (red, highlighter yellow, green).
+*/
+@theme {
+  --color-paper: #eef2f5;      /* page background: printed form paper */
+  --color-sheet: #fbfcfd;      /* the contract sheet itself */
+  --color-ink: #1e2a3a;        /* body text: blue-black fountain-pen ink */
+  --color-ink-soft: #4f5d6e;   /* secondary text */
+  --color-rule: #d3dbe3;       /* ruled lines and borders */
+  --color-stamp: #5b3e96;      /* brand and primary actions: official stamp violet */
+  --color-stamp-dark: #462f78;
+  --color-red-pen: #c8322b;    /* clause conflicts with the law */
+  --color-highlight: #f2d24b;  /* clause needs attention */
+  --color-amber-ink: #7a5c00;  /* readable text color for "attention" labels */
+  --color-check: #2f7d4f;      /* clause complies with the law */
+}
+
+@theme inline {
+  --font-serif: var(--font-literata), Georgia, serif;
+  --font-sans: var(--font-albert-sans), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Pen marks ---------- */
+
+/* Red pen: a straight underline drawn under the clause text. */
+.pen-red {
+  background-image: linear-gradient(var(--color-red-pen), var(--color-red-pen));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 2px;
+  padding-bottom: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Highlighter: the lower part of the line is marked in yellow. */
+.pen-yellow {
+  background-image: linear-gradient(transparent 55%, rgb(242 210 75 / 0.8) 55%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Ruled form paper: lines spaced exactly one line-height apart, so text sits on them. */
+.ruled {
+  --line: 2rem;
+  line-height: var(--line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line) - 1px),
+    var(--color-rule) calc(var(--line) - 1px),
+    var(--color-rule) var(--line)
+  );
+}
+
+/* ---------- The one orchestrated moment: the specimen gets marked up on page load ---------- */
+
+@keyframes draw-pen {
+  from { background-size: 0% 2px; }
+  to { background-size: 100% 2px; }
+}
+
+@keyframes note-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.specimen-pen {
+  animation: draw-pen 0.9s ease-out both;
+}
+
+.specimen-note {
+  animation: note-in 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen-pen,
+  .specimen-note {
+    animation: none;
+  }
+}
