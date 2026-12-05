@@ -14,13 +14,13 @@ and every experiment can be re-run with the scripts in `backend/experiments/`.
 
 **Metrics:** Hit@1 (is the correct article ranked first?), Hit@5 (is it in the top 5?).
 
-| Model                 | Chunking  | Hit@1 | Hit@5     |
-| --------------------- | --------- | ----- | --------- |
-| multilingual-e5-small | article   | 5/23  | 7/23      |
-| multilingual-e5-base  | article   | 8/23  | 14/23     |
-| multilingual-e5-base  | paragraph | 4/23  | 16/23     |
-| bge-m3                | article   | 8/23  | 15/23     |
-| **bge-m3**            | **paragraph** | 7/23 | **17/23** |
+| Model                 | Chunking      | Hit@1 | Hit@5     |
+| --------------------- | ------------- | ----- | --------- |
+| multilingual-e5-small | article       | 5/23  | 7/23      |
+| multilingual-e5-base  | article       | 8/23  | 14/23     |
+| multilingual-e5-base  | paragraph     | 4/23  | 16/23     |
+| bge-m3                | article       | 8/23  | 15/23     |
+| **bge-m3**            | **paragraph** | 7/23  | **17/23** |
 
 **Findings:**
 
@@ -42,13 +42,13 @@ and every experiment can be re-run with the scripts in `backend/experiments/`.
 **Setup:** 768-dimensional vectors. Task types RETRIEVAL_QUERY / RETRIEVAL_DOCUMENT for
 gemini-embedding-001; the `task: search result | query:` and `title: ... | text:` formats for gemini-embedding-2.
 
-| Model                             | Chunking  | Hit@1     | Hit@5     |
-| --------------------------------- | --------- | --------- | --------- |
-| bge-m3 (best of Experiment 1)     | paragraph | 7/23      | 17/23     |
-| gemini-embedding-001              | article   | 16/23     | 21/23     |
-| gemini-embedding-001              | paragraph | 18/23     | 22/23     |
-| **gemini-embedding-2**            | article   | **18/23** | **23/23** |
-| **gemini-embedding-2**            | paragraph | **18/23** | **23/23** |
+| Model                         | Chunking  | Hit@1     | Hit@5     |
+| ----------------------------- | --------- | --------- | --------- |
+| bge-m3 (best of Experiment 1) | paragraph | 7/23      | 17/23     |
+| gemini-embedding-001          | article   | 16/23     | 21/23     |
+| gemini-embedding-001          | paragraph | 18/23     | 22/23     |
+| **gemini-embedding-2**        | article   | **18/23** | **23/23** |
+| **gemini-embedding-2**        | paragraph | **18/23** | **23/23** |
 
 **Findings:**
 
@@ -73,12 +73,12 @@ gemini-embedding-001; the `task: search result | query:` and `title: ... | text:
 **Test set:** The 29 clauses of a template rental contract widely used online
 (`template_contract.json`). 4 clauses have no matching article in the law and were excluded.
 
-| Test set        | Model              | Chunking  | Hit@1 | Hit@5 |
-| --------------- | ------------------ | --------- | ----- | ----- |
-| synthetic (23)  | gemini-embedding-2 | article   | 18/23 | 23/23 |
-| synthetic (23)  | gemini-embedding-2 | paragraph | 18/23 | 23/23 |
-| template (25)   | gemini-embedding-2 | article   | 20/25 | 25/25 |
-| template (25)   | gemini-embedding-2 | paragraph | 22/25 | 25/25 |
+| Test set       | Model              | Chunking  | Hit@1 | Hit@5 |
+| -------------- | ------------------ | --------- | ----- | ----- |
+| synthetic (23) | gemini-embedding-2 | article   | 18/23 | 23/23 |
+| synthetic (23) | gemini-embedding-2 | paragraph | 18/23 | 23/23 |
+| template (25)  | gemini-embedding-2 | article   | 20/25 | 25/25 |
+| template (25)  | gemini-embedding-2 | paragraph | 22/25 | 25/25 |
 
 **Findings:**
 
@@ -119,6 +119,39 @@ flash-lite on all 29 clauses: risk detection 4/5, no false alarm 16/17, out of s
 
 **Limitation:** The free tier allows 20 flash requests per day; a single test run (29 clauses) does not fit in one day.
 This led to batch analysis (several clauses per request), which is also how the application will work.
+
+## Experiment 5 — Batch analysis (5 Dec 2026)
+
+**Question:** Does analyzing 10 clauses per request (instead of one) reduce quality?
+
+**Setup:** The whole template contract (29 clauses) sent as one contract text through
+`analyze_contract`: masking → clause splitting → batched retrieval → batches of 10 clauses
+per LLM request (gemini-3.6-flash, batch prompt v4). 3 requests instead of 29.
+
+| All 29 clauses           | flash, batch |
+| ------------------------ | ------------ |
+| Risk detection           | **5/5**      |
+| No false alarm           | 15/17        |
+| Out-of-scope recognition | 3/4          |
+
+Same first 21 clauses as Experiment 4, for a fair comparison:
+
+|                          | flash, single (prompt v2) | flash, batch (prompt v4) |
+| ------------------------ | ------------------------- | ------------------------ |
+| Risk detection           | 4/4                       | 4/4                      |
+| No false alarm           | 10/13                     | 11/13                    |
+| Out-of-scope recognition | 2/2                       | 1/2                      |
+
+**Findings:**
+
+- Batching did not reduce quality, with 10× fewer requests. First complete flash run on all 29 clauses.
+- No risky clause was missed, including Genel 18 (missed by flash-lite in Experiment 4).
+- Genel 9 was flagged as risky by every model and mode so far; its label is a strong candidate for revision after legal review.
+- The new error (Genel 21: out_of_scope → green) is harmless: telling the user that a "the law applies" clause is fine is correct.
+- On the ambiguous clause Özel 6, the model found the subtle issue: 3 months is within the limit,
+  but handing the deposit to the landlord violates the rule that it must be kept in a bank account.
+
+**Decision:** Batch analysis (10 clauses per request) is used by the API.
 
 ## Notes
 

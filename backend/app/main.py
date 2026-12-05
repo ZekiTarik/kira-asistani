@@ -1,10 +1,195 @@
-from fastapi import FastAPI
+"""
+Kira Asistanı API.
+Run locally (from the backend folder):  fastapi dev app/main.py
+Interactive documentation:              http://127.0.0.1:8000/docs
+"""
+import logging
+import os
+import threading
+from contextlib import asynccontextmanager
+from datetime import date
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+from slowapi import Limiter
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
+
+from app.contract import ContractTooLong, analyze_contract
+from app.gemini_client import AIServiceUnavailable
+from app.retrieval import LawRetriever
+
+# ---------- Limits (protect the API quota and our budget) ----------
+
+MIN_CHARS = 50
+MAX_CHARS = 25_000
+MAX_CLAUSES = 60
+RATE_LIMIT_PER_IP = os.getenv("RATE_LIMIT_PER_IP", "5/hour")
+DAILY_ANALYSIS_LIMIT = int(os.getenv("DAILY_ANALYSIS_LIMIT", "100"))
+
+# Origins allowed to call the API from a browser (the web frontend). Comma-separated.
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+
+logger = logging.getLogger("kira_asistani")
+
+DISCLAIMER = (
+    "Bu analiz yapay zeka tarafından üretilmiştir ve hukuki tavsiye değildir. "
+    "Önemli kararlar için bir avukata danışın."
+)
+
+
+class DailyBudget:
+    """
+    Site-wide cap on analyses per day, so even a bot attack has a known ceiling.
+    Kept in memory: it resets when the server restarts, which is acceptable as a second
+    line of defense next to the per-IP limit and the spending cap on the API account.
+    """
+
+    def __init__(self, limit):
+        self.limit = limit
+        self.day = None
+        self.used = 0
+        self.lock = threading.Lock()  # Requests can arrive at the same time.
+
+    def try_consume(self):
+        with self.lock:
+            today = date.today()
+            if self.day != today:
+                self.day, self.used = today, 0
+            if self.used >= self.limit:
+                return False
+            self.used += 1
+            return True
+
+
+# ---------- Request / response shapes (also shown on /docs) ----------
+
+class AnalyzeRequest(BaseModel):
+    text: str = Field(
+        min_length=MIN_CHARS,
+        max_length=MAX_CHARS,
+        description="Full contract text. Numbered clauses (e.g. '1- ...') are detected automatically.",
+    )
+
+
+class CitedArticle(BaseModel):
+    article_no: int
+    title: str
+    heading_path: list[str]
+    text: str = Field(description="Official text of the article, taken from our data, never from the LLM.")
+
+
+class ClauseResult(BaseModel):
+    clause_id: str
+    text: str
+    risk: Literal["red", "yellow", "green", "out_of_scope"]
+    explanation: str
+    suggestion: str | None
+    cited_articles: list[CitedArticle]
+
+
+class AnalyzeResponse(BaseModel):
+    clauses: list[ClauseResult]
+    summary: dict[str, int] = Field(description="Number of clauses per risk level.")
+    model_version: str | None = Field(description="The model that actually answered (may be the fallback).")
+    disclaimer: str
+
+
+# ---------- Application ----------
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Runs once at startup: load the law articles and their vectors, then serve requests.
+    app.state.retriever = LawRetriever()
+    app.state.daily_budget = DailyBudget(DAILY_ANALYSIS_LIMIT)
+    yield
+
+
+limiter = Limiter(key_func=get_remote_address)
 
 # The title appears on the auto-generated documentation page (/docs).
-app = FastAPI(title="Kira Asistanı API")
+app = FastAPI(title="Kira Asistanı API", lifespan=lifespan)
+app.state.limiter = limiter
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
+
+
+@app.exception_handler(RateLimitExceeded)
+def rate_limit_exceeded(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "Çok fazla analiz isteği gönderdiniz. Lütfen bir süre sonra tekrar deneyin."},
+    )
 
 
 # Health check: lets us (and the hosting platform) see that the server is up.
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.post("/analyze", response_model=AnalyzeResponse)
+@limiter.limit(RATE_LIMIT_PER_IP)
+def analyze(request: Request, body: AnalyzeRequest):
+    # A plain "def" (not "async def") is intentional: the Gemini calls are blocking,
+    # and FastAPI runs plain functions in a thread pool so other requests are not held up.
+    if not request.app.state.daily_budget.try_consume():
+        raise HTTPException(
+            status_code=503,
+            detail="Bugünlük analiz kapasitemiz doldu. Lütfen yarın tekrar deneyin.",
+        )
+
+    retriever = request.app.state.retriever
+    try:
+        analyzed, model_version = analyze_contract(
+            body.text,
+            retriever,
+            max_clauses=MAX_CLAUSES,
+            quick=True,            # short retries: users should not wait minutes
+            use_fallback=True,     # try the fallback model if the main one is unavailable
+            cache_queries=False,   # never write a user's contract text to disk
+        )
+    except ContractTooLong:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Sözleşme çok uzun. En fazla {MAX_CLAUSES} madde analiz edilebilir.",
+        )
+    except AIServiceUnavailable:
+        raise HTTPException(
+            status_code=503,
+            detail="Yapay zeka servisi şu an yoğun. Lütfen birkaç dakika sonra tekrar deneyin.",
+        )
+    except Exception:
+        # Unexpected errors: log the details for us, show a short message to the user.
+        # (The log never contains the contract text, only the error and where it happened.)
+        logger.exception("Unexpected error during analysis")
+        raise HTTPException(status_code=500, detail="Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.")
+
+    clauses = []
+    summary = {"red": 0, "yellow": 0, "green": 0, "out_of_scope": 0}
+    for item in analyzed:
+        analysis = item["analysis"]
+        summary[analysis.risk] += 1
+        clauses.append(ClauseResult(
+            clause_id=item["clause_id"],
+            text=item["text"],
+            risk=analysis.risk,
+            explanation=analysis.explanation,
+            suggestion=analysis.suggestion,
+            # Article texts come from our own data, so users never see invented law text.
+            cited_articles=[
+                CitedArticle(**{k: retriever.articles[no][k] for k in ("article_no", "title", "heading_path", "text")})
+                for no in analysis.cited_articles
+            ],
+        ))
+
+    return AnalyzeResponse(
+        clauses=clauses, summary=summary, model_version=model_version, disclaimer=DISCLAIMER
+    )
