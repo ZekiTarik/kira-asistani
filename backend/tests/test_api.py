@@ -126,3 +126,28 @@ def test_rate_limit(client):
         assert client.post("/analyze", json={"text": CONTRACT}).status_code == 200
     response = client.post("/analyze", json={"text": CONTRACT})
     assert response.status_code == 429
+
+
+
+
+# ---------- /extract ----------
+
+def test_extract_returns_text(client):
+    response = client.post(
+        "/extract", files={"file": ("sozlesme.txt", "1- Kiracı özenle kullanır.".encode("utf-8"), "text/plain")}
+    )
+    assert response.status_code == 200
+    assert response.json() == {"filename": "sozlesme.txt", "text": "1- Kiracı özenle kullanır."}
+
+
+def test_extract_rejects_unsupported_file(client):
+    response = client.post("/extract", files={"file": ("foto.jpg", b"\xff\xd8\xff", "image/jpeg")})
+    assert response.status_code == 415
+    assert "PDF" in response.json()["detail"]
+
+
+def test_extract_refuses_text_longer_than_analysis_limit(client):
+    long_text = ("1- Kiracı bu maddeye uyar. " * 2000).encode("utf-8")  # > 25,000 characters
+    response = client.post("/extract", files={"file": ("uzun.txt", long_text, "text/plain")})
+    assert response.status_code == 413
+    assert "çok uzun" in response.json()["detail"]

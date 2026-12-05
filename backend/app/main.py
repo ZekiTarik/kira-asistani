@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from datetime import date
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
@@ -19,6 +19,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 from app.contract import ContractTooLong, analyze_contract
+from app.extraction import MAX_FILE_BYTES, ExtractionError, extract_text
 from app.gemini_client import AIServiceUnavailable
 from app.retrieval import LawRetriever
 
@@ -28,6 +29,7 @@ MIN_CHARS = 50
 MAX_CHARS = 25_000
 MAX_CLAUSES = 60
 RATE_LIMIT_PER_IP = os.getenv("RATE_LIMIT_PER_IP", "5/hour")
+EXTRACT_RATE_LIMIT_PER_IP = os.getenv("EXTRACT_RATE_LIMIT_PER_IP", "30/hour")  # no AI, so more generous
 DAILY_ANALYSIS_LIMIT = int(os.getenv("DAILY_ANALYSIS_LIMIT", "100"))
 
 # Origins allowed to call the API from a browser (the web frontend). Comma-separated.
@@ -73,6 +75,11 @@ class AnalyzeRequest(BaseModel):
         max_length=MAX_CHARS,
         description="Full contract text. Numbered clauses (e.g. '1- ...') are detected automatically.",
     )
+
+
+class ExtractResponse(BaseModel):
+    filename: str
+    text: str = Field(description="Text extracted from the file, to be reviewed by the user before analysis.")
 
 
 class CitedArticle(BaseModel):
@@ -125,7 +132,7 @@ app.add_middleware(
 def rate_limit_exceeded(request: Request, exc: RateLimitExceeded):
     return JSONResponse(
         status_code=429,
-        content={"detail": "Çok fazla analiz isteği gönderdiniz. Lütfen bir süre sonra tekrar deneyin."},
+        content={"detail": "Çok fazla istek gönderdiniz. Lütfen bir süre sonra tekrar deneyin."},
     )
 
 
@@ -133,6 +140,29 @@ def rate_limit_exceeded(request: Request, exc: RateLimitExceeded):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.post("/extract", response_model=ExtractResponse)
+@limiter.limit(EXTRACT_RATE_LIMIT_PER_IP)
+def extract(request: Request, file: UploadFile = File(description="A .pdf, .docx or .txt contract file")):
+    # Read at most one byte more than the limit: enough to detect an oversized file
+    # without loading all of it into memory. The file is never stored.
+    data = file.file.read(MAX_FILE_BYTES + 1)
+    try:
+        text = extract_text(file.filename, data)
+    except ExtractionError as error:
+        raise HTTPException(status_code=error.status_code, detail=str(error))
+
+    # Refuse instead of silently cutting the text: the last clauses would never be analyzed.
+    if len(text) > MAX_CHARS:
+        raise HTTPException(
+            status_code=413,
+            detail=(
+                f"Dosyadaki metin çok uzun ({len(text):,} karakter). En fazla {MAX_CHARS:,} karakter "
+                "analiz edilebilir; yalnızca sözleşme maddelerini kopyalayıp yapıştırmayı deneyin."
+            ).replace(",", "."),
+        )
+    return ExtractResponse(filename=file.filename or "", text=text)
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)
