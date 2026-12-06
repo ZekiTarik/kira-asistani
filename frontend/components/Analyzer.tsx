@@ -3,14 +3,19 @@
 import { useRef, useState } from "react";
 
 import ContractReport from "@/components/ContractReport";
-import { AnalyzeError, analyzeContract } from "@/lib/api";
+import { ApiError, SUPPORTED_FILE_TYPES, analyzeContract, checkFile, extractText } from "@/lib/api";
 import { SAMPLE_CONTRACT, SAMPLE_RESULT } from "@/lib/sample";
 import type { AnalyzeResponse } from "@/lib/types";
 
 const MIN_CHARS = 50;
 const MAX_CHARS = 25_000;
 
-type Status = "idle" | "loading" | "error";
+// reading: a file is being converted to text; loading: the contract is being analyzed.
+type Status = "idle" | "reading" | "loading" | "error";
+
+function messageOf(err: unknown) {
+  return err instanceof ApiError ? err.message : "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
+}
 
 // The interactive part of the home page. The intro text and the specimen are rendered on
 // the server and passed in, so only the form and the report run in the browser.
@@ -18,10 +23,23 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   const [text, setText] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [sourceFile, setSourceFile] = useState<string | null>(null); // name of the file the text came from
+  const [dragging, setDragging] = useState(false);
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
   const [isSample, setIsSample] = useState(false);
   const [reportId, setReportId] = useState(0); // a new id resets the report's filter
   const reportRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const reading = status === "reading";
+  const loading = status === "loading";
+  const busy = reading || loading;
+
+  function fail(message: string) {
+    setStatus("error");
+    setError(message);
+  }
 
   function showReport(data: AnalyzeResponse, sample: boolean) {
     setResult(data);
@@ -35,8 +53,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (text.trim().length < MIN_CHARS) {
-      setStatus("error");
-      setError(`Lütfen sözleşme metnini yapıştırın (en az ${MIN_CHARS} karakter).`);
+      fail(`Lütfen sözleşme metnini yapıştırın ya da bir dosya yükleyin (en az ${MIN_CHARS} karakter).`);
       return;
     }
     setStatus("loading");
@@ -44,18 +61,59 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
     try {
       showReport(await analyzeContract(text), false);
     } catch (err) {
-      setStatus("error");
-      setError(err instanceof AnalyzeError ? err.message : "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.");
+      fail(messageOf(err));
     }
+  }
+
+  // The text is only placed in the box, not analyzed: the user reviews it first.
+  async function readFile(file: File) {
+    const problem = checkFile(file);
+    if (problem) {
+      fail(problem);
+      return;
+    }
+    setStatus("reading");
+    setError("");
+    try {
+      const data = await extractText(file);
+      setText(data.text);
+      setSourceFile(data.filename || file.name);
+      setStatus("idle");
+      textareaRef.current?.focus();
+    } catch (err) {
+      fail(messageOf(err));
+    }
+  }
+
+  function handleFileChosen(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = ""; // so choosing the same file again still triggers a change
+    if (file) readFile(file);
+  }
+
+  function handleDragOver(event: React.DragEvent) {
+    event.preventDefault(); // without this the browser opens the file instead of dropping it here
+    if (event.dataTransfer.types.includes("Files")) setDragging(true);
+  }
+
+  function handleDragLeave(event: React.DragEvent) {
+    // Ignore leaving the textarea for a child of the same drop area.
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+  }
+
+  function handleDrop(event: React.DragEvent) {
+    event.preventDefault();
+    setDragging(false);
+    const file = event.dataTransfer.files[0];
+    if (file && !busy) readFile(file);
   }
 
   function showSample() {
     setText(SAMPLE_CONTRACT);
+    setSourceFile(null);
     setError("");
     showReport(SAMPLE_RESULT, true);
   }
-
-  const loading = status === "loading";
 
   return (
     <>
@@ -64,24 +122,70 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
           {intro}
 
           <form onSubmit={handleSubmit} className="mt-10">
-            <label htmlFor="contract" className="text-sm font-semibold">
-              Sözleşme metni
-            </label>
-            <textarea
-              id="contract"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              maxLength={MAX_CHARS}
-              rows={9}
-              placeholder={"Sözleşmenin metnini buraya yapıştırın.\nNumaralı maddeler (1-, 2-, 3- …) otomatik olarak ayrılır."}
-              className="mt-2 block w-full resize-y border border-rule bg-sheet px-4 py-3 font-serif text-base leading-7 placeholder:text-ink-soft/70 focus:border-stamp focus:outline-none"
-              aria-describedby="privacy-note"
-            />
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <label htmlFor="contract" className="text-sm font-semibold">
+                Sözleşme metni
+              </label>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={busy}
+                className="text-sm font-semibold text-stamp underline-offset-4 hover:underline disabled:cursor-wait disabled:opacity-70"
+              >
+                {reading ? "Dosya okunuyor…" : "Dosyadan yükle"}
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept={SUPPORTED_FILE_TYPES.join(",")}
+                onChange={handleFileChosen}
+                className="hidden"
+                tabIndex={-1}
+                aria-hidden="true"
+              />
+            </div>
+
+            <div
+              className="relative mt-2"
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <textarea
+                ref={textareaRef}
+                id="contract"
+                value={text}
+                onChange={(e) => {
+                  setText(e.target.value);
+                  if (!e.target.value) setSourceFile(null); // the box was cleared: the file note no longer applies
+                }}
+                maxLength={MAX_CHARS}
+                rows={9}
+                placeholder={
+                  "Sözleşmenin metnini buraya yapıştırın ya da PDF, Word veya TXT dosyasını bu alana sürükleyin.\n" +
+                  "Numaralı maddeler (1-, 2-, 3- …) otomatik olarak ayrılır."
+                }
+                className="block w-full resize-y border border-rule bg-sheet px-4 py-3 font-serif text-base leading-7 placeholder:text-ink-soft/70 focus:border-stamp focus:outline-none"
+                aria-describedby="privacy-note"
+              />
+              {dragging && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center border-2 border-dashed border-stamp bg-sheet/95">
+                  <p className="font-serif text-lg text-stamp">Dosyayı bırakın, metni buraya aktaralım.</p>
+                </div>
+              )}
+            </div>
+
+            {sourceFile && (
+              <p className="mt-2 text-sm text-ink-soft">
+                Metin <span className="font-semibold text-ink">{sourceFile}</span> dosyasından alındı. Kontrol edip
+                incelemeye gönderin.
+              </p>
+            )}
 
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
               <button
                 type="submit"
-                disabled={loading}
+                disabled={busy}
                 className="bg-stamp px-6 py-3 font-semibold text-sheet transition-colors hover:bg-stamp-dark disabled:cursor-wait disabled:opacity-70"
               >
                 {loading ? "İnceleniyor…" : "Sözleşmeyi incele"}
@@ -89,7 +193,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
               <button
                 type="button"
                 onClick={showSample}
-                disabled={loading}
+                disabled={busy}
                 className="font-semibold text-stamp underline-offset-4 hover:underline"
               >
                 Örnek analizi gör
@@ -98,6 +202,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
 
             {/* aria-live: screen readers announce loading and error messages when they appear. */}
             <div aria-live="polite" className="mt-4 min-h-6 text-sm">
+              {reading && <p className="text-ink-soft">Dosyadaki metin okunuyor…</p>}
               {loading && (
                 <p className="text-ink-soft">Maddeler kanunla karşılaştırılıyor. Bu işlem yarım dakika kadar sürebilir.</p>
               )}
@@ -105,7 +210,8 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
             </div>
 
             <p id="privacy-note" className="mt-2 max-w-lg text-sm leading-relaxed text-ink-soft">
-              Sözleşmeniz saklanmaz. Kimlik numarası, IBAN, telefon ve e-posta bilgileri analizden önce gizlenir.
+              Yüklediğiniz dosya ve sözleşme metni saklanmaz. Kimlik numarası, IBAN, telefon ve e-posta bilgileri
+              analizden önce gizlenir.
             </p>
           </form>
         </div>

@@ -25,3 +25,10 @@ export interface AnalyzeResponse {
   model_version: string | null;
   disclaimer: string;
 }
+
+
+// Returned by POST /extract: the text read from an uploaded file.
+export interface ExtractResponse {
+  filename: string;
+  text: string;
+}

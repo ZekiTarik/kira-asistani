@@ -1,11 +1,26 @@
-import type { AnalyzeResponse } from "./types";
+import type { AnalyzeResponse, ExtractResponse } from "./types";
 
 // Address of the backend. Set NEXT_PUBLIC_API_URL in .env.local (development)
 // or in the hosting settings (production).
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
+const GENERIC_ERROR = "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
+const NETWORK_ERROR = "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+
+// Must match the backend (backend/app/extraction.py). Checked here too, so the user
+// gets an answer at once instead of after an upload.
+export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+export const SUPPORTED_FILE_TYPES = [".pdf", ".docx", ".txt"];
+
 // An error whose message can be shown to the user as it is.
-export class AnalyzeError extends Error {}
+export class ApiError extends Error {}
+
+// The API sends user-facing Turkish messages in "detail" (413, 415, 422, 429, 503, 500).
+async function errorFrom(response: Response): Promise<ApiError> {
+  const body: unknown = await response.json().catch(() => null);
+  const detail = (body as { detail?: unknown } | null)?.detail;
+  return new ApiError(typeof detail === "string" ? detail : GENERIC_ERROR);
+}
 
 export async function analyzeContract(text: string): Promise<AnalyzeResponse> {
   let response: Response;
@@ -16,20 +31,48 @@ export async function analyzeContract(text: string): Promise<AnalyzeResponse> {
       body: JSON.stringify({ text }),
     });
   } catch {
-    throw new AnalyzeError("Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+    throw new ApiError(NETWORK_ERROR);
   }
 
   if (!response.ok) {
+    // For /analyze, 422 comes from pydantic's length check and its "detail" is technical English.
     if (response.status === 422) {
-      throw new AnalyzeError("Metin çok kısa ya da çok uzun. En az 50, en fazla 25.000 karakterlik bir sözleşme metni girin.");
+      throw new ApiError("Metin çok kısa ya da çok uzun. En az 50, en fazla 25.000 karakterlik bir sözleşme metni girin.");
     }
-    // The API sends user-facing Turkish messages in "detail" for 413, 429, 503 and 500.
-    const body: unknown = await response.json().catch(() => null);
-    const detail = (body as { detail?: unknown } | null)?.detail;
-    throw new AnalyzeError(
-      typeof detail === "string" ? detail : "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
-    );
+    throw await errorFrom(response);
+  }
+  return response.json();
+}
+
+// Returns an error message for a file the backend would refuse, or null if it looks fine.
+export function checkFile(file: File): string | null {
+  const name = file.name.toLowerCase();
+  if (name.endsWith(".doc")) {
+    return "Eski Word biçimi (.doc) desteklenmiyor. Dosyayı Word’de açıp .docx olarak kaydedin ya da metni kopyalayıp yapıştırın.";
+  }
+  if (!SUPPORTED_FILE_TYPES.some((type) => name.endsWith(type))) {
+    return "Yalnızca PDF, Word (.docx) ve metin (.txt) dosyaları yüklenebilir.";
+  }
+  if (file.size > MAX_FILE_BYTES) {
+    return "Dosya çok büyük. En fazla 5 MB’lık bir dosya yükleyin.";
+  }
+  return null;
+}
+
+export async function extractText(file: File): Promise<ExtractResponse> {
+  const form = new FormData();
+  form.append("file", file); // the field name must match the backend parameter: file
+
+  let response: Response;
+  try {
+    // No Content-Type header: the browser sets multipart/form-data with the right boundary itself.
+    response = await fetch(`${API_URL}/extract`, { method: "POST", body: form });
+  } catch {
+    throw new ApiError(NETWORK_ERROR);
   }
 
+  if (!response.ok) {
+    throw await errorFrom(response);
+  }
   return response.json();
 }
