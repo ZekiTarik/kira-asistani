@@ -17,6 +17,25 @@ BATCH_SIZE = 10  # Number of clauses evaluated per request.
 class ContractTooLong(ValueError):
     """Raised when a contract has more clauses than allowed."""
 
+# Words that appear in every rental contract: kira, kiracı, kiralayan, kiralanan, kiraya veren,
+# and the older terms müstecir (tenant), mecur (the rented property) and icar (lease).
+RENTAL_TERMS = re.compile(r"\b(?:kira\w*|müstecir\w*|mecur\w*|icar\w*)", re.IGNORECASE)
+LONG_TEXT_CHARS = 1000
+
+
+def looks_like_rental_contract(text):
+    """
+    A quick check without AI, so a whole document of another kind (an employment contract,
+    a random PDF) is refused before it uses several API calls.
+    Short texts always pass: a user may paste a single clause that names no party
+    ("Kapılar ve pencereler sağlam teslim edilmiştir."), and it costs at most one call.
+    Longer texts need at least three rental terms, since other contracts may mention rent
+    once (for example a housing allowance in an employment contract).
+    """
+    if len(text) < LONG_TEXT_CHARS:
+        return True
+    return len(RENTAL_TERMS.findall(text)) >= 3
+
 
 # Clause starts such as "1- ...", "1. ...", "1) ...", "Madde 1 - ...".
 CLAUSE_START = re.compile(r"^\s*(?:madde\s*)?(\d+)\s*[-.)–]\s*(.*)$", re.IGNORECASE)

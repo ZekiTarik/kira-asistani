@@ -1,4 +1,4 @@
-from app.contract import split_into_clauses
+from app.contract import looks_like_rental_contract, split_into_clauses
 
 
 def test_splits_numbered_clauses_with_sections():
@@ -79,3 +79,24 @@ def test_clause_that_mentions_this_contract_is_kept():
     assert clauses[0]["text"] == (
         "Kefil, kiracının borçlarından sorumludur. İşbu sözleşmeden doğan damga vergisi kiracıya aittir."
     )
+
+
+
+def test_recognizes_a_long_rental_contract():
+    text = (
+        "KİRA SÖZLEŞMESİ\n"
+        + "1- Taraflar bu maddeye uyar.\n" * 60
+        + "2- Kira her ayın 5'inde ödenir. Kiraya veren makbuz verir."
+    )
+    assert looks_like_rental_contract(text)
+
+
+def test_rejects_a_long_document_of_another_kind():
+    # An employment contract that mentions rent only once (a housing allowance).
+    text = "İŞ SÖZLEŞMESİ\n" + "1- İşçi mesai saatlerine uyar.\n" * 60 + "2- İşçiye aylık kira yardımı yapılır."
+    assert not looks_like_rental_contract(text)
+
+
+def test_short_texts_always_pass():
+    # A single pasted clause may name no party at all; the AI marks it if it is off-topic.
+    assert looks_like_rental_contract("Kapılar, pencereler ve sıhhi tesisat sağlam olarak teslim edilmiştir.")
