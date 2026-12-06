@@ -21,33 +21,82 @@ class ContractTooLong(ValueError):
 # Clause starts such as "1- ...", "1. ...", "1) ...", "Madde 1 - ...".
 CLAUSE_START = re.compile(r"^\s*(?:madde\s*)?(\d+)\s*[-.)–]\s*(.*)$", re.IGNORECASE)
 
+# A clause number in the middle of a line, after the end of a sentence: "... zorundadır. 3- Kiracı ...".
+# The number must be followed by an upper-case letter; split_into_clauses also checks that it is
+# the NEXT number, so "15 gün" or "5. madde" inside a sentence is never treated as a clause start.
+INLINE_CLAUSE_START = re.compile(r"(?<=[.;:])\s+(\d+)\s*[-.)–]\s*(?=[A-ZÇĞİÖŞÜ])")
+
+# The closing statement of a contract: "İşbu Sözleşme; 21 genel ve 8 özel koşuldan ibaret olup ...
+# 2 nüsha olarak imza altına alınmıştır." It is followed by the signature lines.
+CLOSING_START = re.compile(r"^[İI]ş\s?bu\s+sözleşme\b", re.IGNORECASE)
+CLOSING_WORDS = re.compile(r"imza|nüsha", re.IGNORECASE)
+
+
+def _is_closing_statement(lines, i):
+    """True if lines[i] starts the closing statement (checked together with the next two lines)."""
+    if not CLOSING_START.match(lines[i]):
+        return False
+    following = " ".join(lines[i : i + 3])
+    return bool(CLOSING_WORDS.search(following))
+
+
+def _split_inline_clauses(clause_id, number, text):
+    """Splits "... zorundadır. 3- Kiracı ..." into separate clauses, if 3 is the next number."""
+    prefix = clause_id[: -len(str(number))]  # "Genel 2" -> "Genel "
+    parts = []
+    while True:
+        expected = number + 1
+        match = next((m for m in INLINE_CLAUSE_START.finditer(text) if int(m.group(1)) == expected), None)
+        if match is None:
+            break
+        parts.append({"clause_id": f"{prefix}{number}", "number": number, "text": text[: match.start()].strip()})
+        number, text = expected, text[match.end():]
+    parts.append({"clause_id": f"{prefix}{number}", "number": number, "text": text.strip()})
+    return parts
+
 
 def split_into_clauses(text):
     """
     Splits contract text into numbered clauses.
     Upper-case section headings ("GENEL KOŞULLAR") are prefixed to the clause id: "Genel 3".
+    A clause number in the middle of a line is also a clause start if it is the next number.
+    The closing statement ("İşbu Sözleşme ... imza altına alınmıştır") and signatures are left out.
     If no numbered clauses are found, each paragraph becomes a clause.
     """
     clauses = []
     section = ""
-    for line in text.splitlines():
-        line = line.strip()
-        if not line:
-            continue
+    in_closing = False
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    for i, line in enumerate(lines):
         match = CLAUSE_START.match(line)
         if match:
-            clause_id = f"{section} {match.group(1)}".strip()
-            clauses.append({"clause_id": clause_id, "text": match.group(2)})
+            in_closing = False
+            number = int(match.group(1))
+            clause_id = f"{section} {number}".strip()
+            clauses.append({"clause_id": clause_id, "number": number, "text": match.group(2)})
         elif line.isupper() and len(line) < 60:
+            in_closing = False
             section = line.split()[0].capitalize()  # "GENEL KOŞULLAR" -> "Genel"
+        elif in_closing:
+            continue  # rest of the closing statement and the signature lines
+        elif clauses and _is_closing_statement(lines, i):
+            in_closing = True
         elif clauses:
             clauses[-1]["text"] += " " + line  # Continuation of the previous clause.
+
+    # Second pass: split clauses that Word (or a copy-paste) merged into one line.
+    clauses = [
+        part
+        for clause in clauses
+        for part in _split_inline_clauses(clause["clause_id"], clause["number"], clause["text"])
+    ]
+    for clause in clauses:
+        del clause["number"]  # only needed while splitting
 
     if not clauses:
         paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
         clauses = [{"clause_id": str(i), "text": p} for i, p in enumerate(paragraphs, start=1)]
     return clauses
-
 
 def analyze_contract(
     text, retriever, *, max_clauses=None, quick=False, use_fallback=False, cache_queries=True
