@@ -15,11 +15,11 @@ export const SUPPORTED_FILE_TYPES = [".pdf", ".docx", ".txt"];
 // An error whose message can be shown to the user as it is.
 export class ApiError extends Error {}
 
-// The API sends user-facing Turkish messages in "detail" (413, 415, 422, 429, 503, 500).
-async function errorFrom(response: Response): Promise<ApiError> {
+// If "detail" is not a Turkish sentence, the fallback message is shown instead.
+async function errorFrom(response: Response, fallback = GENERIC_ERROR): Promise<ApiError> {
   const body: unknown = await response.json().catch(() => null);
   const detail = (body as { detail?: unknown } | null)?.detail;
-  return new ApiError(typeof detail === "string" ? detail : GENERIC_ERROR);
+  return new ApiError(typeof detail === "string" ? detail : fallback);
 }
 
 export async function analyzeContract(text: string): Promise<AnalyzeResponse> {
@@ -34,12 +34,14 @@ export async function analyzeContract(text: string): Promise<AnalyzeResponse> {
     throw new ApiError(NETWORK_ERROR);
   }
 
-  if (!response.ok) {
-    // For /analyze, 422 comes from pydantic's length check and its "detail" is technical English.
-    if (response.status === 422) {
-      throw new ApiError("Metin çok kısa ya da çok uzun. En az 50, en fazla 25.000 karakterlik bir sözleşme metni girin.");
-    }
-    throw await errorFrom(response);
+    if (!response.ok) {
+    // A 422 is either our Turkish message ("not a rental contract") or pydantic's length check,
+    // whose "detail" is a list in technical English; for the latter we show our own sentence.
+    const fallback =
+      response.status === 422
+        ? "Metin çok kısa ya da çok uzun. En az 50, en fazla 25.000 karakterlik bir sözleşme metni girin."
+        : GENERIC_ERROR;
+    throw await errorFrom(response, fallback);
   }
   return response.json();
 }

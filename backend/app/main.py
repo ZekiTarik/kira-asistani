@@ -18,7 +18,7 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from app.contract import ContractTooLong, analyze_contract
+from app.contract import ContractTooLong, analyze_contract, looks_like_rental_contract
 from app.extraction import MAX_FILE_BYTES, ExtractionError, extract_text
 from app.gemini_client import AIServiceUnavailable
 from app.retrieval import LawRetriever
@@ -170,6 +170,16 @@ def extract(request: Request, file: UploadFile = File(description="A .pdf, .docx
 def analyze(request: Request, body: AnalyzeRequest):
     # A plain "def" (not "async def") is intentional: the Gemini calls are blocking,
     # and FastAPI runs plain functions in a thread pool so other requests are not held up.
+        # Checked first, so a wrong document uses neither the daily budget nor the AI quota.
+    if not looks_like_rental_contract(body.text):
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Bu metin bir kira sözleşmesine benzemiyor. Kira Asistanı yalnızca konut kira "
+                "sözleşmelerini inceler; kira sözleşmenizin metnini yapıştırın ya da dosyasını yükleyin."
+            ),
+        )
+    
     if not request.app.state.daily_budget.try_consume():
         raise HTTPException(
             status_code=503,

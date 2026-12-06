@@ -151,3 +151,16 @@ def test_extract_refuses_text_longer_than_analysis_limit(client):
     response = client.post("/extract", files={"file": ("uzun.txt", long_text, "text/plain")})
     assert response.status_code == 413
     assert "çok uzun" in response.json()["detail"]
+
+
+
+def test_rejects_documents_that_are_not_rental_contracts(client, monkeypatch):
+    def must_not_be_called(*args, **kwargs):
+        raise AssertionError("no AI call for a document that is not a rental contract")
+
+    monkeypatch.setattr(analysis, "generate_json", must_not_be_called)
+    text = "İŞ SÖZLEŞMESİ\n" + "1- İşçi, işverenin talimatlarına uymak zorundadır.\n" * 30
+    response = client.post("/analyze", json={"text": text})
+
+    assert response.status_code == 422
+    assert "kira sözleşmesine benzemiyor" in response.json()["detail"]
