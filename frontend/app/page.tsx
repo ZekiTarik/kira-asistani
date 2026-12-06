@@ -9,7 +9,7 @@ const GITHUB_URL = "https://github.com/ZekiTarik/kira-asistani";
 const STEPS = [
   {
     title: "Maddelere ayırır",
-    text: "Sözleşmenizi numaralı maddelerine böler. Kimlik numarası, IBAN, telefon ve e-posta gibi bilgileri bu aşamada gizler.",
+    text: "Yapıştırdığınız metni ya da yüklediğiniz PDF, Word veya TXT dosyasını numaralı maddelerine böler. Kimlik numarası, IBAN, telefon ve e-posta gibi bilgileri bu aşamada gizler.",
   },
   {
     title: "İlgili kanun maddesini bulur",
@@ -62,8 +62,13 @@ export default function Home() {
                 <p className="mt-2 leading-relaxed text-ink-soft">{step.text}</p>
               </li>
             ))}
-          </ol>
+                    </ol>
           <p className="mt-12 max-w-2xl leading-relaxed text-ink-soft">
+            Kira Asistanı öncelikle kiracılar için tasarlandı: imzalamadan önce hangi maddeleri sorgulamanız
+            gerektiğini gösterir. Ev sahipleri de sözleşmelerinde kanunla çelişen, yani mahkemede geçersiz
+            sayılabilecek bir madde olup olmadığını görmek için kullanabilir.
+          </p>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
             Kanun metni Resmî Gazete’de yayımlanan haliyle{" "}
             <a href="https://www.mevzuat.gov.tr" className="text-stamp underline underline-offset-4">mevzuat.gov.tr</a>{" "}
             adresinden alınmıştır. Uyarıların altında gösterilen kanun maddeleri yapay zekâ tarafından yazılmaz,
