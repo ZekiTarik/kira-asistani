@@ -24,3 +24,58 @@ def test_falls_back_to_paragraphs():
 
     assert [c["clause_id"] for c in clauses] == ["1", "2"]
     assert clauses[1]["text"] == "İkinci paragraf\nikinci satır."
+
+
+
+def test_splits_next_clause_number_in_the_middle_of_a_line():
+    # Word sometimes merges two clauses into one paragraph when text is pasted.
+    text = (
+        "GENEL KOŞULLAR\n"
+        "1- Kiracı, kiralananı özenle kullanmak zorundadır.\n"
+        "2- Kiracı, komşulara iyi niyetle davranır. 3- Kiracı alt kiraya veremez.\n"
+        "4- Kiracı değişiklik yapamaz.\n"
+    )
+    clauses = split_into_clauses(text)
+
+    assert [c["clause_id"] for c in clauses] == ["Genel 1", "Genel 2", "Genel 3", "Genel 4"]
+    assert clauses[1]["text"] == "Kiracı, komşulara iyi niyetle davranır."
+    assert clauses[2]["text"] == "Kiracı alt kiraya veremez."
+
+
+def test_numbers_inside_a_sentence_are_not_clause_starts():
+    # Only the NEXT number after punctuation starts a clause: "15 gün" and "5. madde" stay in the text.
+    text = (
+        "1- Kiracı bu işlemleri en geç 15 gün içinde yapar. 5. madde saklıdır.\n"
+        "2- Kira her ayın 5'inde ödenir.\n"
+    )
+    clauses = split_into_clauses(text)
+
+    assert [c["clause_id"] for c in clauses] == ["1", "2"]
+    assert clauses[0]["text"] == "Kiracı bu işlemleri en geç 15 gün içinde yapar. 5. madde saklıdır."
+
+
+def test_closing_statement_and_signatures_are_not_part_of_the_last_clause():
+    text = (
+        "ÖZEL KOŞULLAR\n"
+        "8- Uyuşmazlıklarda Ankara mahkemeleri yetkilidir.\n"
+        "İşbu Sözleşme; 21 (yirmi bir) genel ve 8 (sekiz) özel koşuldan ibaret olup\n"
+        "../../20.. tarihinde 2 (iki) nüsha olarak imza altına alınmıştır.\n"
+        "Kiracı Müteselsil Borçlu ve Kefil Kiralayan\n"
+    )
+    clauses = split_into_clauses(text)
+
+    assert [c["clause_id"] for c in clauses] == ["Özel 8"]
+    assert clauses[0]["text"] == "Uyuşmazlıklarda Ankara mahkemeleri yetkilidir."
+
+
+def test_clause_that_mentions_this_contract_is_kept():
+    # "İşbu sözleşme..." inside a clause is ordinary text, not the closing statement.
+    text = (
+        "5- Kefil, kiracının borçlarından sorumludur.\n"
+        "İşbu sözleşmeden doğan damga vergisi kiracıya aittir.\n"
+    )
+    clauses = split_into_clauses(text)
+
+    assert clauses[0]["text"] == (
+        "Kefil, kiracının borçlarından sorumludur. İşbu sözleşmeden doğan damga vergisi kiracıya aittir."
+    )
