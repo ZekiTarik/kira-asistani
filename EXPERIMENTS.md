@@ -161,3 +161,36 @@ Same first 21 clauses as Experiment 4, for a fair comparison:
   Saved results of the older versions were converted and can still be shown, e.g.
   `python -m experiments.eval_clause_analysis --model gemini-3.5-flash-lite --prompt-version 2`.
   All retrieval and analysis results were verified to be identical after the refactor.
+
+## Experiment 6: Larger evaluation set (78 clauses, 3 contracts)
+
+**Question:** Do the batch-analysis results hold on more risky clauses and other contract formats?
+
+**Set:** `data/eval/contracts.json` adds two contracts written for this project in common market styles
+(no copied text, no real personal data): `emlak_ofisi` ("Madde N -" numbering, party details at the top,
+14 risky clauses) and `site_konut` ("1)" numbering, GENEL/ÖZEL sections, two clauses merged on one line,
+closing statement, 9 risky clauses). Every label states the TBK article it relies on.
+Together with the template contract: 78 clauses (28 risky, 37 compliant, 8 out of scope, 5 ambiguous).
+`tests/test_eval_data.py` checks offline that each contract splits into exactly the labelled clause ids.
+
+**Found while building the set (fixed, with tests):** an upper-case title ("KİRA SÖZLEŞMESİ") was taken
+as a section name; Python's `lower()` turned "İ" into "i" + a combining dot ("Ki̇ra"); a signature line
+was appended to the last clause.
+
+**Result** (gemini-3.6-flash, batch prompt v4, batches in parallel):
+
+|                | Template | emlak_ofisi         | site_konut          | All       |
+| -------------- | -------- | ------------------- | ------------------- | --------- |
+| Risk detection | 5/5      | 14/14               | 9/9                 | **28/28** |
+| No false alarm | 15/17    | 11/11               | 9/9                 | **35/37** |
+| Out of scope   | 3/4      | 2/2                 | 1/2                 | **6/8**   |
+| Time           | —        | 32.0 s (28 clauses) | 29.0 s (21 clauses) |           |
+
+**Errors:** the two false alarms (template Genel 9, Genel 11) are the clauses already marked for legal
+review; the model's reading (repairs from normal use are not "cleaning and maintenance" under TBK 317)
+is defensible. Labels are not changed to match the model. The two out-of-scope misses were answered
+green, which does not mislead the user. No risky clause was missed.
+
+**Limits:** 28/28 on a small set means the true detection rate is likely above about 88%, not 100%.
+The new risky clauses are mostly textbook violations; real contracts often word them more subtly.
+Next: add grey-area clauses and have a lawyer review the labels.

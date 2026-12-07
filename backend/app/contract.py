@@ -57,6 +57,21 @@ CLOSING_START = re.compile(r"^[İI]ş\s?bu\s+sözleşme\b", re.IGNORECASE)
 CLOSING_WORDS = re.compile(r"imza|nüsha", re.IGNORECASE)
 
 
+# A signature line under the contract: only party names such as "Kiraya Veren   Kiracı   Kefil".
+SIGNATURE_LINE = re.compile(
+    r"^(?:(?:kiraya\s+veren|kiralayan|kiracı|kefil|müteselsil|borçlu|garantör|imza|ve)\s*[:/]?\s*)+$",
+    re.IGNORECASE,
+)
+
+
+def _section_name(heading):
+    """
+    "GENEL KOŞULLAR" -> "Genel". Turkish-aware: Python's lower() turns "İ" into "i" plus a
+    combining dot (so "KİRA" would read "Ki̇ra"), and "I" into "i" instead of "ı".
+    """
+    word = heading.split()[0]
+    return word[0] + word[1:].replace("İ", "i").replace("I", "ı").lower()
+
 def _is_closing_statement(lines, i):
     """True if lines[i] starts the closing statement (checked together with the next two lines)."""
     if not CLOSING_START.match(lines[i]):
@@ -85,7 +100,8 @@ def split_into_clauses(text):
     Splits contract text into numbered clauses.
     Upper-case section headings ("GENEL KOŞULLAR") are prefixed to the clause id: "Genel 3".
     A clause number in the middle of a line is also a clause start if it is the next number.
-    The closing statement ("İşbu Sözleşme ... imza altına alınmıştır") and signatures are left out.
+    The closing statement ("İşbu Sözleşme ... imza altına alınmıştır") and signature lines are left out;
+    an upper-case document title such as "KİRA SÖZLEŞMESİ" is not used as a section name.
     If no numbered clauses are found, each paragraph becomes a clause.
     """
     clauses = []
@@ -101,7 +117,10 @@ def split_into_clauses(text):
             clauses.append({"clause_id": clause_id, "number": number, "text": match.group(2)})
         elif line.isupper() and len(line) < 60:
             in_closing = False
-            section = line.split()[0].capitalize()  # "GENEL KOŞULLAR" -> "Genel"
+            if "SÖZLEŞME" not in line:  # "KİRA SÖZLEŞMESİ" is the document title, not a section
+                section = _section_name(line)  # "GENEL KOŞULLAR" -> "Genel"
+        elif SIGNATURE_LINE.match(line):
+            continue  # "Kiraya Veren   Kiracı" under the last clause
         elif in_closing:
             continue  # rest of the closing statement and the signature lines
         elif clauses and _is_closing_statement(lines, i):
@@ -187,3 +206,4 @@ def _analyze_batch(batch, options):
         batch[0]["clause_id"], batch[-1]["clause_id"], len(batch), time.perf_counter() - started, model_version,
     )
     return results, models
+

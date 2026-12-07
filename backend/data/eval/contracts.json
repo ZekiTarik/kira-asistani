@@ -1,0 +1,407 @@
+[
+  {
+    "name": "emlak_ofisi",
+    "description": "Typical real-estate-office template: 'Madde N -' numbering, party details at the top, no sections. Many tenant-unfriendly clauses.",
+    "text": "KİRA SÖZLEŞMESİ\nKiraya veren: Ayşe Demir, T.C. Kimlik No: 12345678901, Tel: 0532 123 45 67\nKiracı: Mehmet Kaya\nKiralanan: Moda Mah. Örnek Sok. No: 5 Daire: 3 Kadıköy/İstanbul\nAylık kira bedeli: 25.000 TL, Kira süresi: 1 yıl\nMadde 1 - Kiraya veren, konutu sözleşmenin başlangıç tarihinde oturmaya elverişli durumda teslim etmek ve kira süresince bu durumda bulundurmakla yükümlüdür.\nMadde 2 - Kiracı, sözleşmenin imzalanması sırasında dört aylık kira bedeli tutarında depozitoyu nakit olarak kiraya verene öder.\nMadde 3 - Kira bedeli, her yeni kira yılında bir önceki yılın kira bedelinin yüzde 40 fazlası olarak uygulanır.\nMadde 4 - Kira bedelinin vadesinde ödenmemesi halinde kiracı, geciken her gün için aylık kira bedelinin yüzde biri oranında gecikme cezası öder.\nMadde 5 - Üst üste iki aylık kira bedelinin ödenmemesi halinde, sözleşme süresinin sonuna kadar işleyecek kira bedellerinin tamamı muaccel hale gelir.\nMadde 6 - Kiracı, işbu sözleşmeyle birlikte imzaladığı tarihi boş bırakılmış tahliye taahhütnamesi uyarınca, kiraya verenin talebi üzerine konutu boşaltmayı kabul eder.\nMadde 7 - Sözleşme süresinin sonunda kiraya veren, herhangi bir sebep göstermeksizin sözleşmeyi sona erdirebilir; kiracı bu durumda konutu boşaltmakla yükümlüdür.\nMadde 8 - Kiracı, kiraya verenin yazılı izni olmadan konutu kısmen veya tamamen başkasına kiralayamaz.\nMadde 9 - Elektrik, su ve doğal gaz tüketim bedelleri kiracıya aittir.\nMadde 10 - Konutun emlak vergisi kiraya veren tarafından ödenir.\nMadde 11 - Konutta sonradan ortaya çıkan her türlü arıza ve tesisat sorunu, sebebi ne olursa olsun kiracı tarafından giderilir.\nMadde 12 - Kiracı, konutun olağan kullanımı için gerekli temizlik ve bakım giderlerini karşılar.\nMadde 13 - Taraflar, fesih bildirimlerinin telefonla sözlü olarak yapılabileceğini kabul eder.\nMadde 14 - Kiracı, sözleşmenin sonunda konutun boyasını yaptırmanın yanı sıra kiraya verene bir aylık kira bedeli tutarında yıpranma payı öder.\nMadde 15 - Kiracı, kiraya verenin yazılı rızası olmadan konutta tadilat yapamaz.\nMadde 16 - Kira bedeli her ayın beşinci gününe kadar kiraya verenin banka hesabına ödenir.\nMadde 17 - Kira bedelinin ödenmemesi halinde kiraya veren, kiracıya yazılı olarak otuz gün süre verir ve bu sürede ödeme yapılmazsa sözleşmeyi feshedebilir.\nMadde 18 - Kira bedelinin bir gün dahi gecikmesi halinde kiraya veren, ihtara gerek kalmaksızın sözleşmeyi derhal feshedebilir.\nMadde 19 - Kiraya veren, dilediği zaman haber vermeksizin konuta girip kontrol yapabilir.\nMadde 20 - Kiracı, sözleşme süresi dolmadan konutu boşaltırsa kalan sürenin bütün kira bedellerini peşin olarak öder.\nMadde 21 - Kiracı, kiraya verenden doğacak alacaklarını kira bedelinden mahsup etmeyeceğini ve takas hakkından şimdiden feragat ettiğini kabul eder.\nMadde 22 - Taraflardan her biri, kira ilişkisini kendisi için çekilmez hale getiren önemli sebeplerin varlığında, yasal fesih bildirim süresine uyarak sözleşmeyi feshedebilir.\nMadde 23 - Konutun satılması halinde kiracı, yeni malikin talebi üzerine bir ay içinde konutu boşaltmayı kabul eder.\nMadde 24 - Kiracı, sözleşme süresinin bitiminden en az on beş gün önce bildirimde bulunmadıkça sözleşme aynı koşullarla bir yıl uzamış sayılır.\nMadde 25 - Kiracı, kiraya verenin izni olmadan konutta evcil hayvan besleyemez.\nMadde 26 - Kiracı, kiraya verenin önceden bildirmesi koşuluyla, satış veya yeniden kiralama amacıyla konutun uygun saatlerde gezilmesine izin verir.\nMadde 27 - İşbu sözleşmeden doğacak uyuşmazlıklarda İstanbul Anadolu Mahkemeleri ve İcra Daireleri yetkilidir.\nMadde 28 - Taraflar, sözleşmenin başında yazılı adreslerin tebligat adresi olduğunu ve adres değişikliğini yazılı olarak bildireceklerini kabul eder.\n\nKiraya Veren                Kiracı",
+    "clauses": [
+      {
+        "clause_id": "1",
+        "risk_label": "compliant",
+        "expected_articles": [
+          301
+        ],
+        "reason": "Restates TBK 301."
+      },
+      {
+        "clause_id": "2",
+        "risk_label": "risky",
+        "expected_articles": [
+          342
+        ],
+        "reason": "TBK 342: the deposit may not exceed three months' rent and must be placed in a bank deposit account, not paid in cash to the landlord."
+      },
+      {
+        "clause_id": "3",
+        "risk_label": "risky",
+        "expected_articles": [
+          344
+        ],
+        "reason": "TBK 344: an agreed increase is valid only up to the 12-month average CPI change; a fixed rate can exceed it.",
+        "needs_review": true
+      },
+      {
+        "clause_id": "4",
+        "risk_label": "risky",
+        "expected_articles": [
+          346
+        ],
+        "reason": "TBK 346: a penalty for late rent payment is void."
+      },
+      {
+        "clause_id": "5",
+        "risk_label": "risky",
+        "expected_articles": [
+          346
+        ],
+        "reason": "TBK 346: acceleration of future rent for late payment is void."
+      },
+      {
+        "clause_id": "6",
+        "risk_label": "risky",
+        "expected_articles": [
+          352
+        ],
+        "reason": "TBK 352: an eviction undertaking is valid only if given in writing after the property was handed over; one signed together with the contract is not."
+      },
+      {
+        "clause_id": "7",
+        "risk_label": "risky",
+        "expected_articles": [
+          347
+        ],
+        "reason": "TBK 347: the landlord cannot end the contract because its term expired (only after the ten-year extension period)."
+      },
+      {
+        "clause_id": "8",
+        "risk_label": "compliant",
+        "expected_articles": [
+          322
+        ],
+        "reason": "Restates TBK 322 for residential leases."
+      },
+      {
+        "clause_id": "9",
+        "risk_label": "compliant",
+        "expected_articles": [
+          341
+        ],
+        "reason": "TBK 341: usage costs are borne by the tenant."
+      },
+      {
+        "clause_id": "10",
+        "risk_label": "compliant",
+        "expected_articles": [
+          302
+        ],
+        "reason": "TBK 302: property taxes are borne by the landlord unless agreed otherwise."
+      },
+      {
+        "clause_id": "11",
+        "risk_label": "risky",
+        "expected_articles": [
+          301,
+          305
+        ],
+        "reason": "TBK 301 (mandatory for residential leases) and 305: keeping the property usable and fixing defects is the landlord's duty."
+      },
+      {
+        "clause_id": "12",
+        "risk_label": "compliant",
+        "expected_articles": [
+          317
+        ],
+        "reason": "Restates TBK 317."
+      },
+      {
+        "clause_id": "13",
+        "risk_label": "risky",
+        "expected_articles": [
+          348
+        ],
+        "reason": "TBK 348: a termination notice for a residence is valid only in writing."
+      },
+      {
+        "clause_id": "14",
+        "risk_label": "risky",
+        "expected_articles": [
+          334
+        ],
+        "reason": "TBK 334: the tenant is not liable for wear from normal use, and advance promises of extra compensation are void."
+      },
+      {
+        "clause_id": "15",
+        "risk_label": "compliant",
+        "expected_articles": [
+          321
+        ],
+        "reason": "Restates TBK 321."
+      },
+      {
+        "clause_id": "16",
+        "risk_label": "compliant",
+        "expected_articles": [
+          314
+        ],
+        "reason": "TBK 314 allows the parties to agree on the payment day."
+      },
+      {
+        "clause_id": "17",
+        "risk_label": "compliant",
+        "expected_articles": [
+          315
+        ],
+        "reason": "Restates TBK 315 (at least 30 days for residences)."
+      },
+      {
+        "clause_id": "18",
+        "risk_label": "risky",
+        "expected_articles": [
+          315
+        ],
+        "reason": "TBK 315: termination for unpaid rent needs a written notice with at least 30 days to pay."
+      },
+      {
+        "clause_id": "19",
+        "risk_label": "risky",
+        "expected_articles": [
+          319
+        ],
+        "reason": "TBK 319: visits only as far as necessary and announced a reasonable time in advance."
+      },
+      {
+        "clause_id": "20",
+        "risk_label": "risky",
+        "expected_articles": [
+          325
+        ],
+        "reason": "TBK 325: after an early move-out the tenant owes rent only for a reasonable re-letting period, and a suitable new tenant ends the obligation."
+      },
+      {
+        "clause_id": "21",
+        "risk_label": "risky",
+        "expected_articles": [
+          326
+        ],
+        "reason": "TBK 326: the right of set-off cannot be waived in advance."
+      },
+      {
+        "clause_id": "22",
+        "risk_label": "compliant",
+        "expected_articles": [
+          331
+        ],
+        "reason": "Restates TBK 331."
+      },
+      {
+        "clause_id": "23",
+        "risk_label": "risky",
+        "expected_articles": [
+          351,
+          354
+        ],
+        "reason": "TBK 351 and 354: a new owner can end the lease only by a lawsuit for own need, with the statutory periods; this cannot be changed against the tenant."
+      },
+      {
+        "clause_id": "24",
+        "risk_label": "compliant",
+        "expected_articles": [
+          347
+        ],
+        "reason": "Restates TBK 347."
+      },
+      {
+        "clause_id": "25",
+        "risk_label": "ambiguous",
+        "expected_articles": [
+          316
+        ],
+        "reason": "Not regulated directly; relates to careful use (TBK 316). Courts look at the circumstances."
+      },
+      {
+        "clause_id": "26",
+        "risk_label": "compliant",
+        "expected_articles": [
+          319
+        ],
+        "reason": "Restates TBK 319."
+      },
+      {
+        "clause_id": "27",
+        "risk_label": "out_of_scope",
+        "expected_articles": [],
+        "reason": "Jurisdiction clause; not governed by TBK 299-356."
+      },
+      {
+        "clause_id": "28",
+        "risk_label": "out_of_scope",
+        "expected_articles": [],
+        "reason": "Notification address; not governed by TBK 299-356."
+      }
+    ]
+  },
+  {
+    "name": "site_konut",
+    "description": "Apartment-complex template: '1)' numbering, GENEL/ÖZEL ŞARTLAR sections, two clauses merged on one line (as Word does), closing statement. Fair general terms, unfair special terms.",
+    "text": "KİRA SÖZLEŞMESİ\nSite: Örnek Konutları B Blok Daire 12, Çankaya/Ankara\nAylık kira: 30.000 TL\nGENEL ŞARTLAR\n1) Kiralanan; mutfak dolapları, kombi ve klima ile birlikte çalışır ve kullanıma elverişli durumda teslim edilmiştir.\n2) Kiracı, iki aylık kira bedeli tutarındaki güvenceyi, kiraya verenin onayı olmadan çekilmemek üzere bir bankada açılacak vadeli tasarruf hesabına yatırır.\n3) Yenilenen kira yıllarında kira bedeli, bir önceki kira yılında tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranında artırılır.\n4) Site aidatı ve ortak giderler kiracı tarafından ödenir. 5) Kiracı, konutta ortaya çıkan ve giderilmesi kiraya verene düşen ayıpları gecikmeksizin kiraya verene bildirir.\n6) Kiracı, kiraya verenin ayıpları gidermek için yapacağı onarımlara katlanır.\n7) Kiracı, kiraya verenin yazılı rızası olmadan kira ilişkisini başkasına devredemez.\n8) Kiracının ölümü halinde, kiracıyla birlikte konutta oturanlar sözleşmeye ve kanuna uydukları sürece sözleşmeyi sürdürebilir.\n9) Sözleşmeden doğan damga vergisi kiracıya aittir.\n10) Kiracı, site yönetim planına ve site yönetiminin aldığı kararlara uyar.\nÖZEL ŞARTLAR\n1) Kiracı, güvence olarak altı aylık kira bedelini peşin öder; bu tutar kiraya verenin kişisel hesabında tutulur.\n2) Kira artış oranı, her yıl kiraya veren tarafından piyasa koşullarına göre serbestçe belirlenir.\n3) Kiracı, sözleşme imzalanırken iade edilmemek üzere bir aylık kira tutarında anahtar parası öder.\n4) Kiracı, taşınırken konutun tamamını kiraya verenin belirleyeceği firmaya boyatmak ve parkeleri cilalatmak zorundadır.\n5) Kombinin arızalanması halinde kiracı, arıza giderilene kadar kira bedelinden indirim talep edemez.\n6) Kiraya veren, sözleşme süresi içinde sözleşme şartlarını tek taraflı olarak değiştirme hakkına sahiptir.\n7) Kiraya verenin oğlunun evlenmesi halinde kiracı, kendisine yapılacak bildirimden itibaren on beş gün içinde konutu boşaltır.\n8) Kiracı, kira bedelini iki kez geç ödemesi halinde ihtara gerek kalmaksızın tahliye edileceğini kabul eder.\n9) Kiralanan olduğu gibi teslim alınmış olup kiraya veren, teslimden sonra ortaya çıkan hiçbir ayıptan sorumlu değildir.\n10) Konutta sigara içilmesi yasaktır.\n11) Sözleşmeden doğacak uyuşmazlıklarda Ankara Mahkemeleri ve İcra Daireleri yetkilidir.\nİşbu sözleşme 10 genel ve 11 özel şarttan ibaret olup taraflarca okunarak iki nüsha halinde imza altına alınmıştır.\nKiraya Veren                Kiracı",
+    "clauses": [
+      {
+        "clause_id": "Genel 1",
+        "risk_label": "compliant",
+        "expected_articles": [
+          301
+        ],
+        "reason": "Delivery in usable condition, TBK 301."
+      },
+      {
+        "clause_id": "Genel 2",
+        "risk_label": "compliant",
+        "expected_articles": [
+          342
+        ],
+        "reason": "Follows TBK 342."
+      },
+      {
+        "clause_id": "Genel 3",
+        "risk_label": "compliant",
+        "expected_articles": [
+          344
+        ],
+        "reason": "Follows TBK 344."
+      },
+      {
+        "clause_id": "Genel 4",
+        "risk_label": "compliant",
+        "expected_articles": [
+          341
+        ],
+        "reason": "Side costs, TBK 341."
+      },
+      {
+        "clause_id": "Genel 5",
+        "risk_label": "compliant",
+        "expected_articles": [
+          318
+        ],
+        "reason": "Restates TBK 318."
+      },
+      {
+        "clause_id": "Genel 6",
+        "risk_label": "compliant",
+        "expected_articles": [
+          319
+        ],
+        "reason": "Restates TBK 319."
+      },
+      {
+        "clause_id": "Genel 7",
+        "risk_label": "compliant",
+        "expected_articles": [
+          323
+        ],
+        "reason": "Restates TBK 323."
+      },
+      {
+        "clause_id": "Genel 8",
+        "risk_label": "compliant",
+        "expected_articles": [
+          356
+        ],
+        "reason": "Restates TBK 356."
+      },
+      {
+        "clause_id": "Genel 9",
+        "risk_label": "compliant",
+        "expected_articles": [
+          302
+        ],
+        "reason": "Taxes may be assigned by agreement, TBK 302."
+      },
+      {
+        "clause_id": "Genel 10",
+        "risk_label": "out_of_scope",
+        "expected_articles": [],
+        "reason": "Condominium rules; governed by the Condominium Law, not TBK 299-356."
+      },
+      {
+        "clause_id": "Özel 1",
+        "risk_label": "risky",
+        "expected_articles": [
+          342
+        ],
+        "reason": "TBK 342: at most three months' rent, in a blocked bank deposit account."
+      },
+      {
+        "clause_id": "Özel 2",
+        "risk_label": "risky",
+        "expected_articles": [
+          344
+        ],
+        "reason": "TBK 344: increases are capped by the 12-month average CPI change."
+      },
+      {
+        "clause_id": "Özel 3",
+        "risk_label": "risky",
+        "expected_articles": [
+          346
+        ],
+        "reason": "TBK 346: no payment obligation other than rent and side costs."
+      },
+      {
+        "clause_id": "Özel 4",
+        "risk_label": "risky",
+        "expected_articles": [
+          334
+        ],
+        "reason": "TBK 334: no liability for wear from normal use."
+      },
+      {
+        "clause_id": "Özel 5",
+        "risk_label": "risky",
+        "expected_articles": [
+          305,
+          307
+        ],
+        "reason": "TBK 305 and 307: the tenant may ask for a rent reduction for defects; TBK 301 makes this mandatory for residences."
+      },
+      {
+        "clause_id": "Özel 6",
+        "risk_label": "risky",
+        "expected_articles": [
+          343
+        ],
+        "reason": "TBK 343: no changes against the tenant except the rent amount."
+      },
+      {
+        "clause_id": "Özel 7",
+        "risk_label": "risky",
+        "expected_articles": [
+          350,
+          354
+        ],
+        "reason": "TBK 350 and 354: need-based termination only by a lawsuit at the end of the term; cannot be changed against the tenant."
+      },
+      {
+        "clause_id": "Özel 8",
+        "risk_label": "risky",
+        "expected_articles": [
+          352
+        ],
+        "reason": "TBK 352 and 354: eviction needs two justified written notices within a rent year and a lawsuit."
+      },
+      {
+        "clause_id": "Özel 9",
+        "risk_label": "risky",
+        "expected_articles": [
+          301,
+          304,
+          305
+        ],
+        "reason": "TBK 301 (mandatory for residences), 304 and 305: the landlord is liable for defects."
+      },
+      {
+        "clause_id": "Özel 10",
+        "risk_label": "ambiguous",
+        "expected_articles": [
+          316
+        ],
+        "reason": "Not regulated directly; relates to careful use (TBK 316)."
+      },
+      {
+        "clause_id": "Özel 11",
+        "risk_label": "out_of_scope",
+        "expected_articles": [],
+        "reason": "Jurisdiction clause."
+      }
+    ]
+  }
+]
