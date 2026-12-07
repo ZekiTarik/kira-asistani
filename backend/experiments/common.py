@@ -11,6 +11,7 @@ EVAL_DIR = DATA_DIR / "eval"
 ARTICLES_PATH = DATA_DIR / "tbk_rental_articles.json"
 SYNTHETIC_SET_PATH = EVAL_DIR / "retrieval_synthetic.json"   # short, everyday-language sentences
 TEMPLATE_SET_PATH = EVAL_DIR / "template_contract.json"      # clauses of a real template contract
+CONTRACTS_PATH = EVAL_DIR / "contracts.json"                 # whole labelled contracts in different formats
 RESULTS_PATH = EVAL_DIR / "analysis_results.json"            # raw LLM analysis results
 
 

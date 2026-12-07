@@ -154,3 +154,22 @@ def test_skipped_clause_is_analyzed_alone_and_models_are_reported(monkeypatch):
 
     assert results[2]["analysis"].risk == "red"  # clause 3 came from the safety net
     assert model_version == "model-a, model-b"  # both models are reported, so the UI can be honest
+
+    
+
+# ---------- headings and signatures (found by the larger evaluation set) ----------
+
+def test_document_title_is_not_a_section():
+    clauses = split_into_clauses("KİRA SÖZLEŞMESİ\nMadde 1 - Kiracı özenle kullanır.\nMadde 2 - Kira ayın 5'inde ödenir.")
+    assert [c["clause_id"] for c in clauses] == ["1", "2"]
+
+
+def test_section_names_keep_turkish_letters():
+    # Python's lower() turns "İ" into "i" + a combining dot; section names must read naturally.
+    text = "İLAVE ŞARTLAR\n1- Kiracı özenle kullanır.\nKİRA ŞARTLARI\n1- Kira ayın 5'inde ödenir."
+    assert [c["clause_id"] for c in split_into_clauses(text)] == ["İlave 1", "Kira 1"]
+
+
+def test_signature_line_is_not_part_of_the_last_clause():
+    text = "1- Kiracı özenle kullanır.\n2- Uyuşmazlıklarda Ankara mahkemeleri yetkilidir.\nKiraya Veren      Kiracı"
+    assert split_into_clauses(text)[-1]["text"] == "Uyuşmazlıklarda Ankara mahkemeleri yetkilidir."
