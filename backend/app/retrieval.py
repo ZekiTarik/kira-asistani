@@ -28,9 +28,9 @@ def _embed_via_api(texts, quick=False):
         ),
         max_attempts=max_attempts,
         base_delay=base_delay,
+        retry_timeouts=not quick,
     )
     return [e.values for e in response.embeddings]
-
 
 def embed(texts, role, *, quick=False, save_to_cache=True):
     """

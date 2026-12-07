@@ -13,7 +13,14 @@ from google.genai import types
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BACKEND_DIR / ".env")
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# Without a timeout, a request that Google never answers keeps waiting forever and blocks
+# the server thread that runs it. With it, the request fails and the retry/fallback logic takes over.
+REQUEST_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "60"))
+
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY"),
+    http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_SECONDS * 1000),  # milliseconds
+)
 
 # Model names are read from .env so they can be changed without touching the code.
 # "gemini-3.5-flash" was routed to gemini-3.6-flash in quota logs, so the version is pinned explicitly.
@@ -28,14 +35,28 @@ TRANSIENT_ERRORS = ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE")
 
 
 class AIServiceUnavailable(Exception):
-    """Raised when no model could answer (overload, quota, repeated transient errors)."""
+    """Raised when no model could answer (overload, quota, timeout, repeated transient errors)."""
 
 
-def call_with_retry(operation, max_attempts=5, base_delay=30):
+def is_timeout(error):
+    """
+    True for a request that ran out of time. Two forms:
+    - our side gave up: the SDK raises its own copy of httpx's TimeoutException
+      (ReadTimeout, ConnectTimeout, ...), so it is recognized by class name;
+    - Google gave up: the SDK sends our timeout to the server as a deadline, and the server
+      answers "504 DEADLINE_EXCEEDED" when the model could not finish in time.
+    """
+    if isinstance(error, TimeoutError) or "DEADLINE_EXCEEDED" in str(error):
+        return True
+    return any(cls.__name__ == "TimeoutException" for cls in type(error).__mro__)
+
+def call_with_retry(operation, max_attempts=5, base_delay=30, retry_timeouts=True):
     """
     Runs the given operation and retries with a growing delay on transient errors.
     Usage: call_with_retry(lambda: client.models.generate_content(...))
     Experiments use the patient defaults; the API passes short values so users are not kept waiting.
+    retry_timeouts=False: a timed-out request is not repeated on the same model (the API uses this:
+    a model that did not answer in time rarely answers on the next try, and the user is waiting).
     """
     last_error = None
     for attempt in range(max_attempts):
@@ -48,7 +69,9 @@ def call_with_retry(operation, max_attempts=5, base_delay=30):
                     "Daily free-tier quota exhausted; it resets the next day. "
                     "Saved results are kept, so the script can be re-run later."
                 ) from error
-            if any(code in str(error) for code in TRANSIENT_ERRORS):
+            if is_timeout(error) and not retry_timeouts:
+                raise AIServiceUnavailable(f"No answer within {REQUEST_TIMEOUT_SECONDS} s.") from error
+            if is_timeout(error) or any(code in str(error) for code in TRANSIENT_ERRORS):
                 last_error = error
                 if attempt + 1 < max_attempts:
                     delay = base_delay * (attempt + 1)
@@ -86,6 +109,7 @@ def generate_json(prompt, system_prompt, schema, *, quick=False, use_fallback=Fa
                 lambda: client.models.generate_content(model=model, contents=prompt, config=config),
                 max_attempts=max_attempts,
                 base_delay=base_delay,
+                retry_timeouts=not quick,
             )
         except AIServiceUnavailable as error:
             last_error = error

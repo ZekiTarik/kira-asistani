@@ -12,6 +12,12 @@ const NETWORK_ERROR = "Sunucuya ulaşılamadı. İnternet bağlantınızı kontr
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 export const SUPPORTED_FILE_TYPES = [".pdf", ".docx", ".txt"];
 
+
+// Upper limit for one analysis. The backend gives each AI request 60 seconds and then tries the
+// fallback model, so a normal analysis ends well before this; it only stops an endless wait.
+const ANALYZE_TIMEOUT_MS = 180_000;
+
+
 // An error whose message can be shown to the user as it is.
 export class ApiError extends Error {}
 
@@ -24,13 +30,17 @@ async function errorFrom(response: Response, fallback = GENERIC_ERROR): Promise<
 
 export async function analyzeContract(text: string): Promise<AnalyzeResponse> {
   let response: Response;
-  try {
+    try {
     response = await fetch(`${API_URL}/analyze`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(ANALYZE_TIMEOUT_MS), // cancels the request when the time is up
     });
-  } catch {
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "TimeoutError") {
+      throw new ApiError("İnceleme beklenenden uzun sürdü. Lütfen birkaç dakika sonra tekrar deneyin.");
+    }
     throw new ApiError(NETWORK_ERROR);
   }
 
