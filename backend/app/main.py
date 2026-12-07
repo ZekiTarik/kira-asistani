@@ -37,6 +37,15 @@ ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",
 
 logger = logging.getLogger("kira_asistani")
 
+# Show our own log lines (timings, warnings) in the server terminal. Only this project's logger is
+# configured, so third-party libraries keep their default (quiet) settings.
+if not logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s", "%H:%M:%S"))
+    logger.addHandler(_handler)
+    logger.setLevel(logging.INFO)
+
+
 DISCLAIMER = (
     "Bu analiz yapay zeka tarafından üretilmiştir ve hukuki tavsiye değildir. "
     "Önemli kararlar için bir avukata danışın."
