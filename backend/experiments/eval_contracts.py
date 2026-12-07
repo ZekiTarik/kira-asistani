@@ -6,22 +6,28 @@ Contracts: the real template contract (data/eval/template_contract.json) plus th
 data/eval/contracts.json, which use other numbering styles and contain more risky clauses.
 
 Usage (from the backend folder):
-  python -m experiments.eval_contracts --split-only     # check clause splitting, no API call
-  python -m experiments.eval_contracts                  # analyze (only clauses without saved results)
-  python -m experiments.eval_contracts --model gemini-3.5-flash-lite --prompt-version 4
-The last form shows older saved results without calling the API.
+  python -m experiments.eval_contracts --split-only       # check clause splitting, no API call
+  python -m experiments.eval_contracts                    # default settings (analyzes only unsaved clauses)
+  python -m experiments.eval_contracts --thinking low     # experiment settings, saved separately
+  python -m experiments.eval_contracts --batch-size 5 --parallel 6
+  python -m experiments.eval_contracts --model gemini-3.5-flash-lite
+  python -m experiments.eval_contracts --thinking low --show-only   # saved results, no API call
 """
 import argparse
 import time
 
+import app.contract as contract_module
+import app.gemini_client as gemini_client
 from app.analysis import BATCH_PROMPT_VERSION
 from app.contract import analyze_contract, split_into_clauses
-from app.gemini_client import TEXT_MODEL
 from app.masking import mask_personal_data
 from experiments.common import (
-    CONTRACTS_PATH, TEMPLATE_SET_PATH, Scoreboard, load_json, load_results, save_results,
+    CONTRACTS_PATH, TEMPLATE_SET_PATH, Scoreboard, load_json, load_results, result_key, save_results,
 )
 from experiments.eval_batch_analysis import build_contract_text
+
+DEFAULT_BATCH_SIZE = contract_module.BATCH_SIZE
+DEFAULT_PARALLEL = contract_module.MAX_PARALLEL_BATCHES
 
 
 def load_contracts():
@@ -45,10 +51,26 @@ def source_of(contract, clause_id):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Evaluate whole labelled contracts.")
-    parser.add_argument("--model", default=TEXT_MODEL, help="model whose results to show")
+    parser.add_argument("--model", default=gemini_client.TEXT_MODEL, help="text model to run or show")
     parser.add_argument("--prompt-version", type=int, default=BATCH_PROMPT_VERSION)
+    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE, help="clauses per request")
+    parser.add_argument("--parallel", type=int, default=DEFAULT_PARALLEL, help="requests sent at the same time")
+    parser.add_argument("--thinking", default="", help="minimal, low, medium or high (empty: model default)")
+    parser.add_argument("--show-only", action="store_true", help="show saved results without calling the API")
     parser.add_argument("--split-only", action="store_true", help="only check clause splitting (no API call)")
     return parser.parse_args()
+
+
+def config_name(args):
+    """Short name of the non-default settings, e.g. "b5-p6-low"; "" for the defaults."""
+    parts = []
+    if args.batch_size != DEFAULT_BATCH_SIZE:
+        parts.append(f"b{args.batch_size}")
+    if args.parallel != DEFAULT_PARALLEL:
+        parts.append(f"p{args.parallel}")
+    if args.thinking:
+        parts.append(args.thinking)
+    return "-".join(parts)
 
 
 def check_splitting(contracts):
@@ -70,13 +92,21 @@ def main():
     if not check_splitting(contracts) or args.split_only:
         return
 
-    read_only = args.model != TEXT_MODEL or args.prompt_version != BATCH_PROMPT_VERSION
-    print(f"\nModel: {args.model} | Batch prompt version: {args.prompt_version}"
-          f"{' | read-only (saved results)' if read_only else ''}\n")
+    config = config_name(args)
+    read_only = args.show_only or args.prompt_version != BATCH_PROMPT_VERSION
+    print(f"\nModel: {args.model} | Batch prompt version: {args.prompt_version} | "
+          f"Settings: {config or 'default'}{' | read-only (saved results)' if read_only else ''}\n")
+
+    # Experiment settings are applied to the same modules the API uses.
+    gemini_client.TEXT_MODEL = args.model
+    gemini_client.THINKING_LEVEL = args.thinking
+    contract_module.BATCH_SIZE = args.batch_size
+    contract_module.MAX_PARALLEL_BATCHES = args.parallel
+
     results = load_results()
 
     def key(contract, clause_id):
-        return (source_of(contract, clause_id), args.model, args.prompt_version)
+        return result_key(source_of(contract, clause_id), args.model, args.prompt_version, config)
 
     retriever = None
     for contract in contracts:
@@ -98,6 +128,7 @@ def main():
                 "model": args.model,
                 "model_version": model_version,
                 "prompt_version": args.prompt_version,
+                "config": config,
                 "contract_seconds": seconds,
                 **item["analysis"].model_dump(),
             }
@@ -107,15 +138,18 @@ def main():
     misses = []
     for contract in contracts:
         scoreboard = Scoreboard()
+        seconds = None
         for clause in contract["clauses"]:
             record = results.get(key(contract, clause["clause_id"]))
             if record is None:
                 continue
+            seconds = record.get("contract_seconds", seconds)
             mark = scoreboard.score(clause["risk_label"], record["risk"])
             overall.score(clause["risk_label"], record["risk"])
             if mark == "✗":
                 misses.append((contract["name"], clause, record))
-        print(f"--- {contract['name']} ---")
+        timing = f"{seconds} s" if seconds is not None else "time not recorded"
+        print(f"--- {contract['name']} ({len(contract['clauses'])} clauses, {timing}) ---")
         scoreboard.print_summary()
         print()
 

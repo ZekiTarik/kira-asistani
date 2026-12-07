@@ -73,3 +73,22 @@ def test_quick_request_moves_to_the_fallback_model_after_a_timeout(monkeypatch):
 
     assert asked == [gemini_client.TEXT_MODEL, "fallback-model"]  # main model asked only once
     assert response.model_version == "fallback-model"
+
+
+
+def test_thinking_level_is_sent_only_when_set(monkeypatch):
+    configs = []
+
+    def fake_generate_content(model, contents, config):
+        configs.append(config)
+        return SimpleNamespace(model_version=model)
+
+    monkeypatch.setattr(gemini_client.client.models, "generate_content", fake_generate_content)
+
+    monkeypatch.setattr(gemini_client, "THINKING_LEVEL", "")
+    generate_json("prompt", "system", None)
+    monkeypatch.setattr(gemini_client, "THINKING_LEVEL", "low")
+    generate_json("prompt", "system", None)
+
+    assert configs[0].thinking_config is None  # empty setting: the model's own default
+    assert configs[1].thinking_config.thinking_level.value.lower() == "low"

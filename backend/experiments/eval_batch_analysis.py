@@ -13,7 +13,7 @@ from app.analysis import BATCH_PROMPT_VERSION
 from app.contract import analyze_contract
 from app.gemini_client import TEXT_MODEL
 from app.retrieval import LawRetriever
-from experiments.common import TEMPLATE_SET_PATH, Scoreboard, load_json, load_results, save_results
+from experiments.common import TEMPLATE_SET_PATH, Scoreboard, load_json, load_results, result_key, save_results
 
 
 def build_contract_text(test_cases):
@@ -46,7 +46,7 @@ def main():
     results = load_results()
 
     def key(source):
-        return (source, args.model, args.prompt_version)
+        return result_key(source, args.model, args.prompt_version)
 
     if not read_only and any(key(c["source"]) not in results for c in test_cases):
         print("Preparing retrieval...")
