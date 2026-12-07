@@ -13,6 +13,11 @@ const MAX_CHARS = 25_000;
 // reading: a file is being converted to text; loading: the contract is being analyzed.
 type Status = "idle" | "reading" | "loading" | "error";
 
+// Rough count of numbered clauses ("1- ...", "2. ...", "Madde 3) ..."), for the waiting message.
+function countClauses(text: string) {
+  return (text.match(/^\s*(?:madde\s*)?\d+\s*[-.)–]/gim) ?? []).length;
+}
+
 function messageOf(err: unknown) {
   return err instanceof ApiError ? err.message : "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
 }
@@ -35,6 +40,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   const reading = status === "reading";
   const loading = status === "loading";
   const busy = reading || loading;
+    const clauseCount = countClauses(text);
 
   function fail(message: string) {
     setStatus("error");
@@ -204,7 +210,10 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
             <div aria-live="polite" className="mt-4 min-h-6 text-sm">
               {reading && <p className="text-ink-soft">Dosyadaki metin okunuyor…</p>}
               {loading && (
-                <p className="text-ink-soft">Maddeler kanunla karşılaştırılıyor. Bu işlem yarım dakika kadar sürebilir.</p>
+                <p className="text-ink-soft">
+                  {clauseCount > 0 ? `${clauseCount} madde` : "Maddeler"} kanunla karşılaştırılıyor. Bu işlem 1–2
+                  dakika sürebilir.
+                </p>
               )}
               {status === "error" && <p className="border-l-[3px] border-red-pen pl-3 text-red-pen">{error}</p>}
             </div>
