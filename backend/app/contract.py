@@ -3,16 +3,22 @@ Analyzes a whole rental contract:
   1. Mask personal data (nothing personal reaches an external service)
   2. Split the text into clauses
   3. Find the relevant law articles for every clause (batched search)
-  4. Let the LLM evaluate the clauses in batches
+  4. Let the LLM evaluate the clauses in batches (the batches are sent at the same time)
   5. If the LLM skipped a clause, evaluate it on its own
 """
+import logging
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 from app.analysis import analyze_clause, analyze_clauses_batch
 from app.masking import mask_personal_data
 
 BATCH_SIZE = 10  # Number of clauses evaluated per request.
 
+MAX_PARALLEL_BATCHES = 3  # Batches sent to the model at the same time (a 29-clause contract = 3 batches).
+
+logger = logging.getLogger("kira_asistani.contract")
 
 class ContractTooLong(ValueError):
     """Raised when a contract has more clauses than allowed."""
@@ -139,22 +145,45 @@ def analyze_contract(
     for clause, candidates in zip(clauses, candidate_lists):
         clause["articles"] = candidates
 
+        # The batches are independent, so they are sent at the same time: the analysis takes about as
+    # long as the slowest batch instead of the sum of all batches. Each runs in its own thread.
     options = {"quick": quick, "use_fallback": use_fallback}
-    results = {}
-    model_version = None
-    for i in range(0, len(clauses), BATCH_SIZE):
-        batch = clauses[i : i + BATCH_SIZE]
-        batch_results, model_version = analyze_clauses_batch(batch, **options)
-        results.update(batch_results)
+    batches = [clauses[i : i + BATCH_SIZE] for i in range(0, len(clauses), BATCH_SIZE)]
+    started = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=max(1, min(MAX_PARALLEL_BATCHES, len(batches)))) as pool:
+        outcomes = list(pool.map(lambda batch: _analyze_batch(batch, options), batches))
 
-        # Safety net: if the LLM skipped a clause, evaluate it on its own.
-        for clause in batch:
-            if clause["clause_id"] not in results:
-                print(f"   {clause['clause_id']} missing from batch response, analyzing it alone...")
-                analysis, model_version = analyze_clause(clause["text"], clause["articles"], **options)
-                results[clause["clause_id"]] = analysis
+    results, models = {}, []
+    for batch_results, batch_models in outcomes:
+        results.update(batch_results)
+        models += [m for m in batch_models if m and m not in models]
+    logger.info(
+        "%d clauses in %d batches analyzed in %.1f s", len(clauses), len(batches), time.perf_counter() - started
+    )
 
     return (
         [{"clause_id": c["clause_id"], "text": c["text"], "analysis": results[c["clause_id"]]} for c in clauses],
-        model_version,
+        ", ".join(models) or None,  # more than one name if a fallback model answered part of the contract
     )
+
+
+def _analyze_batch(batch, options):
+    """Analyzes one batch; returns ({clause_id: analysis}, [models that answered])."""
+    started = time.perf_counter()
+    results, model_version = analyze_clauses_batch(batch, **options)
+    models = [model_version]
+
+    # Safety net: if the LLM skipped a clause, evaluate it on its own.
+    for clause in batch:
+        if clause["clause_id"] not in results:
+            logger.warning("%s missing from batch response, analyzing it alone", clause["clause_id"])
+            results[clause["clause_id"]], model_version = analyze_clause(
+                clause["text"], clause["articles"], **options
+            )
+            models.append(model_version)
+
+    logger.info(
+        "Batch %s-%s: %d clauses in %.1f s (%s)",
+        batch[0]["clause_id"], batch[-1]["clause_id"], len(batch), time.perf_counter() - started, model_version,
+    )
+    return results, models

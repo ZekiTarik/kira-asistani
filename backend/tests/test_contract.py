@@ -100,3 +100,57 @@ def test_rejects_a_long_document_of_another_kind():
 def test_short_texts_always_pass():
     # A single pasted clause may name no party at all; the AI marks it if it is off-topic.
     assert looks_like_rental_contract("Kapılar, pencereler ve sıhhi tesisat sağlam olarak teslim edilmiştir.")
+
+
+
+# ---------- analyze_contract: parallel batches ----------
+
+import threading
+from types import SimpleNamespace
+
+import app.contract as contract
+
+
+class EmptyRetriever:
+    def search_many(self, sentences, k=5, *, quick=False, save_to_cache=True):
+        return [[] for _ in sentences]
+
+
+def numbered_contract(count):
+    return "\n".join(f"{i}- Kiracı {i}. yükümlülüğe uyar." for i in range(1, count + 1))
+
+
+def fake_analysis(risk="green"):
+    return SimpleNamespace(risk=risk)
+
+
+def test_batches_are_analyzed_at_the_same_time(monkeypatch):
+    # 25 clauses = 3 batches. Each fake batch waits until all three have started;
+    # if they ran one after another, the barrier would time out and the test would fail.
+    barrier = threading.Barrier(3, timeout=5)
+
+    def fake_batch(items, **options):
+        barrier.wait()
+        return {item["clause_id"]: fake_analysis() for item in items}, "model-a"
+
+    monkeypatch.setattr(contract, "analyze_clauses_batch", fake_batch)
+    results, model_version = contract.analyze_contract(numbered_contract(25), EmptyRetriever())
+
+    assert [r["clause_id"] for r in results] == [str(i) for i in range(1, 26)]  # original order kept
+    assert model_version == "model-a"
+
+
+def test_skipped_clause_is_analyzed_alone_and_models_are_reported(monkeypatch):
+    def fake_batch(items, **options):
+        answered = {item["clause_id"]: fake_analysis() for item in items if item["clause_id"] != "3"}
+        return answered, "model-a"
+
+    def fake_single(text, articles, **options):
+        return fake_analysis("red"), "model-b"
+
+    monkeypatch.setattr(contract, "analyze_clauses_batch", fake_batch)
+    monkeypatch.setattr(contract, "analyze_clause", fake_single)
+    results, model_version = contract.analyze_contract(numbered_contract(5), EmptyRetriever())
+
+    assert results[2]["analysis"].risk == "red"  # clause 3 came from the safety net
+    assert model_version == "model-a, model-b"  # both models are reported, so the UI can be honest
