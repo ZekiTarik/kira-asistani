@@ -13,7 +13,7 @@ import argparse
 from app.analysis import PROMPT_VERSION, analyze_clause
 from app.gemini_client import TEXT_MODEL
 from app.retrieval import LawRetriever
-from experiments.common import TEMPLATE_SET_PATH, RESULTS_PATH, Scoreboard, load_json, load_results, save_results
+from experiments.common import TEMPLATE_SET_PATH, RESULTS_PATH, Scoreboard, load_json, load_results, result_key, save_results
 
 
 def parse_args():
@@ -36,7 +36,7 @@ def main():
     scoreboard = Scoreboard()
 
     for i, case in enumerate(test_cases, start=1):
-        key = (case["source"], args.model, args.prompt_version)
+        key = result_key(case["source"], args.model, args.prompt_version)
         cached = key in results
 
         if not cached:

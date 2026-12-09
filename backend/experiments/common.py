@@ -81,12 +81,22 @@ CATEGORY_NAMES = {
 }
 
 
+def result_key(source, model, prompt_version, config=""):
+    """
+    Identifies one saved answer. config names non-default experiment settings
+    (for example "b5-p6-low"); results with the default settings have config "".
+    """
+    return (source, model, prompt_version, config)
+
+
 def load_results():
-    """Returns all saved analysis results as {(source, model, prompt_version): record}."""
+    """Returns all saved analysis results as {result_key(...): record}."""
     if not RESULTS_PATH.exists():
         return {}
-    return {(r["source"], r["model"], r["prompt_version"]): r for r in load_json(RESULTS_PATH)}
-
+    return {
+        result_key(r["source"], r["model"], r["prompt_version"], r.get("config", "")): r
+        for r in load_json(RESULTS_PATH)
+    }
 
 def save_results(results):
     RESULTS_PATH.write_text(

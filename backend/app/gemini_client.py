@@ -30,6 +30,12 @@ TEXT_MODEL = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.6-flash")
 FALLBACK_TEXT_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 EMBEDDING_MODEL = "gemini-embedding-2"
 
+# How much the text model "thinks" before answering: minimal, low, medium or high; empty means the
+# model's own default (medium for gemini-3.6-flash). "low" kept every risky clause in two evaluation
+# runs and gave the same overall score as medium, with less thinking time (EXPERIMENTS.md, Experiment 7).
+THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
+
+
 # Transient errors: rate limit (429) and temporary server overload (503).
 TRANSIENT_ERRORS = ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE")
 
@@ -101,6 +107,7 @@ def generate_json(prompt, system_prompt, schema, *, quick=False, use_fallback=Fa
         system_instruction=system_prompt,
         response_mime_type="application/json",
         response_schema=schema,
+        thinking_config=types.ThinkingConfig(thinking_level=THINKING_LEVEL) if THINKING_LEVEL else None,
     )
     last_error = None
     for model in models:

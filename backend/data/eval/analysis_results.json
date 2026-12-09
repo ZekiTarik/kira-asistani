@@ -1681,5 +1681,4674 @@
     "cited_articles": [],
     "explanation": "Verilen kanun hükümleri yetkili mahkeme ve icra dairelerinin belirlenmesi konusunu düzenlememektedir. Bu nedenle söz konusu madde verilen maddeler kapsamında değerlendirilememiştir.",
     "suggestion": null
+  },
+  {
+    "source": "Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Madde hükmü, kiracının kiralananı özenle kullanma borcunu ifade etmekte olup Türk Borçlar Kanunu'nun 316. maddesine tamamen uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Kiracının komşulara ve aynı taşınmazda oturanlara saygı gösterme yükümlülüğü Türk Borçlar Kanunu'nun 316. maddesinde açıkça düzenlenmiştir.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      322,
+      323
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında kiracının yazılı rıza olmadan alt kiralama yapamayacağı veya kira ilişkisini devredemeyeceği TBK 322 ve 323. maddelerine uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının kiraya verenin yazılı izni olmadan kiralananda yenilik ve değişiklik yapamayacağı TBK'nin 321. maddesi hükmüyle uyumludur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      309
+    ],
+    "explanation": "Üçüncü kişilerin kiralanan üzerinde hak iddia etmesi durumunda kiracının durumu kiraya verene bildirmesi TBK 309 uyarınca kiraya verenin zapttan sorumluluğunu üstlenebilmesi için gereklidir.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Kiracının kendisinin gidermekle yükümlü olmadığı ayıpları kiraya verene gecikmeksizin bildirme borcu ve aksi halde zarardan sorumlu olacağı TBK 318. maddesinde düzenlenmiştir.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 7",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday kanun maddeleri arasında kat malikleri kurulunca yapılan tebligatların kiraya verene bildirilmesi yükümlülüğünü doğrudan düzenleyen bir hüküm bulunmamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiracının kiralanandaki ayıpların giderilmesine veya gerekli çalışmalara katlanma ve izin verme yükümlülüğü TBK'nin 319. maddesine uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "red",
+    "cited_articles": [
+      317,
+      319
+    ],
+    "explanation": "Kiracı TBK 317 uyarınca yalnızca olağan temizlik ve bakım giderlerinden sorumludur; olağan kullanımdan doğan ayıpların onarımı kiraya verenin sorumluluğunda olup (TBK 319), bu yükümlülüğün kiracıya yüklenmesi kanuna aykırıdır.",
+    "suggestion": "Kiracı, kiralanandaki ayıpların giderilmesine yönelik çalışmalara katlanmak ve kiralananın olağan kullanımı için gerekli temizlik ve bakım giderlerini ödemekle yükümlüdür."
+  },
+  {
+    "source": "Genel 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      302,
+      341
+    ],
+    "explanation": "Zorunlu vergi ve yükümlülüklerin kiraya verene, kullanıma ilişkin giderlerin ise kiracıya ait olması TBK 302 ve TBK 341 maddelerine uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 11",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Madde, kiracının kiralananı ve demirbaşları teslim aldığı şekilde geri vermekle ve oluşan zararları gidermekle yükümlü olduğunu belirtmektedir. TBK m. 334 gereğince kiracı kiralananı ne durumda teslim almışsa o durumda geri vermekle yükümlüdür.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 12",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "TBK m. 334'e göre kiracı, kiralananın olağan kullanımından dolayı meydana gelen eskime ve bozulmalardan sorumlu değildir. Sözleşme maddesi de bu kurala tam uyum sağlamaktadır.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "red",
+    "cited_articles": [
+      317,
+      341
+    ],
+    "explanation": "Madde, kiralananın her türlü tamir, bakım ve arıza giderlerini kiracıya yüklemekte ve geri istenemeyeceğini öngörmektedir. TBK m. 317 uyarınca kiracı sadece olağan kullanım için gerekli temizlik ve bakım giderlerinden sorumludur; ağır tamir ve esaslı onarımlar kiraya verene aittir.",
+    "suggestion": "Kiralanan şeye ait yakıt (doğal gaz), elektrik, su bedelleri ile kullanıma ilişkin kapıcı ücreti ve aidatlar kiracıya aittir. Kiracı, kiralananın olağan kullanımı için gerekli basit temizlik ve bakım giderlerini ödemekle yükümlü olup, kiraya verenin sorumluluğundaki esaslı tamir ve onarım giderlerinden sorumlu tutulamaz."
+  },
+  {
+    "source": "Genel 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "red",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Aboneliklerin 15 gün içinde devralınmaması doğrudan tahliye sebebi olarak düzenlenmiştir. TBK m. 316 gereğince konut kiralarında kiracıya aykırılığı gidermesi için en az 30 gün süreli yazılı ihtar çekilmeden sözleşme feshedilemez.",
+    "suggestion": "Kiracı, doğal gaz, elektrik ve su sayaçlarını sözleşmenin imzalandığı tarihten itibaren en geç 15 gün içinde kendi üzerine geçirecektir. Kiracının bu yükümlülüğünü yerine getirmemesi durumunda kiraya veren, aykırılığın giderilmesi için kiracıya en az 30 gün süreli yazılı ihtar verir; bu sürede aykırılık giderilmezse sözleşmeyi feshedebilir. Kiracı, zamanında ödemediği tüketim bedellerine ait gecikme zamlarını ödemeyi kabul eder."
+  },
+  {
+    "source": "Genel 15",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Madde, yıllık artışı TÜFE endeksine bağlamış ve 3. yılın sonunda emsal rayiçlere göre yeniden tespit edileceğini hükme bağlamıştır. TBK m. 344 uyarınca artış oranı 'TÜFE 12 aylık ortalamaları' sınırını geçemez ve emsal rayiçlere göre mahkemece kira tespiti ancak 5 yıl tamamlandıktan sonra istenebilir.",
+    "suggestion": "Takip eden yenilenen kira dönemlerinde uygulanacak kira bedeli, bir önceki kira yılında TÜİK tarafından açıklanan Tüketici Fiyat Endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçmemek koşuluyla artırılacaktır. Beş yıllık kira süresi tamamlandıktan sonra yeni kira döneminde uygulanacak kira bedeli emsal rayiçler ve hakkaniyet gözetilerek yeniden belirlenebilir."
+  },
+  {
+    "source": "Genel 16",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "TBK m. 319 gereğince kiracı, satış veya sonraki kiralama için zorunlu olduğu ölçüde kiralananın gezip görülmesine izin vermek zorundadır.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 17",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Sözleşmenin sona ermesine rağmen kiralananı tahliye etmeyen kiracı, TBK m. 334 kapsamındaki geri verme borcuna aykırı davrandığından doğan zararları ödemekle yükümlüdür.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 18",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "red",
+    "cited_articles": [
+      304,
+      307
+    ],
+    "explanation": "Madde, ciddi tehlike oluşturmayan kusurlarda kiracının indirim talebinde bulunamayacağını belirtmektedir. TBK m. 307 uyarınca kiracı, kullanımı etkileyen her türlü ayıp ve kusur durumunda kira bedelinden orantılı bir indirim isteme hakkına sahiptir.",
+    "suggestion": "Kiracı, kiralananın kullanımını etkileyen ayıpların bulunması halinde, bu ayıplar giderilene kadar geçen süre için TBK m. 307 uyarınca kira bedelinden ayıpla orantılı bir indirim yapılmasını talep edebilir."
+  },
+  {
+    "source": "Genel 19",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "TBK m. 321 uyarınca, aksine yazılı bir anlaşma yoksa kiracı yaptırdığı yenilik ve değişiklikler sebebiyle ortaya çıkan değer artışının karşılığını isteyemez. Madde kanun hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 20",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "TBK m. 321 uyarınca kiracı kiraya verenin rızasıyla kiralananda yenilik ve değişiklikler yapabilir. Maddede kiralayanın icazetinin aranması kanun düzenlemesine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 21",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Genel kanunlara atıf yapan bu hüküm için aday olarak sunulan kanun maddeleri doğrudan bir düzenleme içermemektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 1",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Kira bedelinin ödenmemesi durumunda gelecek kira bedellerinin muaccel olacağına (hepsinin birden muacceliyet kazanacağına) ilişkin şartlar TBK Madde 346 uyarınca geçersizdir. Konut ve çatılı işyeri kiralarında kiracı aleyhine bu tür bir muacceliyet kaydı konulamaz.",
+    "suggestion": "Kira bedelleri, her ayın 5. günü akşamına kadar kiralayanın banka hesabına yatırılacaktır. Kira parasının başka bir şubeden havale edilmesi halinde, aynı süre içinde hesapta olacak şekilde işlem yaptırılacak olup, ödenmeme durumunda kanuni temerrüt hükümleri uygulanır."
+  },
+  {
+    "source": "Özel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "TBK Madde 341 uyarınca, konut ve çatılı işyeri kiralarında aksine sözleşme yapılmadıkça kullanma giderleri kiracıya aittir. Sözleşmeyle bu giderlerin kiracı tarafından ödeneceğinin kararlaştırılması kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "TBK Madde 301 gereğince kiraya veren kiralananı kullanıma elverişli teslim etmekle yükümlüdür. Kiralananın elverişli teslim edildiğini belirten bu beyan kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "yellow",
+    "cited_articles": [
+      306
+    ],
+    "explanation": "TBK Madde 306 uyarınca kiracı ayıbın giderilmesi için uygun bir süre verir; ayıbın 10 gün içinde giderilmemesi halinde kiracının ayıbı kiraya veren hesabına giderme ve kira bedelinden indirme hakları mevcuttur. Maddede yer alan 'teknik olanaksızlıklar hariç' ifadesi kısıtlayıcı bir yorum doğurabileceğinden kiracı aleyhine risk teşkil eder.",
+    "suggestion": "Kiracı, kiralananı özenle kullanacak; kiralananda ayıpların veya gerekli onarımların ortaya çıkması halinde kiraya verenden bunların uygun bir sürede giderilmesini isteyecektir."
+  },
+  {
+    "source": "Özel 5",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen aday kanun maddeleri kefalet veya garanti sözleşmesinin şartlarını ve geçerliliğini düzenlememektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 6",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "yellow",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "TBK Madde 342'ye göre depozito miktarının 3 aylık kira bedelini aşmaması kanuna uygundur; ancak paranın doğrudan mal sahibine elden/hesabına verilmesi yerine bankada vadeli bir tasarruf hesabına yatırılması gerekmektedir.",
+    "suggestion": "Kiracı, güvence (depozito) olarak 3 aylık kira bedelini, kiraya verenin onayı olmaksızın çekilmemek üzere bir bankada açılacak vadeli tasarruf hesabına yatıracaktır."
+  },
+  {
+    "source": "Özel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "red",
+    "cited_articles": [
+      302,
+      346
+    ],
+    "explanation": "TBK Madde 302 uyarınca aksine sözleşme yapılabilir görünse de, TBK Madde 346 konut kiralarında kiracıya kira ve yan gider dışında başka bir ödeme yükümlülüğü getirilemeyeceğini emreder. Kiralanana ilişkin resmi vergi ve benzeri yükümlülüklerin kiracıya yüklenmesi kiracı aleyhine düzenleme yasağına aykırılık oluşturur.",
+    "suggestion": "İşbu sözleşmeden doğan damga vergisi ve taşınmaza ilişkin zorunlu vergi ve yükümlülükler kiraya verene aittir."
+  },
+  {
+    "source": "Özel 8",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 7.9,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday olarak sunulan kanun maddeleri yetki sözleşmesi veya yetkili mahkemenin belirlenmesi konusunu kapsamamaktadır.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "Madde hükmü, TBK Madde 301'de düzenlenen kiraya verenin kiralananı kullanıma elverişli şekilde teslim etme ve kira süresince bu durumda bulundurma borcuna tam olarak uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 2",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "TBK Madde 342 uyarınca konut kiralarında kiracıdan istenecek güvence (depozito) miktarı en fazla üç aylık kira bedeli tutarında olabilir. Sözleşmede dört aylık kira bedeli olarak kararlaştırılması kanuna aykırıdır.",
+    "suggestion": "Kiracı, sözleşmenin imzalanması sırasında en fazla üç aylık kira bedeli tutarındaki depozitoyu vadeli bir banka hesabına yatırır."
+  },
+  {
+    "source": "emlak_ofisi: 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "yellow",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "TBK Madde 344'e göre yenilenen kira dönemlerinde uygulanacak artış oranı bir önceki yılın Tüketici Fiyat Endeksi (TÜFE) 12 aylık ortalamasını geçemez. Sabit %40'lık artış oranı, TÜFE ortalamasının üstünde kaldığı yıllar için kiracı aleyhine geçersiz sayılacaktır.",
+    "suggestion": "Kira bedeli, her yeni kira yılında bir önceki yılın Tüketici Fiyat Endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçmemek koşuluyla artırılır."
+  },
+  {
+    "source": "emlak_ofisi: 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "TBK Madde 346 gereğince kiracıya kira bedeli ve yan giderler dışında ek ödeme yükümlülüğü getirilemez ve gecikme cezası kararlaştırılamaz.",
+    "suggestion": "Kira bedelinin vadesinde ödenmemesi halinde TBK Madde 315 hükümleri uygulanır."
+  },
+  {
+    "source": "emlak_ofisi: 5",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "TBK Madde 346 açıkça kira bedelinin zamanında ödenmemesi halinde sonraki kira bedellerinin muaccel olacağına ilişkin anlaşmaların geçersiz olduğunu belirtmektedir.",
+    "suggestion": "Kira bedelinin vadesinde ödenmemesi durumunda kanuni temerrüt ve ihtar hükümleri uygulanır."
+  },
+  {
+    "source": "emlak_ofisi: 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "yellow",
+    "cited_articles": [
+      352
+    ],
+    "explanation": "TBK Madde 352/1'e göre tahliye taahhüdünün geçerli olması için kiralananın tesliminden sonra yazılı olarak verilmiş olması gerekir. Sözleşmeyle birlikte verilen ve tarihi boş olan taahhütler hukuki risk taşımaktadır.",
+    "suggestion": "Kiracı, kiralananın tesliminden sonraki bir tarihte düzenlenecek yazılı tahliye taahhüdü ile belirlenen tarihte taşınmazı boşaltmayı kabul eder."
+  },
+  {
+    "source": "emlak_ofisi: 7",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "TBK Madde 347 uyarınca kiraya veren sadece sözleşme süresinin bitimine dayanarak sözleşmeyi sona erdiremez; ancak 10 yıllık uzama süresi sonunda 3 ay önceden haber vererek sona erdirebilir.",
+    "suggestion": "Sözleşme süresinin sonunda kiracı en az 15 gün önce bildirimde bulunmadıkça sözleşme aynı koşullarla uzatılmış sayılır; kiraya veren ise kanunda belirtilen uzama süreleri ve yasal sebepler dışında sözleşmeyi sona erdiremez."
+  },
+  {
+    "source": "emlak_ofisi: 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "TBK Madde 322/2 uyarınca konut ve çatılı işyeri kiralarında kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı başkasına kiralayamaz.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "TBK Madde 341 gereğince konut kiralarında aksi öngörülmediği sürece kullanma giderleri (elektrik, su, gaz vb.) kiracıya aittir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "TBK Madde 302 uyarınca kiralananla ilgili vergi ve benzeri yükümlülüklere aksi kararlaştırılmamışsa kiraya veren katlanır; sözleşme maddesi de bu kurala uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 11",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      305,
+      306,
+      308
+    ],
+    "explanation": "TBK Madde 305 ve 306 uyarınca, kiralananda sonradan ortaya çıkan ayıpların giderilmesi kural olarak kiraya verenin sorumluluğundadır. Kiracıya sebebi ne olursa olsun tüm arızaları giderme yükümlülüğü yüklemek kanuna aykırıdır.",
+    "suggestion": "Konutta olağan kullanım dışındaki sonradan ortaya çıkan arıza ve tesisat sorunları, kiraya veren tarafından giderilir; kiracı yalnızca kendi kusurundan kaynaklanan zararlardan sorumludur."
+  },
+  {
+    "source": "emlak_ofisi: 12",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      317
+    ],
+    "explanation": "TBK Madde 317 gereğince kiracı, kiralananın olağan kullanımı için gerekli temizlik ve bakım giderlerini ödemekle yükümlüdür.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      348
+    ],
+    "explanation": "TBK Madde 348 uyarınca konut kiralarında fesih bildiriminin geçerliliği kesin olarak yazılı şekilde yapılmasına bağlıdır. Sözlü veya telefonla fesih yapılmasına ilişkin sözleşme maddesi geçersizdir.",
+    "suggestion": "Taraflar, sözleşmeye ilişkin fesih bildirimlerini yazılı şekilde yapmak zorundadır."
+  },
+  {
+    "source": "emlak_ofisi: 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "TBK Madde 334 gereğince kiracı sözleşmeye uygun kullanımdan doğan eskime ve bozulmalardan sorumlu tutulamaz; ayrıca sözleşmeyle kiracıya fazladan tazminat veya yıpranma payı ödeme borcu getirilemez.",
+    "suggestion": "Kiracı, kira sözleşmesinin sonunda kiralananı teslim aldığı durumda geri verir; sözleşmeye uygun kullanımdan kaynaklanan olağan eskime ve bozulmalardan sorumlu tutulamaz."
+  },
+  {
+    "source": "emlak_ofisi: 15",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "TBK Madde 321 uyarınca kiracı, ancak kiraya verenin yazılı rızasını alarak kiralananda yenilik ve değişiklik yapabilir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 16",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      314
+    ],
+    "explanation": "TBK Madde 314 gereğince kira bedelinin ödeme zamanı taraflarca sözleşmeyle serbestçe kararlaştırılabilir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 17",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      315
+    ],
+    "explanation": "TBK Madde 315'e göre konut kiralarında ödenmeyen kira bedeli için kiracıya yazılı olarak en az 30 gün süre verilmesi ve ödenmezse sözleşmenin feshedileceğinin bildirilmesi kanuna uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 18",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      315,
+      346
+    ],
+    "explanation": "TBK Madde 315 gereği kira bedelinin ödenmemesi durumunda konut kiralarında kiracıya yazılı olarak en az 30 gün süre verilmesi zorunludur. İhtarsız ve derhal fesih düzenlemesi kanuna aykırıdır.",
+    "suggestion": "Kira bedelinin zamanında ödenmemesi halinde kiraya veren, kiracıya yazılı olarak otuz gün süre verir; bu sürede ödeme yapılmazsa sözleşmeyi feshedebilir."
+  },
+  {
+    "source": "emlak_ofisi: 19",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "TBK Madde 319 uyarınca kiraya veren konutu incelemek veya gezmek istediğinde bunu uygun bir süre önce kiracıya bildirmek ve kiracının yararlarını göz önünde tutmak zorundadır. Habersiz girme hakkı tanınamaz.",
+    "suggestion": "Kiraya veren, zorunlu bakım veya inceleme durumlarında kiracıya uygun bir süre önceden bildirimde bulunmak kaydıyla konutu ziyaret edebilir."
+  },
+  {
+    "source": "emlak_ofisi: 20",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      325
+    ],
+    "explanation": "TBK Madde 325 gereğince erken tahliye durumunda kiracı yalnızca taşınmazın benzer koşullarla kiraya verilebileceği makul süre kadar kiralardan sorumludur. Ayrıca TBK Madde 346 muacceliyet şartını yasaklamaktadır.",
+    "suggestion": "Kiracının sözleşme süresi dolmadan konutu boşaltması halinde, kiracının borçları konutun benzer koşullarla yeniden kiraya verilebileceği makul süre boyunca devam eder."
+  },
+  {
+    "source": "emlak_ofisi: 21",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      326
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 326. maddesi uyarınca, kiracı ve kiraya veren kira sözleşmesinden doğan alacaklarını takas etme hakkından önceden feragat edemezler. Sözleşmedeki takas hakkından önceden feragat edildiğine dair düzenleme kanuna aykırıdır.",
+    "suggestion": "Kiracı ve kiraya veren, kanundan doğan takas ve mahsup haklarını kullanabilirler."
+  },
+  {
+    "source": "emlak_ofisi: 22",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      331
+    ],
+    "explanation": "Madde, Türk Borçlar Kanunu'nun 331. maddesinde düzenlenen olağanüstü fesih hakkına uygundur. Taraflardan her biri ilişkiyi çekilmez kılan önemli sebeplerin varlığında yasal fesih sürelerine uyarak sözleşmeyi feshedebilir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 23",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "red",
+    "cited_articles": [
+      351,
+      310
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 310. maddesine göre yeni malik sözleşmenin tarafı olur ve 351. madde uyarınca taşınmazı edindiği tarihten itibaren bir ay içinde yazılı bildirim yapıp altı ay sonra dava açarak tahliye talep edebilir. Yeni malikin talebi üzerine kiracının bir ay içinde evi boşaltmak zorunda kalacağına dair şart kanuna aykırıdır.",
+    "suggestion": "Konutun satılması halinde yeni malik, Türk Borçlar Kanunu'nun 351. maddesinde öngörülen yasal bildirim ve süre kısıtlamalarına uymak kaydıyla gereksinim sebebiyle tahliye talep edebilir."
+  },
+  {
+    "source": "emlak_ofisi: 24",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 347. maddesi gereğince konut ve çatılı işyeri kiralarında kiracı, sürenin bitiminden en az 15 gün önce bildirimde bulunmadığı takdirde sözleşme aynı koşullarla bir yıl uzamış sayılır. Bu madde kanun hükmüyle tam bir uyum içindedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 25",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri arasında konutta evcil hayvan beslenmesi veya buna ilişkin izin şartını düzenleyen bir hüküm bulunmamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 26",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 319. maddesi uyarınca kiracı, satış veya sonraki kiralama için zorunlu olduğu ölçüde, kiraya verenin önceden haber vermesi şartıyla kiralananın gezilip görülmesine izin vermekle yükümlüdür.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 27",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday olarak verilen kanun maddeleri arasında yetkili mahkeme ve icra dairelerinin belirlenmesine ilişkin bir hüküm yer almamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 28",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 8.3,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri arasında tarafların tebligat adresleri veya adres değişikliği bildirim yükümlülüğüne dair bir düzenleme bulunmamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Kiralananın demirbaşlarıyla birlikte çalışır ve teslim edildiğini belirten bu düzenlemeyi verilen kanun maddeleri doğrudan kapsamamaktadır.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Madde, Türk Borçlar Kanunu'nun 342. maddesine tamamen uygundur. Güvence bedeli üç aylık tutarı aşmamakta ve bankada vadeli tasarruf hesabına yatırılması öngörülmektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artış oranının tüketici fiyat endeksindeki on iki aylık ortalamalara göre belirlenmesi Türk Borçlar Kanunu'nun 344. maddesine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 341. maddesi uyarınca aksi öngörülmedikçe kullanma giderleri kiracıya aittir; bu madde kanunla uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Kiracının kendisinin gidermekle yükümlü olmadığı ayıpları kiraya verene bildirme borcu Türk Borçlar Kanunu'nun 318. maddesine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiracının ayıpların giderilmesine yönelik çalışmalara katlanma yükümlülüğü Türk Borçlar Kanunu'nun 319. maddesine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      323
+    ],
+    "explanation": "Kira ilişkisinin devri için kiraya verenin yazılı rızasının aranması Türk Borçlar Kanunu'nun 323. maddesiyle tam uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      356
+    ],
+    "explanation": "Ölen kiracı ile aynı konutta oturanların sözleşmeyi sürdürebilmesi Türk Borçlar Kanunu'nun 356. maddesindeki düzenlemeye uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 302. maddesi uyarınca vergi ve benzeri yükümlülüklerin kiracı tarafından üstlenilmesi sözleşmeyle kararlaştırılabilir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 10",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Kiracının yönetim planı ve kararlarına uyması Türk Borçlar Kanunu'nun 316. maddesindeki özenle kullanma ve komşulara saygı gösterme borcuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Özel 1",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "TBK Madde 342 uyarınca konut kiralarında güvence miktarı en fazla üç aylık kira bedeli olabilir ve paranın kiraya verenin kişisel hesabı yerine vadeli bir banka tasarruf hesabına yatırılması gerekir. Maddede altı aylık kira tutarı istenmesi ve paranın kişisel hesapta tutulacağının belirtilmesi kanuna açıkça aykırıdır.",
+    "suggestion": "Kiracı, güvence olarak üç aylık kira bedelini, kiraya verenin onayı olmaksızın çekilmemek üzere vadeli bir banka tasarruf hesabına yatırır."
+  },
+  {
+    "source": "site_konut: Özel 2",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "TBK Madde 344'e göre kira artış oranı, bir önceki kira yılındaki tüketici fiyat endeksindeki (TÜFE) 12 aylık ortalamaları geçemez ve kiraya veren tarafından tek taraflı/serbestçe belirlenemez. Bu düzenleme kiracı aleyhine kanunun izin vermediği bir serbesti tanımaktadır.",
+    "suggestion": "Kira artış oranı, her yıl bir önceki kira yılında tüketici fiyat endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçmemek koşuluyla taraflarca belirlenir."
+  },
+  {
+    "source": "site_konut: Özel 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "TBK Madde 346 uyarınca kiracıya kira bedeli ve yan giderler dışında başka bir ödeme yükümlülüğü getirilemez. İade edilmemek üzere talep edilen anahtar parası kanunen yasaklanmış ek bir ödeme yükümlülüğüdür.",
+    "suggestion": "Sözleşmeden anahtar parası veya benzeri ek ödeme yükümlülüğü içeren hüküm tamamen çıkarılmalıdır."
+  },
+  {
+    "source": "site_konut: Özel 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "TBK Madde 334 gereğince kiracı, kiralananı ne durumda teslim almışsa o durumda geri vermekle yükümlüdür ancak sözleşmeye uygun kullanımdan doğan olağan eskimelerden ve bozulmalardan sorumlu tutulamaz. Kiracıya tahliye halinde zorunlu boya, cila ve belirli firma dayatması yapılması kanuna aykırıdır.",
+    "suggestion": "Kiracı, kiralananı teslim aldığı durumda geri vermekle yükümlü olup, sözleşmeye uygun olağan kullanımdan kaynaklanan eskime ve yıpranmalardan sorumlu değildir."
+  },
+  {
+    "source": "site_konut: Özel 5",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      305,
+      307
+    ],
+    "explanation": "TBK Madde 305 ve 307'ye göre kiralananda sonradan ayıp ortaya çıkması durumunda kiracının kira bedelinden ayıpla orantılı indirim talep etme hakkı bulunmaktadır. Bu hakkın önceden sözleşmeyle kaldırılması veya kısıtlanması geçersizdir.",
+    "suggestion": "Kombinin arızalanması gibi kullanım elverişliliğini etkileyen ayıpların varlığı halinde kiracı, ayıbın giderilmesine kadar geçen süre için kira bedelinden ayıpla orantılı indirim talep edebilir."
+  },
+  {
+    "source": "site_konut: Özel 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      343
+    ],
+    "explanation": "TBK Madde 343 uyarınca kira sözleşmelerinde kira bedelinin belirlenmesi dışında kiracı aleyhine tek taraflı değişiklik yapılamaz. Kiraya verene sözleşme şartlarını tek taraflı değiştirme hakkı veren bu hüküm kanuna aykırıdır.",
+    "suggestion": "Sözleşme şartlarında yapılacak her türlü değişiklik tarafların yazılı karşılıklı mutabakatı ile yapılır."
+  },
+  {
+    "source": "site_konut: Özel 7",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      350
+    ],
+    "explanation": "TBK Madde 350 uyarınca kiraya veren, gereksinim sebebiyle sözleşmeyi ancak sürenin sonunda 1 ay içinde açacağı bir dava yoluyla sona erdirebilir; 15 gün içinde doğrudan tahliye talep edemez. Kanunun emredici tahliye usullerine aykırı bu düzenleme geçersizdir.",
+    "suggestion": "Kiraya verenin konut gereksinimi ortaya çıkması halinde, durum kanuni süreler içerisinde kiracıya bildirilir ve Türk Borçlar Kanunu'nun ilgili dava hükümleri uygulanır."
+  },
+  {
+    "source": "site_konut: Özel 8",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      315,
+      352
+    ],
+    "explanation": "TBK Madde 315 uyarınca kiracının temerrüdü sebebiyle tahliyesi için en az 30 günlük yazılı süre verilmesi; TBK Madde 352/2 uyarınca iki haklı ihtarla tahliye için ise iki ayrı yazılı ihhtar yapılıp kira yılı bitiminde dava açılması şarttır. İhtarsız ve doğrudan tahliye şartı kanuna aykırıdır.",
+    "suggestion": "Kiracının kira bedelini zamanında ödememesi halinde Türk Borçlar Kanunu'nun temerrüt ve iki haklı ihtar ile tahliyeye ilişkin emredici hükümleri uygulanır."
+  },
+  {
+    "source": "site_konut: Özel 9",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "red",
+    "cited_articles": [
+      304,
+      305
+    ],
+    "explanation": "TBK Madde 301 gereğince kiraya veren kiralananı kullanıma elverişli teslim etmek ve sözleşme süresince bu durumda bulundurmakla yükümlüdür ve bu hüküm konut kiralarında kiracı aleyhine değiştirilemez. Kiraya verenin ayıplardan tamamen sorumsuz olduğunu belirten şart geçersizdir.",
+    "suggestion": "Kiraya veren, kiralananı sözleşmede amaçlanan kullanıma elverişli bir durumda teslim etmek ve sözleşme süresince bu durumda bulundurmakla yükümlüdür."
+  },
+  {
+    "source": "site_konut: Özel 10",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "TBK Madde 316 uyarınca kiracı kiralananı sözleşmeye uygun olarak özenle kullanmakla yükümlüdür. Konutta sigara içilmesinin yasaklanması sözleşme serbestisi ve özenle kullanma borcu kapsamında geçerli bir düzenlemedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Özel 11",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "low",
+    "contract_seconds": 100.1,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri arasında yetkili mahkeme ve icra dairelerinin belirlenmesine ilişkin bir düzenleme bulunmamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Madde düzenlemesi kanuna tam uygundur. Türk Borçlar Kanunu'nun 316. maddesi uyarınca kiracı, kiralananı sözleşmeye uygun olarak özenle kullanmakla yükümlüdür.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Madde içeriği kanun hükümleriyle örtüşmektedir. Türk Borçlar Kanunu'nun 316. maddesine göre kiracı, kiralananın bulunduğu taşınmazda oturan kişilere ve komşulara gerekli saygıyı göstermek zorundadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      322,
+      323
+    ],
+    "explanation": "Madde düzenlemesi mevzuata uygundur. Türk Borçlar Kanunu'nun 322 ve 323. maddeleri uyarınca konut kiralarında kiraya verenin yazılı rızası olmadıkça kiracı taşınmazı başkasına kiralayamaz, kullanım hakkını veya kira ilişkisini devredemez.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Sözleşme maddesi kanuni düzenlemeye uygundur. Türk Borçlar Kanunu'nun 321. maddesi gereğince kiracı, kiraya verenin yazılı rızası olmadan kiralananda yenilik ve değişiklik yapamaz.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      309
+    ],
+    "explanation": "Düzenleme kanunun öngördüğü bildirim yükümlülüğüne uygundur. Türk Borçlar Kanunu'nun 309. maddesi uyarınca üçüncü bir kişinin kiralananda hak iddia etmesi durumunda kiraya verenin davayı üstlenebilmesi için kiracının durumu bildirmesi gerekir.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Madde kanun hükmüyle tam olarak bağdaşmaktadır. Türk Borçlar Kanunu'nun 318. maddesine göre kiracı, kendisinin gidermekle yükümlü olmadığı ayıpları kiraya verene gecikmeksizin bildirmek zorundadır, aksi halde doğan zarardan sorumlu olur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 7",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday kanun maddeleri arasında kat malikleri kurulu kararlarının veya tebligatlarının kiraya verene bildirilmesini düzenleyen bir hüküm bulunmamaktadır. Bu nedenle madde verilen kanun maddeleri kapsamında değerlendirilememektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Madde düzenlemesi kanuna uygundur. Türk Borçlar Kanunu'nun 319. maddesi uyarınca kiracı, kiralananın ayıplarının giderilmesine veya zararların önlenmesine yönelik çalışmalara katlanmakla yükümlüdür.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      317,
+      319
+    ],
+    "explanation": "Kiracının olağan kullanımdan doğan bakım ve temizlik giderlerini ödeme yükümlülüğü kanuna uygun olsa da, ayıpların giderilmesine ilişkin asıl onarım masraflarının kiracıya yüklenmesi hukuka aykırıdır. Türk Borçlar Kanunu'nun 317. maddesi kiracıya sadece olağan temizlik ve bakım giderlerini yüklerken, 319. madde ayıpların giderilmesi masraflarını kiraya verene bırakır.",
+    "suggestion": "Kiracı, kiralanandaki ayıpların giderilmesine ilişkin çalışmalara katlanmakla ve kiralananın olağan kullanımı için gerekli temizlik ve bakım giderlerini karşılamakla yükümlüdür. Olağan bakım dışında kalan esaslı onarım giderleri kiraya verene aittir."
+  },
+  {
+    "source": "Genel 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      302,
+      341
+    ],
+    "explanation": "Madde düzenlemesi kanuna uygundur. Türk Borçlar Kanunu'nun 302 ve 341. maddeleri uyarınca aksine sözleşme olmadıkça kiralanana ilişkin vergi ve zorunlu yükümlülükler kiraya verene, kullanımdan doğan giderler ise kiracıya aittir.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 11",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Madde metni, kiracının kiralananı aldığı şekilde geri verme ve kullanım kusurundan kaynaklanan zararları giderme borcunu düzenlemekte olup Türk Borçlar Kanunu'nun 334. maddesine uygundur. Kiracının sözleşmeye aykırı kullanımdan doğan zararlardan sorumlu tutulması mevzuata aykırılık teşkil etmez.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 12",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 334. maddesi uyarınca kiracı, kiralananın olağan kullanımından kaynaklanan yıpranma ve eskimelerden sorumlu tutulamaz. Maddede yer alan düzenleme kanunun bu hükmüyle tam bir uyum içindedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      303,
+      317,
+      341
+    ],
+    "explanation": "Kiracı yalnızca kullanıma bağlı yan giderlerden ve basit temizlik/bakım masraflarından sorumludur (TBK m. 317, 341). Kiralanana ait her türlü tamir, bakım, onarım ve demirbaş giderlerinin kiracıya yüklenmesi ve ödenen masrafların istenemeyeceğinin kararlaştırılması kiraya verenin kullanımda bulundurma borcuna aykırıdır (TBK m. 303).",
+    "suggestion": "Kiralanan şeye ait yakıt, elektrik, su bedelleri ile kullanıma ilişkin kapıcı ücreti ve işletme gideri aidatları kiracıya aittir. Kiralananın olağan kullanımı için gerekli basit temizlik ve bakım giderleri kiracı tarafından karşılanır; ancak kiralananın esaslı tamir ve onarım masrafları kiraya verene aittir."
+  },
+  {
+    "source": "Genel 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Sayaçların devredilmemesinin doğrudan bir tahliye sebebi sayılması kanuna aykırıdır; TBK m. 316 uyarınca konut kiralarında kiraya veren öncelikle en az 30 gün süre vererek aykırılığın giderilmesini yazılı olarak ihtar etmek zorundadır. Kullanım giderleri ve gecikme cezalarından kiracının sorumlu tutulması ise TBK m. 341 uyarınca hukuka uygundur.",
+    "suggestion": "Kiracı, doğal gaz, elektrik ve su sayaçlarını sözleşmenin imzalandığı tarihten itibaren en geç 15 gün içinde kendi adına devralacaktır. Kiracı elektrik, su ve doğal gaz ücretlerini süresinde ödemediği takdirde bunlara ait bütün gecikme zammı ve cezaları da kendisi ödeyecektir."
+  },
+  {
+    "source": "Genel 15",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artışının 'Yıllık Değişim TÜFE' oranına göre yapılacağı düzenlemesi ve 3. yılın sonunda emsal rayiç tespiti yapılacağı şartı kanuna aykırıdır. TBK m. 344 uyarınca artış oranı TÜFE'nin 12 aylık ortalamalarını geçemez ve emsal rayiç göre kira tespiti ancak 5 yıldan uzun süreli veya 5 yıldan sonra yenilenen sözleşmelerde istenebilir.",
+    "suggestion": "Takip eden yenileme yıllarında uygulanacak kira artış oranı, bir önceki kira yılında Tüketici Fiyat Endeksindeki (TÜİK) 12 aylık ortalamalara göre değişim oranını geçmemek koşuluyla uygulanır. 5. kira yılının tamamlanmasını müteakip yeni kira yılında kira bedeli emsal rayiçler ve hakkaniyet göz önünde tutularak yeniden belirlenebilir."
+  },
+  {
+    "source": "Genel 16",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 319. maddesi gereğince kiracı, kiralananın satışı veya sonraki kiralaması için zorunlu olduğu ölçüde kiralayanın ve yetkilendirdiği kişilerin kiralananı gezip görmesine izin vermekle yükümlüdür.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 17",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      334,
+      352
+    ],
+    "explanation": "Tahliye yükümlülüğü doğduğu halde kiralananı haksız olarak boşaltmayan kiracının, bu gecikmeden doğan zararlardan sorumlu tutulması genel sorumluluk ilkelerine ve TBK m. 334 hükmüne uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 18",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      304,
+      306,
+      307
+    ],
+    "explanation": "TBK m. 304 uyarınca kiralananın önemli olmayan (ciddi tehlike oluşturmayan) ayıplarla tesliminde dahi kiracının indirim ve ayıbın giderilmesini isteme hakları mevcuttur. Sözleşmeyle kiracının ayıplardan doğan indirim veya seçimlik haklarının tamamen ortadan kaldırılması kanuna aykırıdır.",
+    "suggestion": "Kiracı, kiralananın kullanımını etkileyen ayıpların varlığı halinde kiralayandan ayıpların giderilmesini veya ayıpla orantılı olarak kira bedelinden indirim yapılmasını talep edebilir."
+  },
+  {
+    "source": "Genel 19",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "TBK m. 321'e göre aksine yazılı bir anlaşma yoksa kiracı yaptırdığı yenilik ve değişiklikler nedeniyle kiralananda meydana gelen değer artışının karşılığını isteyemez ve bunları kiraya verene teslim eder. Madde hükmü kanundaki bu kuralla uyumludur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 20",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının kiraya verenin icazetini (yazılı rızasını) alarak giderleri kendisine ait olmak üzere donanım ve yenilik yaptırabilmesi TBK m. 321 hükümlerine uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "Genel 21",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [],
+    "explanation": "Madde, sözleşmede hüküm bulunmayan hallerde ilgili mevzuatın uygulanacağını belirtmekte olup mevzuata uygundur. İncelemeye sunulan kanun maddeleri bu genel yollama hükmünü doğrudan yasaklayan bir kural içermemektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 1",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Bir ayın kira parasının ödenmemesi durumunda gelecek kira bedellerinin muaccel olacağına ilişkin şartlar kanunen kesin olarak geçersizdir. Türk Borçlar Kanunu'nun 346. maddesi gereğince kiracıya kira ve yan giderler dışında muacceliyet şartı gibi ek yükümlülükler getirilemez.",
+    "suggestion": "Kira bedelleri, her ayın 5. günü akşamına kadar kiralayanın banka hesabına yatırılacaktır. Kira parasının başka bir şubeden havale edilmesi halinde, aynı süre içinde hesapta olacak şekilde işlem yaptırılacak olup, aksi durumda kanuni temerrüt hükümleri uygulanacaktır."
+  },
+  {
+    "source": "Özel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 341. maddesi uyarınca taraflar sözleşmede aksini kararlaştırarak kullanma giderlerinin kiracı tarafından ödeneceğini belirleyebilirler. Bu sebeple söz konusu madde kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "Kiralananın elverişli durumda teslim edildiğine ilişkin beyan, Türk Borçlar Kanunu'nun 301. maddesindeki kiraya verenin teslim borcu düzenlemesine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      306
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 306. maddesi uyarınca ayıbın verilen sürede giderilmemesi halinde kiracı ayıbı kiraya veren hesabına giderme, bedelden indirim yapma veya fesih haklarına sahiptir. Maddede teknik olanaksızlıkların hariç tutulması kiracının kanundan doğan haklarını kısıtladığı için aykırılık oluşturmaktadır.",
+    "suggestion": "Kiracı, kiralananı özenle kullanacak; kiralananda ayıp ortaya çıkması halinde kiralayan, kiracının bildiriminden itibaren uygun bir süre içinde gerekli onarımları yaptıracaktır."
+  },
+  {
+    "source": "Özel 5",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Kefalet veya garanti sözleşmesinin şekil şartları ve geçerlilik koşulları sunulan kanun maddeleri kapsamında düzenlenmemektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 6",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "yellow",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Depozito miktarının 3 aylık kira bedeli olarak belirlenmesi Türk Borçlar Kanunu'nun 342. maddesindeki üst sınıra uygundur. Ancak paranın bankada vadeli tasarruf hesabına yatırılacağına dair kanuni şartın maddede yer almaması eksiklik oluşturmaktadır.",
+    "suggestion": "Kiracı depozito olarak 3 aylık kira bedelini, kiraya verenin onayı olmaksızın çekilmemek üzere vadeli bir tasarruf hesabına yatıracaktır."
+  },
+  {
+    "source": "Özel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "red",
+    "cited_articles": [
+      302,
+      346
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 302. maddesine göre aksine sözleşme yapılabilse de 346. madde kiracıya kira ve yan giderler dışında ödeme yükümlülüğü getirilemeyeceğini emreder. Konut kiralarında vergi gibi yükümlülüklerin kiracıya yüklenmesi kiracı aleyhine düzenleme yasağına aykırıdır.",
+    "suggestion": "İşbu sözleşmeden doğan damga vergisi ve taşınmazla ilgili zorunlu vergi yükümlülükleri kiraya verene aittir."
+  },
+  {
+    "source": "Özel 8",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 8.7,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Kira sözleşmelerinde yetkili mahkeme ve icra dairelerinin belirlenmesine ilişkin kurallar sunulan kanun maddeleri arasında yer almamaktadır.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "Madde metni kanunun kiraya verene yüklediği borç ile tam bir uyum içindedir. Türk Borçlar Kanunu'nun 301. maddesine göre kiraya veren, kiralananı oturmaya elverişli teslim etmek ve sözleşme boyunca bu durumda bulundurmak zorundadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 2",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 342. maddesi uyarınca konut kiralarında verilecek güvence tutarı en fazla üç aylık kira bedeli kadar olabilir. Maddede dört aylık kira bedeli talep edilmesi kanundaki yasal sınırı aştığı için geçersizdir.",
+    "suggestion": "Kiracı, sözleşmenin imzalanması sırasında en fazla üç aylık kira bedeli tutarında depozitoyu vadeli bir banka hesabına yatırır."
+  },
+  {
+    "source": "emlak_ofisi: 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "yellow",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 344. maddesine göre kira artış oranı, bir önceki yılın TÜFE 12 aylık ortalamasını geçemez. Sabit %40 oranı, artış dönemindeki TÜFE ortalamasının üstünde kalırsa aşan kısım geçersiz sayılacaktır.",
+    "suggestion": "Kira bedeli, her yeni kira yılında bir önceki yılın kira bedelinin, Tüketici Fiyat Endeksi'nin (TÜFE) oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla artırılır."
+  },
+  {
+    "source": "emlak_ofisi: 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 346. maddesi, kiracı aleyhine gecikme cezası veya ceza koşulu kararlaştırılmasını kesin olarak yasaklamaktadır. Bu nedenle ödemenin gecikmesi halinde ceza ödenmesini öngören bu madde tamamen geçersizdir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 5",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 346. maddesine göre kira bedelinin zamanında ödenmemesi durumunda sonraki kira bedellerinin muaccel olacağına ilişkin anlaşmalar kesin olarak geçersizdir. Kiracı aleyhine bu şekilde muacceliyet şartı konulamaz.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri arasında tahliye taahhüdünün şekil şartları veya geçerlilik koşullarını düzenleyen bir hüküm bulunmamaktadır. Bu nedenle madde verilen kriterler çerçevesinde kapsam dışıdır.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 7",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 347. maddesine göre kiraya veren, sözleşme süresinin bitimine dayanarak sözleşmeyi sona erdiremez ve ancak 10 yıllık uzama süresi sonunda sebepsiz fesih hakkını kullanabilir. Süre sonunda sebepsiz tahliye öngören bu madde kanuna aykırıdır.",
+    "suggestion": "Sözleşme süresinin sonunda kiracı en az on beş gün önce bildirimde bulunmadıkça sözleşme aynı koşullarla bir yıl uzatılmış sayılır; kiraya veren ancak kanunda belirtilen süre ve hallerde sözleşmeyi sona erdirebilir."
+  },
+  {
+    "source": "emlak_ofisi: 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 322. maddesi gereğince konut ve çatılı işyeri kiralarında kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı başkasına kiralayamaz. Bu madde kanunun açık hükmüyle tamamen örtüşmektedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 341. maddesine göre sözleşmede aksi öngörülmediği sürece kullanma giderleri kiracıya aittir. Maddenin elektrik, su ve gaz giderlerini kiracıya yüklemesi kanuna uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 302. maddesi uyarınca kiralananla ilgili vergi ve benzeri yükümlülüklere aksi kararlaştırılmadıkça kiraya veren katlanır. Emlak vergisinin kiraya veren tarafından ödenmesi kanuni düzenlemeye uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 11",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      305,
+      306
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 305 ve 306. maddelerine göre kiralananın sonradan ayıplı hale gelmesinden kiraya veren sorumludur ve giderilmesi kiraya verene aittir. Sözleşme maddesi, sebebi ne olursa olsun tüm arızaları kiracıya yükleyerek kanunun kiracıya tanıdığı hakları aykırı şekilde kısıtlamaktadır.",
+    "suggestion": "Konutta olağan kullanım haricinde sonradan ortaya çıkan arıza ve tesisat sorunları, Türk Borçlar Kanunu hükümleri uyarınca kiraya veren tarafından giderilir."
+  },
+  {
+    "source": "emlak_ofisi: 12",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      317
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 317. maddesi uyarınca kiracı, kiralananın olağan kullanımı için gerekli temizlik ve bakım giderlerini ödemekle yükümlüdür. Bu madde kanunun açık hükmüyle tamamen uyumludur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      348
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 348. maddesine göre konut kiralarında fesih bildiriminin geçerli olabilmesi için mutlaka yazılı şekilde yapılması gerekir. Tarafların fesih bildiriminin telefonla sözlü olarak yapılabileceğine dair anlaşması kanuna aykırıdır ve geçersizdir.",
+    "suggestion": "Fesih bildirimlerinin geçerliliği, kanuna uygun olarak yazılı şekilde yapılmasına bağlıdır."
+  },
+  {
+    "source": "emlak_ofisi: 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [],
+    "explanation": "Türk Borçlar Kanunu'nun 348. maddesi gereğince konut ve çatılı işyeri kiralarında fesih bildiriminin geçerliliği kesin olarak yazılı şekilde yapılmasına bağlıdır. Fesih bildiriminin telefonla sözlü olarak yapılabileceğine ilişkin sözleşme şartı kanunun emredici şekil kuralına aykırıdır.",
+    "suggestion": "Taraflar, sözleşmeye ilişkin fesih bildirimlerini Türk Borçlar Kanunu'nun 348. maddesi uyarınca yazılı olarak yapmak zorundadır."
+  },
+  {
+    "source": "emlak_ofisi: 15",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 321. maddesi uyarınca kiracı, kiraya verenin yazılı rızası olmadan kiralananda yenilik ve değişiklik yapamaz. Sözleşmedeki bu hüküm kanun maddesiyle tamamen paralellik göstermektedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 16",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      314
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 314. maddesi, aksi sözleşmeyle kararlaştırılmadıkça kira bedelinin ay sonunda ödenmesini öngörür. Tarafların ödeme gününü her ayın beşinci günü olarak belirlemesi kanunun izin verdiği bir sözleşme serbestisidir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 17",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      315
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 315. maddesine göre konut kiralarında ödenmeyen kira bedeli için kiracıya en az 30 gün yazılı süre verilip fesih uyarısı yapılabilir. Sözleşme maddesi kanundaki bu yasal temerrüt usulüne tam olarak uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 18",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      315,
+      346
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 315. maddesi uyarınca kiranın ödenmemesi durumunda sözleşmenin feshedilebilmesi için kiracıya yazılı olarak en az 30 gün süre verilmesi zorunludur. İhtarsız ve derhal fesih öngören bu madde emredici kanun hükümlerine aykırı ve geçersizdir.",
+    "suggestion": "Kira bedelinin zamanında ödenmemesi halinde kiraya veren, kiracıya yazılı olarak 30 gün süre verip bu sürede ödeme yapılmaması durumunda sözleşmeyi feshedebilir."
+  },
+  {
+    "source": "emlak_ofisi: 19",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 319. maddesi gereğince kiraya veren, konutu ancak zorunlu durumlarda gezip görebilir ve bunu uygun bir süre önce kiracıya bildirmek zorundadır. Haber vermeksizin dilediği zaman konuta girme hakkı tanıyan bu madde kanuna aykırıdır.",
+    "suggestion": "Kiraya veren, bakım, satış veya sonraki kiralama için zorunlu olduğu ölçüde konutu gezip görebilir; ancak bu durumu uygun bir süre önce kiracıya bildirmekle yükümlüdür."
+  },
+  {
+    "source": "emlak_ofisi: 20",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      325
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 325. maddesi uyarınca erken tahliye halinde kiracı yalnızca taşınmazın makul kiralanma süresindeki kira bedelinden sorumludur; ayrıca 346. madde kalan tüm kiraların muaccel olacağına dair sözleşmelerin geçersiz olduğunu belirtir. Erken tahliyede kalan tüm süreye ait kiraların peşin istenmesi kanuna aykırıdır.",
+    "suggestion": "Kiracı sözleşme süresi dolmadan konutu boşaltırsa, kira borcu konutun benzer koşullarla yeniden kiraya verilebileceği makul bir süre boyunca devam eder."
+  },
+  {
+    "source": "emlak_ofisi: 21",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      326
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 326. maddesine göre kiracı ve kiraya veren, kira sözleşmesinden doğan alacaklarını takas etme hakkından önceden feragat edemezler. Sözleşmedeki takas hakkından feragat edildiğine ilişkin bu düzenleme kanunun emredici hükmüne açıkça aykırıdır.",
+    "suggestion": "Kiracı ve kiraya veren, kira sözleşmesinden doğan alacaklarına ilişkin kanundan doğan takas ve mahsup haklarını kullanabilirler."
+  },
+  {
+    "source": "emlak_ofisi: 22",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      331
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 331. maddesi, kira ilişkisini çekilmez hale getiren önemli sebeplerin varlığı halinde taraflara yasal fesih sürelerine uyarak sözleşmeyi feshetme hakkı tanımaktadır. Madde metni kanundaki bu düzenleme ile tam bir uyum içindedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 23",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "red",
+    "cited_articles": [
+      310,
+      351
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 310. maddesi uyarınca yeni malik sözleşmenin tarafı olur ve 351. maddeye göre kendisi veya yakınlarının konut gereksinimi varsa edinme tarihinden itibaren 1 ay içinde bildirimde bulunup 6 ay sonra dava açarak tahliye isteyebilir. Yeni malikin talebiyle kiracının 1 ay içinde evi derhal boşaltmak zorunda kalacağına dair şart kanuna aykırıdır.",
+    "suggestion": "Konutun el değiştirmesi halinde yeni malik kira sözleşmesinin tarafı olur; yeni malik kanuni gereksinim hallerinde Türk Borçlar Kanunu'nun 351. maddesinde öngörülen bildirim ve dava sürelerine uyarak sözleşmeyi sona erdirebilir."
+  },
+  {
+    "source": "emlak_ofisi: 24",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 347. maddesi uyarınca konut kiralarında kiracı sürenin bitiminden en az 15 gün önce bildirimde bulunmadığı takdirde sözleşme aynı koşullarla bir yıl uzamış sayılır. Madde düzenlemesi kanundaki bu kurala tamamen uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 25",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday kanun maddeleri arasında kiralananda evcil hayvan beslenmesi veya buna ilişkin sözleşmesel sınırlamaları düzenleyen bir hüküm yer almamaktadır. Bu nedenle madde verilen kanun hükümleri kapsamında değerlendirilememektedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 26",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 319. maddesine göre kiracı, satış veya sonraki kiralama için zorunlu olduğu ölçüde kiraya verenin önceden bildirmesi koşuluyla kiralananın gezilip görülmesine izin vermekle yükümlüdür. Söz konusu madde kanun hükmüyle uyumludur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 27",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday gösterilen kanun maddeleri kira bedeli ve sözleşmenin sona ermesi gibi hususları düzenlemekte olup uyuşmazlıklarda yetkili mahkeme ve icra dairelerinin belirlenmesine ilişkin bir hüküm içermemektedir. Bu sebeple madde verilen kanun maddelerinin kapsamı dışındadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 28",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 11.5,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen aday kanun maddeleri arasında sözleşme taraflarının tebligat adresleri veya adres değişikliği bildirim yükümlülüklerini düzenleyen bir madde bulunmamaktadır. Bu nedenle söz konusu madde verilen hükümler çerçevesinde değerlendirilemez.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen aday kanun maddeleri arasında kiralananın kullanıma elverişli şekilde teslim edildiğine dair beyanı veya durum tespitini düzenleyen bir hüküm bulunmamaktadır. Bu nedenle madde verilen hükümler çerçevesinde kapsam dışıdır.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Madde düzenlemesi, güvence bedelinin üç aylık kira tutarını aşmaması ve kiraya verenin onayı olmadan çekilmemek üzere bankada vadeli bir hesaba yatırılması kuralına uygundur. Türk Borçlar Kanunu'nun 342. maddesindeki şartları tam olarak karşılamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artış oranının tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranı olarak belirlenmesi kanuna tamamen uygundur. Türk Borçlar Kanunu'nun 344. maddesi uyarınca tarafların bu oranda artış yapması geçerlidir.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 341. maddesine göre sözleşmede aksi öngörülmedikçe veya yerel adet yoksa kullanma giderleri kiracıya aittir. Sözleşmeyle site aidatı ve ortak giderlerin kiracı tarafından ödenmesinin kararlaştırılması kanuna uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 318. maddesi uyarınca kiracı, kendisinin gidermekle yükümlü olmadığı ayıpları kiraya verene gecikmeksizin bildirmekle yükümlüdür. Sözleşme maddesi kanundaki bu bildirim borcuyla tam uyum göstermektedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 319. maddesi gereğince kiracı, kiralananın ayıplarının giderilmesine yönelik çalışmalara katlanmakla yükümlüdür. Madde metni kanundaki katlanma borcuna uygun olarak düzenlenmiştir.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      323
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 323. maddesi uyarınca kiracı, kiraya verenin yazılı rızasını almadıkça kira ilişkisini başkasına devredemez. Sözleşmedeki bu şart kanun hükmüyle birebir örtüşmektedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      356
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 356. maddesi gereğince ölen kiracı ile birlikte aynı konutta oturanlar, sözleşmeye ve kanuna uydukları sürece kira sözleşmesini sürdürebilirler. Sözleşme maddesi kanunun bu koruyucu hükmüne uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 302. maddesine göre kiralananla ilgili vergi ve benzeri yükümlülüklere aksi kararlaştırılmadıkça kiraya veren katlanır; ancak taraflar aksini kararlaştırabilir. Sözleşmede damga vergisinin kiracıya bırakılması bu serbesti kapsamında kanuna uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 10",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 316. maddesi uyarınca kiracı, kiralananı özenle kullanmak ve komşulara gerekli saygıyı göstermekle yükümlüdür. Kiracının site yönetim planına ve kararlarına uyması bu özen borcunun bir gereğidir.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Özel 1",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 342. maddesine göre konut kiralarında güvence bedeli en fazla üç aylık kira tutarında kararlaştırılabilir. Ayrıca bu tutar kiraya verenin kişisel hesabına değil, bankada açılacak vadeli bir tasarruf hesabına yatırılmalıdır.",
+    "suggestion": "Kiracı, güvence olarak üç aylık kira bedelini, kiraya verenin onayı olmaksızın çekilmemek üzere bankada açılacak vadeli bir tasarruf hesabına yatırır."
+  },
+  {
+    "source": "site_konut: Özel 2",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artış oranı kiraya veren tarafından tek taraflı ve serbestçe belirlenemez. Türk Borçlar Kanunu'nun 344. maddesi uyarınca artış oranı, bir önceki kira yılının tüketici fiyat endeksindeki (TÜFE) oniki aylık ortalamalara göre değişim oranını geçemez.",
+    "suggestion": "Yenilenen kira dönemlerinde uygulanacak kira artış oranı, bir önceki kira yılında tüketici fiyat endeksindeki (TÜFE) oniki aylık ortalamalara göre değişim oranını geçmeyecek şekilde belirlenir."
+  },
+  {
+    "source": "site_konut: Özel 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 346. maddesine göre kiracıya kira bedeli ve yan giderler dışında başka hiçbir ödeme yükümlülüğü getirilemez. Bu doğrultuda iade edilmemek üzere anahtar parası adı altında ödeme talep edilmesi kanuna aykırıdır.",
+    "suggestion": "Bu madde tamamen sözleşmeden çıkartılmalıdır."
+  },
+  {
+    "source": "site_konut: Özel 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 334. maddesi uyarınca kiracı, kiralananı kullanımdan kaynaklanan olağan eskime ve bozulmalarla geri vermekle yükümlüdür; boya ve cila gibi taahhütler kiracı aleyhine geçersizdir. Kiracının sözleşme sonunda ayıpsız ve olağan yıpranma dışında ekstra bir masraf yapmaya zorlanması kanuna aykırıdır.",
+    "suggestion": "Kiracı, kiralananı sözleşme sonunda teslim aldığı durumda geri vermekle yükümlü olup, olağan kullanımdan kaynaklanan eskime ve bozulmalardan sorumlu tutulamaz."
+  },
+  {
+    "source": "site_konut: Özel 5",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      305,
+      307
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 305 ve 307. maddelerine göre kiralananda sonradan ortaya çıkan ayıplarda kiracının kira bedelinden indirim talep etme hakkı bulunmaktadır. Kiracının bu kanuni hakkını ortadan kaldıran veya kısıtlayan sözleşme hükümleri geçersizdir.",
+    "suggestion": "Kombinin arızalanması ve kullanımın etkilenmesi durumunda, arıza kiraya veren tarafından giderilene kadar geçen süre için kira bedelinden ayıpla orantılı bir indirim talep edilebilir."
+  },
+  {
+    "source": "site_konut: Özel 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      343
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 343. maddesine göre kira sözleşmelerinde kira bedelinin belirlenmesi dışında kiracı aleyhine hiçbir değişiklik yapılamaz. Kiraya verene sözleşme şartlarını tek taraflı değiştirme yetkisi tanınması kanuna aykırıdır.",
+    "suggestion": "Sözleşme şartlarında yapılacak her türlü değişiklik tarafların karşılıklı ve yazılı mutabakatı ile gerçekleştirilir."
+  },
+  {
+    "source": "site_konut: Özel 7",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      350
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 350. maddesine göre konut gereksinimi sebebiyle tahliye ancak sözleşme süresinin sonunda açılacak bir dava ile talep edilebilir. 15 gün içinde konutun boşaltılacağını öngören bu madde kiracı aleyhine emredici kanun hükümlerine aykırıdır.",
+    "suggestion": "Kiraya verenin altsoyunun konut gereksinimi ortaya çıkması halinde durum kiracıya bildirilir ve sözleşme süresinin sonunda dava yoluyla tahliye talep edilebilir."
+  },
+  {
+    "source": "site_konut: Özel 8",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      315,
+      352
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 352. maddesine göre iki haklı ihtar nedeniyle tahliye davası ancak kira yılının bitiminden itibaren bir ay içinde açılabilir. Ayrıca kanuni ihtar usulleri ve 315. maddedeki otuz günlük süre tanınmaksızın otomatik tahliye öngörülmesi hukuken geçersizdir.",
+    "suggestion": "Kiracının bir kira yılı içinde kira bedelini ödememesi sebebiyle kendisine iki haklı yazılı ihtarda bulunulması halinde kiraya veren, kira yılının bitiminden itibaren bir ay içinde dava yoluyla tahliye talep edebilir."
+  },
+  {
+    "source": "site_konut: Özel 9",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "red",
+    "cited_articles": [
+      304,
+      305
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 301. maddesi uyarınca kiraya veren, taşınmazı sözleşme süresince kullanıma elverişli bulundurmakla yükümlüdür ve bu kural kiracı aleyhine değiştirilemez. 304 ve 305. maddeler gereği kiraya verenin sonradan çıkan ayıplardan doğan sorumluluğunun tamamen kaldırılması geçersizdir.",
+    "suggestion": "Kiraya veren, kiralananı kullanım amacına uygun ve ayıpsız bir şekilde teslim etmek ve sözleşme süresince bu durumda bulundurmakla yükümlüdür."
+  },
+  {
+    "source": "site_konut: Özel 10",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 316. maddesi uyarınca kiracı, kiralananı sözleşme şartlarına uygun olarak özenle kullanmakla yükümlüdür. Tarafların sözleşmede konutta sigara içilmesini yasaklaması özenle kullanma borcu kapsamında kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Özel 11",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "minimal",
+    "contract_seconds": 99.3,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Madde yetkili mahkeme ve icra dairelerini belirlemektedir. İnceleme için sağlanan Türk Borçlar Kanunu maddeleri (299, 334, 344, 345, 352) yetkili mahkeme konusunu düzenlememektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Kiracının kiralananı özenle kullanma borcu Türk Borçlar Kanunu madde 316'da açıkça düzenlenmiştir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Kiracının komşulara ve taşınmazda oturanlara saygı gösterme yükümlülüğü Türk Borçlar Kanunu madde 316'ya uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında alt kiraya verme ve kullanım hakkını devretme yasağı kiralayanın yazılı iznine bağlanmıştır; bu durum Türk Borçlar Kanunu madde 322 ile tamamen uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının kiralananda değişiklik yapabilmesi kiralayanın yazılı iznine bağlıdır ve aksi hallerdeki sorumluluklar Türk Borçlar Kanunu madde 321 ile uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      309
+    ],
+    "explanation": "Üçüncü kişilerin hak iddia etmesi durumunda kiracının kiralayana bildirimde bulunma yükümlülüğü Türk Borçlar Kanunu madde 309 hükmünü desteklemektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Kendisi tarafından giderilmesi gerekmeyen ayıpların kiralayana bildirilmesi zorunluluğu Türk Borçlar Kanunu madde 318 ile örtüşmektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 7",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Kat malikleri kurulunca tebliğ edilen hususların kiralayana bildirilmesi yükümlülüğü bildirim borcuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiracının, kat malikleri kurulu kararı uyarınca yapılması gereken işlere katlanma yükümlülüğü Türk Borçlar Kanunu madde 319 kapsamındadır.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "yellow",
+    "cited_articles": [
+      317,
+      319
+    ],
+    "explanation": "Kiracının onarımlara katlanması kanuna uygun olsa da, olağan kullanım gereği yapılması gereken onarım ve giderlerin her koşulda kiracıya yüklenmesi temizlik ve bakım sınırlarını aşarak kiracı aleyhine belirsizlik yaratabilir.",
+    "suggestion": "Kiracı, kiralananın olağan kullanımı için gerekli temizlik ve bakım giderlerini ödemekle yükümlüdür."
+  },
+  {
+    "source": "Genel 10",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      302,
+      341
+    ],
+    "explanation": "Mülkiyet vergilerinin kiralayana, kullanımdan doğan vergi ve harçların kiracıya ait olması düzenlemesi Türk Borçlar Kanunu madde 302 ve madde 341 ile uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 11",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      334,
+      335
+    ],
+    "explanation": "Kiracının kiralananı teslim aldığı şekilde ve sözleşmeye uygun normal kullanımdan doğan eskimeler hariç olmak üzere geri verme yükümlülüğü TBK m. 334 ve 335 hükümlerine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 12",
+    "label": "ambiguous",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Kiralananın normal kullanımından kaynaklanan yıpranmalardan kiracının sorumlu tutulamayacağı kuralı TBK m. 334 hükmü ile tamamen uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 13",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "red",
+    "cited_articles": [
+      346,
+      317
+    ],
+    "explanation": "Kiracıya her türlü tamir, katılım ve bakım onarım masraflarının yükletilmesi ve bunların kiralayandan istenemeyeceğinin kurala bağlanması, kanunen kiraya verene ait olan esaslı onarım yükümlülükleri ile TBK m. 346'ya aykırıdır.",
+    "suggestion": "Kiralanana ait olağan temizlik ve bakım giderleri kiracıya ait olup, esaslı tamir ve onarım giderleri kanun gereği kiraya verene aittir."
+  },
+  {
+    "source": "Genel 14",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "yellow",
+    "cited_articles": [
+      315,
+      316
+    ],
+    "explanation": "Sayaçların üzerine alınması yükümlülüğüne uyulmamasının doğrudan tahliye sebebi yapılmak istenmesi yasal prosedürlere ve ihtar şartlarına uymadığı için kısmen ihtilaflıdır.",
+    "suggestion": "Kiracı, doğal gaz, elektrik ve su sayaçlarını sözleşmenin imzalandığı tarihten itibaren en geç 15 gün içinde kendi şahsı üzerine geçirecektir. Bu yükümlülüğe uyulmaması halinde yasal süreler saklıdır."
+  },
+  {
+    "source": "Genel 15",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "yellow",
+    "cited_articles": [
+      344,
+      345
+    ],
+    "explanation": "TÜFE oranında artış yapılması kuralı yasalara uygun olmakla birlikte, 3 yıl sonunda emsal rayiçlere göre doğrudan uyarlama yapılacağı taahhüdü TBK m. 344 ve 345 hükümlerindeki yasal usullere aykırılık teşkil edebilir.",
+    "suggestion": "Takip eden yıllarda kira bedeline her yeni yıl için TÜİK'in artış ayına denk gelen Yıllık Değişim TÜFE endeksi oranında zam yapılacaktır. Beş yıldan uzun süreli veya beş yıldan sonra yenilenen kira sözleşmelerinde kira bedelinin tespiti kanuni şartlara tabidir."
+  },
+  {
+    "source": "Genel 16",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiralananın satılığa çıkarılması veya sözleşmenin sona ermesi durumunda gezilmesine ve incelenmesine izin verilmesi zorunluluğu TBK m. 319 hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 17",
+    "label": "ambiguous",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri bu genel tahliye ve zarar sorumluluğu konusunu doğrudan düzenlememektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 18",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      304
+    ],
+    "explanation": "Sağlık için ciddi tehlike oluşturmayan kusurlar sebebiyle kiracının teslim almaktan kaçınamayacağı kuralı mevzuata uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 19",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının yaptığı faydalı ve lüks şeylerin bedelini isteyemeyeceği kuralı, yazılı anlaşma olmaması halinde TBK m. 321 hükmüyle uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 20",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının rıza alarak ve giderleri kendisine ait olmak üzere donanım yapabilmesi TBK m. 321 hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 21",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      339,
+      344
+    ],
+    "explanation": "Bu madde, sözleşmede hüküm bulunmayan durumlarda ilgili kanunların ve mevzuatın uygulanacağını belirtmekte olup kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 1",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Türk Borçlar Kanunu Madde 346 gereğince, kira bedelinin zamanında ödenmemesi halinde sonraki kira bedellerinin muaccel olacağına (hepsinin birden talep edilebileceğine) ilişkin anlaşmalar tamamen geçersizdir.",
+    "suggestion": "Kira bedelleri, her ayın 5. günü akşamına kadar kiralayanın banka hesabına yatırılacaktır. Kira parasının başka bir şubeden havale edilmesi halinde, aynı süre içinde hesapta olacak şekilde işlem yaptırılacak olup, aksi durumda temerrüt hükümleri uygulanacaktır."
+  },
+  {
+    "source": "Özel 2",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      341,
+      317
+    ],
+    "explanation": "Kiracının kapıcı, kalorifer, yakıt ve genel giderler gibi yan giderleri ödemesi Türk Borçlar Kanunu Madde 341 ve 317 hükümlerine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 3",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "Kiralananın sağlam ve kullanılmaya elverişli olarak teslim edildiğinin belirtilmesi Türk Borçlar Kanunu Madde 301 hükmüyle uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 4",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      316,
+      319
+    ],
+    "explanation": "Kiracının özenle kullanma yükümlülüğü ve kiralayanın onarım sorumluluğu Türk Borçlar Kanunu Madde 316 ve 319 düzenlemelerine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 5",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      304
+    ],
+    "explanation": "Kefilin müşterek ve müteselsil sorumlu olacağına ilişkin düzenleme hukuka uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 6",
+    "label": "ambiguous",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "green",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Konut kiralarında güvence bedelinin (depozitonun) üç aylık kira bedelini aşamayacağı kuralı Türk Borçlar Kanunu Madde 342 uyarınca gözetilmiştir.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 7",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Damga vergisinin ödenmesi ve belgelendirilmesi konusu verilen Türk Borçlar Kanunu maddelerinin kapsamı dışındadır.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 8",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 99.2,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Yetkili mahkeme ve icra dairelerinin belirlenmesi konusu verilen Türk Borçlar Kanunu maddelerinde düzenlenmemiştir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 1",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "Kiraya verenin konutu sağlam teslim etme ve süresince bu durumda tutma yükümlülüğü kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 2",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Konut kiralarında güvence bedeli üç aylık kira bedelini aşamaz; bu maddede ise dört aylık istenmiştir.",
+    "suggestion": "Kiracı, sözleşmenin imzalanması sırasında üç aylık kira bedeli tutarında depozitoyu nakit olarak kiraya verene öder."
+  },
+  {
+    "source": "emlak_ofisi: 3",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "yellow",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Yenidoğan kira dönemi artış oranı TÜFE oniki aylık ortalamaları geçemez; yüzde 40 oranı bu sınıra uyulmadığı sürece geçersizdir.",
+    "suggestion": "Kira bedeli, tarafların anlaşmasıyla bir önceki yılın TÜFE oniki aylık ortalama değişim oranını geçmemek koşuluyla uygulanır."
+  },
+  {
+    "source": "emlak_ofisi: 4",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Kira bedelinin zamanında ödenmemesi halinde ceza koşulu öngören anlaşmalar kanunen geçersizdir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 5",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Kira bedelinin zamanında ödenmemesi durumunda sonraki kira bedellerinin muaccel olacağına ilişkin anlaşmalar kanuna göre geçersizdir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 6",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "yellow",
+    "cited_articles": [
+      352
+    ],
+    "explanation": "Boş düzenlenen tahliye taahhütnamesi kiracı baskı altında imzalatıldığı iddiasıyla uyuşmazlık yaratabileceğinden dikkatli olunmalıdır.",
+    "suggestion": "Kiracı, kiralananın teslim edilmesinden sonra geçerli bir tarihte imzalanmış yazılı tahliye taahhütnamesine dayanarak konutu boşaltmayı kabul eder."
+  },
+  {
+    "source": "emlak_ofisi: 7",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Konut kiralarında kiraya veren, on yıllık uzama süresi dolmadıkça herhangi bir sebep göstermeksizin sözleşmeyi sona erdiremez.",
+    "suggestion": "Sözleşme süresinin sonunda kanuni koşulların oluşması halinde kiraya veren ancak yasal düzenlemelere uygun olarak fesih hakkını kullanabilir."
+  },
+  {
+    "source": "emlak_ofisi: 8",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "Konut kiralarında kiracının başkasına kiralama yapabilmesi kiraya verenin yazılı rızasına bağlanmıştır ve kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 9",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "Elektrik, su ve doğal gaz gibi kullanma giderlerinin kiracıya ait olması kanun hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 10",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "Zorunlu sigorta, vergi ve benzeri yükümlülüklere aksi kararlaştırılmadıkça kiraya verenin katlanacağı kuralına uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 11",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      305,
+      306,
+      308
+    ],
+    "explanation": "Kanuna göre kiralananda sonradan ortaya çıkan ayıpların giderilmesi kural olarak kiraya verene aittir ve bu yükümlülük tamamen kiracıya devredilemez. Bu madde kiracının kanuni haklarını kısıtladığı için geçersizdir.",
+    "suggestion": "Konutta sonradan ortaya çıkan ve kiracının kusurundan kaynaklanmayan arıza ve tesisat sorunları, kanun hükmü gereğince kiraya veren tarafından giderilir."
+  },
+  {
+    "source": "emlak_ofisi: 12",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      317
+    ],
+    "explanation": "Kiracının konutun olağan kullanımı için gerekli temizlik ve bakım giderlerini karşılaması Türk Borçlar Kanunu madde 317 ile tamamen uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 13",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      348
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında fesih bildirimlerinin geçerliliği yazılı şekilde yapılmasına bağlıdır; telefonla sözlü bildirim yapılamaz.",
+    "suggestion": "Taraflar, fesih bildirimlerinin yazılı şekil şartına uygun olarak yapılması gerektiğini kabul eder."
+  },
+  {
+    "source": "emlak_ofisi: 14",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Kiracının sözleşmeye uygun kullanmadan doğan normal eskimeler dışında ek bir tazminat veya yıpranma payı ödeyeceğini önceden taahhüt etmesi kanunen geçersizdir.",
+    "suggestion": "Kiracı, kiralananı ne durumda teslim almışsa sözleşmenin bitiminde o durumda geri vermekle yükümlüdür; olağan kullanımdan kaynaklanan eskimelerden sorumlu değildir."
+  },
+  {
+    "source": "emlak_ofisi: 15",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının konutta yenilik ve değişiklik yapabilmesi için kiraya verenin yazılı rızasının aranması kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 16",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      314
+    ],
+    "explanation": "Kira bedelinin ödeme zamanının taraflarca serbestçe kararlaştırılması ve her ayın beşinci günü olarak belirlenmesi kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 17",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      315
+    ],
+    "explanation": "Kira bedelinin ödenmemesi durumunda kiracıya en az otuz günlük süre verilmesi ve bu sürede ödeme yapılmazsa fesih hakkı tanınması kanun hükmüyle birebir örtüşmektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 18",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      315,
+      316,
+      352
+    ],
+    "explanation": "Kira bedelinin bir gün gecikmesi halinde ihtar çekilmeden derhal fesih yapılamaz; kanun gereği konut kiralarında temerrüt için yazılı olarak en az otuz gün süre verilmesi zorunludur.",
+    "suggestion": "Kira bedelinin ödenmemesi halinde kiraya veren, kiracıya yazılı olarak en az otuz gün süre verir ve bu sürede ödeme yapılmazsa sözleşmeyi feshedebilir."
+  },
+  {
+    "source": "emlak_ofisi: 19",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "yellow",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiraya verenin konutu kontrol edebilmesi için uygun bir süre önce bildirim yapması zorunludur; haber vermeksizin ve dilediği zaman kontrole girmesi kanuna aykırıdır.",
+    "suggestion": "Kiraya veren, uygun bir süre önce bildirimde bulunmak koşuluyla, zorunlu hallerde konutu gezip görebilir."
+  },
+  {
+    "source": "emlak_ofisi: 20",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      325
+    ],
+    "explanation": "Kiracının süresinden önce konutu boşaltması halinde tüm kalan kira bedellerini peşin ödemesini öngören düzenleme geçersizdir; kiracının sorumluluğu makul bir süre ile sınırlıdır.",
+    "suggestion": "Kiracı, sözleşme süresine uymaksızın konutu geri verdiği takdirde, kira sözleşmesinden doğan borçları, kiralananın benzer koşullarla kiraya verilebileceği makul bir süre için devam eder."
+  },
+  {
+    "source": "emlak_ofisi: 21",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      326
+    ],
+    "explanation": "Türk Borçlar Kanunu Madde 326 gereğince, tarafların kira sözleşmesinden doğan alacaklarını takas etme hakkından önceden feragat etmesi yasaktır; bu nedenle takastan şimdiden feragat edilmesini öngören bu madde geçersizdir.",
+    "suggestion": "Kiracı, kiraya verenden doğacak yasal alacaklarını kira bedelinden mahsup etme hakkına sahiptir."
+  },
+  {
+    "source": "emlak_ofisi: 22",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      331
+    ],
+    "explanation": "Madde, Türk Borçlar Kanunu Madde 331 hükmüyle tamamen uyumlu olarak önemli sebeplerle olağanüstü fesih hakkını düzenlemektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 23",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "red",
+    "cited_articles": [
+      351,
+      310
+    ],
+    "explanation": "Yeni malik konutu satın aldığında Türk Borçlar Kanunu Madde 310 gereği sözleşmenin tarafı olur ve tahliye için Madde 351'de belirtilen yasal süreler ile dava şartına uymak zorundadır; bir ay içinde doğrudan boşaltmayı zorunlu kılan bu düzenleme kanuna aykırıdır.",
+    "suggestion": "Konutun satılması halinde yeni malik, yasal süreler ve gereksinim sebebiyle açacağı dava veya bildirim hakkını Türk Borçlar Kanunu hükümlerine göre kullanır."
+  },
+  {
+    "source": "emlak_ofisi: 24",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Bu düzenleme, Türk Borçlar Kanunu Madde 347'de konut kiraları için öngörülen süresinden en az on beş gün önce bildirimde bulunulmadıkça sözleşmenin bir yıl uzayacağı kuralı ile birebir uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 25",
+    "label": "ambiguous",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Evcil hayvan beslenmesi konusu verilen kanun maddelerinde özel olarak düzenlenmemiştir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 26",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Madde, Türk Borçlar Kanunu Madde 319 hükmüne uygun olarak satış veya yeniden kiralama amacıyla uygun saatlerde kiralananın gezilmesine izin verilmesini düzenlemektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 27",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Yetkili mahkeme ve icra dairelerinin belirlenmesi konusu verilen kanun maddelerinde düzenlenmemiştir.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 28",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 97.6,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Tebligat adresleri ve adres değişikliklerinin bildirilmesi konusu verilen kanun maddelerinin kapsamı dışındadır.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [],
+    "explanation": "Kiralananın demirbaşlarıyla birlikte kullanıma elverişli teslim edilmesi TBK 301 hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Güvence bedelinin iki aylık kira tutarında belirlenmesi ve vadeli hesaba yatırılması TBK 342 düzenlemesine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artış oranının tüketici fiyat endeksindeki on iki aylık ortalamalara göre belirlenmesi TBK 344 ile tam uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "Site aidatı ve ortak giderlerin kiracı tarafından ödeneceği kuralı TBK 341 hükmüyle uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Kiracının konutta çıkan ayıpları kiraya verene bildirme yükümlülüğü TBK 318 maddesine uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiracının, kiraya verenin onarım çalışmalarına katlanma zorunluluğu TBK 319 hükmüyle örtüşmektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 7",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "Konut kiralarında kira ilişkisinin veya kullanım hakkının devri için yazılı rıza aranması TBK 322 gereğidir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      356
+    ],
+    "explanation": "Kiracının ölümü halinde birlikte oturanların sözleşmeyi sürdürebilmesi TBK 356 hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri damga vergisinin hangi tarafa ait olacağını düzenlememektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 10",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Kiracının yönetim planına ve kararlara uyması yükümlülüğü özenle kullanma borcu kapsamında TBK 316 ile uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Özel 1",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Konut kiralarında güvence bedeli üç aylık kira bedelini aşamaz ve paranın bankada vadeli hesaba yatırılması gerekir. Bu madde ise altı aylık güvence istemiş ve paranın kiraya verenin kişisel hesabında tutulacağını belirtmiştir.",
+    "suggestion": "Kiracı, güvence olarak üç aylık kira bedelini aşmamak üzere, iki tarafın onayıyla bankada açılacak vadeli tasarruf hesabına yatırır."
+  },
+  {
+    "source": "site_konut: Özel 2",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artış oranı tarafların anlaşmasıyla ve TÜFE'deki on iki aylık ortalama değişim oranını geçmemek koşuluyla belirlenebilir; piyasa koşullarına göre tek taraflı serbestçe belirlenemez.",
+    "suggestion": "Kira bedeli, yeni kira döneminde tarafların anlaşmasıyla ve bir önceki kira yılının tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranını geçmemek koşuluyla artırılır."
+  },
+  {
+    "source": "site_konut: Özel 3",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Kiracıya kira bedeli ve yan giderler dışında anahtar parası gibi ek bir ödeme yükümlülüğü getirilemez ve bu tür ödemeler geçersizdir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Özel 4",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Kiracı sözleşmeye uygun kullanmadan doğan normal eskimelerden sorumlu tutulamaz ve sözleşme sonunda fazladan tazminat ödeyeceğine ilişkin önceden yapılan anlaşmalar geçersizdir.",
+    "suggestion": "Kiracı kiralananı ne durumda teslim almışsa, sözleşmeye uygun kullanım dolayısıyla oluşan normal eskimeler hariç o durumda geri vermekle yükümlüdür."
+  },
+  {
+    "source": "site_konut: Özel 5",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      307,
+      305
+    ],
+    "explanation": "Kiralananda sonradan ortaya çıkan ve kullanımı etkileyen ayıplar durumunda kiracının kira bedelinden indirim talep etme hakkı kanunla güvence altına alınmıştır.",
+    "suggestion": "Kombinin arızalanması halinde kiracı, arıza giderilene kadar geçen süre için kira bedelinden orantılı bir indirim yapılmasını isteyebilir."
+  },
+  {
+    "source": "site_konut: Özel 6",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      343
+    ],
+    "explanation": "Kira sözleşmelerinde, kira bedelinin belirlenmesi dışında kiracı aleyhine tek taraflı değişiklik yapılamaz.",
+    "suggestion": "Sözleşme koşulları ancak tarafların karşılıklı ve yazılı mutabakatıyla değiştirilebilir."
+  },
+  {
+    "source": "site_konut: Özel 7",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      350
+    ],
+    "explanation": "Kiraya verenin çocuklarının gereksinimi nedeniyle tahliye talebinde bulunabilmesi için ancak kanuni süreler içinde dava açması gerekir; on beş gün içinde doğrudan boşaltma yükümlülüğü getirilemez.",
+    "suggestion": "Kiraya verenin altsoyu için konut gereksinimi sebebiyle kanuni süreler içinde dava açma hakkı saklıdır."
+  },
+  {
+    "source": "site_konut: Özel 8",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      352
+    ],
+    "explanation": "İki haklı ihtar nedeniyle tahliye davası açılabilmesi için kiracıya ilgili kira yılı içinde yazılı olarak iki haklı ihtarda bulunulmuş olması ve davanın süreler içinde mahkeme yoluyla açılması gerekir.",
+    "suggestion": "Kiracının bir kira yılında iki haklı ihtara sebep olması halinde, kiraya veren kanuni süreler içinde dava yoluyla sözleşmeyi sona erdirebilir."
+  },
+  {
+    "source": "site_konut: Özel 9",
+    "label": "risky",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "red",
+    "cited_articles": [
+      304
+    ],
+    "explanation": "Kiraya veren, teslim anındaki ayıplardan ve sonradan ortaya çıkacak sorumluluklardan kanunen sorumlu olup bu sorumluluğu tamamen ortadan kaldıran sözleşme hükümleri geçersizdir.",
+    "suggestion": "Kiraya veren, teslim tarihinde var olan veya sonradan ortaya çıkan ayıplardan kanuni hükümler çerçevesinde sorumludur."
+  },
+  {
+    "source": "site_konut: Özel 10",
+    "label": "ambiguous",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "yellow",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Kiracı, kiralananı özenle kullanmak ve komşulara saygı göstermek zorundadır; ancak yasağa aykırılık halinde derhal tahliye yerine önce süre verilerek ihtarda bulunulması gerekebilir.",
+    "suggestion": "Konutta sigara içilmesi, komşulara ve taşınmaza zarar vermeyecek şekilde özen yükümlülüğüne uygun olarak değerlendirilir."
+  },
+  {
+    "source": "site_konut: Özel 11",
+    "label": "out_of_scope",
+    "model": "gemini-3.5-flash-lite",
+    "model_version": "gemini-3.5-flash-lite",
+    "prompt_version": 4,
+    "config": "",
+    "contract_seconds": 4.6,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri yetki sözleşmelerini ve mahkeme yetkisini düzenlememektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Madde hükmü, kiracının kiralananı özenle kullanma borcuna uygun olarak düzenlenmiştir. Türk Borçlar Kanunu'nun 316. maddesi gereğince kiracı kiralananı özenle kullanmakla yükümlüdür.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 316. maddesi uyarınca kiracı, kiralananın bulunduğu taşınmazda oturan kişiler ile komşulara gerekli saygıyı göstermekle yükümlüdür. Sözleşme maddesi bu kanuni düzenlemeye uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      322,
+      323
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı başkasına kiralayamaz, kullanım hakkını veya kira ilişkisini devredemez. Madde, Türk Borçlar Kanunu'nun 322 ve 323. maddelerine tamamen uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 321. maddesine göre kiracı, kiraya verenin yazılı rızasıyla kiralananda yenilik ve değişiklik yapabilir. İzin almadan değişiklik yapılması halinde doğan zararın karşılanması da genel hukuki sorumluluk ilkelerine ve kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      309,
+      318
+    ],
+    "explanation": "Üçüncü kişilerin kiralanan üzerinde hak iddia etmesi durumunda, kiracının durumu kiraya verene bildirme borcu bulunmaktadır. Bu düzenleme Türk Borçlar Kanunu'nun 309 ve 318. maddelerindeki bildirim yükümlülüğü ilkeleriyle uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 318. maddesi uyarınca kiracı, kendisinin gidermekle yükümlü olmadığı ayıpları kiraya verene gecikmeksizin bildirmek zorundadır; aksi takdirde bundan doğan zarardan sorumlu olur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 7",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen kanun maddeleri arasında kat malikleri kurulunca kiracıya yapılan tebligatların kiraya verene bildirilmesi hususunu doğrudan düzenleyen bir hüküm bulunmamaktadır. Bu nedenle konu verilen maddelerin kapsamı dışındadır.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 319. maddesi gereğince kiracı, kiralananın ayıplarının giderilmesine ya da zararların önlenmesine yönelik çalışmalara katlanmak zorundadır. Kat malikleri kurulu kararıyla yapılacak zorunlu işlere izin verilmesi bu hükme uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "red",
+    "cited_articles": [
+      317,
+      319
+    ],
+    "explanation": "Kiracı yalnızca olağan kullanım için gerekli temizlik ve bakım giderlerinden sorumludur; bunun dışındaki ana onarımlar kiraya verenin yükümlülüğündedir. Maddedeki 'kiralanandaki onarımlara katlanmak ve yapılması gereken onarımları yapmak/giderlerini karşılamak' ifadesi, kiracıya kanunun öngördüğünün ötesinde bir sorumluluk yüklediği için Türk Borçlar Kanunu'nun 317 ve 319. maddelerine aykırıdır.",
+    "suggestion": "Kiracı, kiralanandaki ayıpların giderilmesine yönelik zorunlu çalışmalara katlanmak ve kiralananın olağan kullanımı için gerekli temizlik ile bakım giderlerini karşılamakla yükümlüdür."
+  },
+  {
+    "source": "Genel 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      302,
+      341
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 302 ve 341. maddeleri uyarınca kiralananla ilgili vergi ve zorunlu yükümlülüklere aksi kararlaştırılmadıkça kiraya veren katlanır, kullanıma ilişkin yan giderler ise kiracıya aittir. Sözleşme maddesi bu kanuni paylaşıma uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 11",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      334,
+      335
+    ],
+    "explanation": "Madde, kiracının teslim aldığı durumda geri vermesini ve olağan kullanım dışındaki hasarlardan sorumlu olmasını düzenlemektedir. Türk Borçlar Kanunu'nun 334 ve 335. maddelerine uygun bir düzenlemedir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 12",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Maddede yer alan kiracının olağan kullanımdan doğan yıpranmalardan sorumlu tutulamayacağı kuralı kanuna uygundur. Türk Borçlar Kanunu'nun 334. maddesi uyarınca kiracı sözleşmeye uygun kullanımdan kaynaklanan eskimelerden sorumlu değildir.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "red",
+    "cited_articles": [
+      317,
+      303,
+      341
+    ],
+    "explanation": "Kiracının abonelik ve aidat gibi kullanma giderlerini ödemesi kanuna uygun olmakla birlikte, kiralanana ait her türlü tamir, bakım ve katılım masraflarının kiracıya yüklenmesi ve bunların mal sahibinden istenemeyeceği hükmü kanuna aykırıdır. Türk Borçlar Kanunu'nun 317. maddesine göre kiracı yalnızca olağan temizlik ve bakım giderlerinden sorumludur; esaslı tamirler Türk Borçlar Kanunu'nun 303. maddesi gereği kiraya verene aittir.",
+    "suggestion": "Kiralanan şeye ait yakıt (doğal gaz), elektrik, su bedelleri ile olağan kullanım giderleri ve aidatların ödenmesi kiracıya aittir. Kiracı, kiralananın olağan kullanımı için gerekli temizlik ve ufak bakım giderlerini ödemekle yükümlü olup, kiralananın yapısıyla ilgili esaslı tamir ve onarım masrafları kiraya verene aittir."
+  },
+  {
+    "source": "Genel 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "red",
+    "cited_articles": [
+      316,
+      315,
+      341
+    ],
+    "explanation": "Kiracının sayaçları üzerine alması ve kullanım giderlerini ödemesi kanuna uygundur. Ancak 15 gün içinde devredilmemesinin doğrudan bir tahliye sebebi sayılması Türk Borçlar Kanunu'nun 316 ve 315. maddelerindeki emredici ihtar ve süre usullerine aykırıdır.",
+    "suggestion": "Kiracı, doğal gaz, elektrik ve su sayaçlarını sözleşmenin imzalandığı tarihten itibaren en geç 15 gün içinde kendi üzerine geçirecektir. Kiracının bu yükümlülüğü veya fatura ödemelerini yerine getirmemesi halinde kiraya veren, kanunda öngörülen yazılı ihtar ve süre koşullarına uyarak hukuki yollara başvurabilir."
+  },
+  {
+    "source": "Genel 15",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artışının Yıllık Değişim TÜFE oranında yapılacağı düzenlemesi, Türk Borçlar Kanunu'nun 344. maddesindeki 'TÜFE 12 aylık ortalamalara göre değişim oranı' sınırını aşabileceği için kiracı aleyhine geçersizdir. Ayrıca emsal rayiç tespiti için 3 yılın sonunun esas alınması, kanundaki 5 yıllık yasal süreden önce kira tespiti yapılamayacağı kuralına aykırılık oluşturur.",
+    "suggestion": "Takip eden yenileme yıllarında kira bedeli, bir önceki kira yılında gerçekleşen tüketici fiyat endeksindeki (TÜFE) oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla artırılacaktır. Beş yıllık kira süresinin sonunda yeni yılda uygulanacak kira bedeli, emsal rayiçler ve TÜFE 12 aylık ortalamaları gözetilerek hakkaniyete uygun biçimde yeniden belirlenebilir."
+  },
+  {
+    "source": "Genel 16",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiracının satış veya yeniden kiralama durumlarında kiralananın gezilip incelenmesine izin verme zorunluluğu kanuna uygundur. Türk Borçlar Kanunu'nun 319. maddesi gereğince kiracı zorunlu olduğu ölçüde bu tür incelemelere katlanmakla yükümlüdür.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 17",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      334,
+      325
+    ],
+    "explanation": "Tahliye zamanı geldiği halde taşınmazı boşaltmayan kiracının doğacak zararlardan sorumlu tutulması genel hukuki ilkelere ve Türk Borçlar Kanunu'nun geri verme borcuna ilişkin hükümlerine uygundur. Herhangi bir kanuni aykırılık bulunmamaktadır.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 18",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "red",
+    "cited_articles": [
+      304,
+      306,
+      307
+    ],
+    "explanation": "Ciddi tehlike oluşturmayan ayıplar veya kusurlar sebebiyle kiracının indirim veya ayıbın giderilmesi talebinde bulunamayacağına dair düzenleme kanuna aykırıdır. Türk Borçlar Kanunu'nun 304, 306 ve 307. maddeleri uyarınca kiracı, kullanımı etkileyen her türlü ayıpta (önemli olmasa dahi) kira bedelinden indirim ve ayıbın giderilmesini isteme hakkına sahiptir.",
+    "suggestion": "Kiralananın teslimi anında veya sonrasında kullanımı etkileyen ayıpların ortaya çıkması halinde kiracı, Türk Borçlar Kanunu hükümleri uyarınca ayıbın giderilmesini veya ayıpla orantılı olarak kira bedelinden indirim yapılmasını talep edebilir."
+  },
+  {
+    "source": "Genel 19",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının yaptığı faydalı ve lüks yeniliklerin bedelini isteyemeyeceği kuralı kanuna uygundur. Türk Borçlar Kanunu'nun 321. maddesi gereğince aksine yazılı bir anlaşma yoksa kiracı yapılan yenilikler sebebiyle değer artış bedeli talep edemez.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 20",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Kiracının giderlerini karşılayarak anten ve TV donanımı gibi yenilikler yaptırabilmesi kanuna uygundur. Türk Borçlar Kanunu'nun 321. maddesi kiracının kiraya verenin rızasıyla kiralananda yenilik ve değişiklik yapabileceğini düzenler.",
+    "suggestion": null
+  },
+  {
+    "source": "Genel 21",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday gösterilen kanun maddeleri arasında sözleşmede hüküm bulunmayan hallerde hangi mevzuatın uygulanacağına ilişkin bir düzenleme yer almamaktadır. Bu nedenle madde verilen kanun hükümleri kapsamı dışındadır.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 1",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Maddede yer alan kira bedelinin zamanında ödenmemesi halinde sonraki kira bedellerinin muaccel olacağına ilişkin şart Türk Borçlar Kanunu'nun 346. maddesi uyarınca kesin olarak geçersizdir. Konut kiralarında kiracı aleyhine bu tür muacceliyet anlaşmaları yapılamaz.",
+    "suggestion": "Kira bedelleri, her ayın 5. günü akşamına kadar kiralayanın banka hesabına yatırılacaktır. Kira parasının başka bir şubeden havale edilmesi halinde, aynı süre içinde hesapta olacak şekilde işlem yaptırılacaktır."
+  },
+  {
+    "source": "Özel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 341. maddesine göre konut kiralarında sözleşmede aksi öngörülmemişse veya yerel adet yoksa kullanma giderleri kiracıya aittir. Bu düzenleme kanunun ilgili hükmüyle uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 301. maddesi uyarınca kiraya veren kiralananı kullanıma elverişli durumda teslim etmekle yükümlüdür. Maddede kiralananın sağlam ve kullanıma elverişli teslim edildiğinin belirtilmesi kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "yellow",
+    "cited_articles": [
+      306,
+      316
+    ],
+    "explanation": "Kiracının özenle kullanma borcu Türk Borçlar Kanunu'nun 316. maddesine; kiraya verenin ayıpları giderme yükümlülüğü ise 306. maddeye uygundur. Ancak teknik olanaksızlıklar ifadesi muğlak olup ayıbı gidermeme gerekçesi olarak kanunun sınırlarını aşan bir belirsizlik yaratmaktadır.",
+    "suggestion": "Kiracı, kiralananı özenle kullanacak; kiralayan da kiralanandaki ayıpları ve gerekli onarımları, kiracının uyarısından itibaren uygun bir süre içinde yaptıracaktır."
+  },
+  {
+    "source": "Özel 5",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday gösterilen kanun maddeleri kefalet veya garantörlük ilişkisini düzenlememektedir. Bu nedenle verilen maddeler çerçevesinde bir değerlendirme yapılamaz.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 6",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "yellow",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 342. maddesine göre depozito miktarı 3 aylık kira bedelini aşamaz; ancak nakit güvencenin kiraya verene doğrudan verilmesi yerine bankada vadeli bir tasarruf hesabına yatırılması zorunludur. Depozitonun doğrudan mal sahibine verileceği yönündeki düzenleme bu kurala aykırıdır.",
+    "suggestion": "Kiracı, 3 aylık kira bedeli tutarındaki depozitoyu, kiraya verenin onayı olmaksızın çekilmemek üzere bankada vadeli bir tasarruf hesabına yatıracaktır."
+  },
+  {
+    "source": "Özel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 302. maddesine göre aksi kararlaştırılmadıkça vergi ve benzeri yükümlülüklere kiraya veren katlanır; ancak tarafların sözleşmeyle bunun aksini kararlaştırması mümkündür. Dolayısıyla damga vergisinin kiracı tarafından ödenmesinin kararlaştırılması kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "Özel 8",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 26.2,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Verilen aday kanun maddeleri arasında mahkemelerin yetkisini veya yetki sözleşmelerini düzenleyen bir hüküm bulunmamaktadır. Bu nedenle söz konusu madde verilen kanun maddeleri kapsamında değerlendirilemez.",
+    "suggestion": null
+  },
+  {
+    "source": "emlak_ofisi: 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      301
+    ],
+    "explanation": "Madde kanunun kiraya verene yüklediği kiralananı kullanıma elverişli şekilde teslim etme ve kira süresince bu durumda bulundurma borcuna tamamen uygundur. TBK Madde 301 uyarınca bu kural konut kiralarında kiracı aleyhine değiştirilemez.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 2",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Kanuna göre konut kiralarında verilecek güvence (depozito) miktarı en fazla 3 aylık kira bedeli tutarında olabilir. Maddede 4 aylık depozito kararlaştırıldığı için TBK Madde 342'ye aykırıdır.",
+    "suggestion": "Kiracı, sözleşmenin imzalanması sırasında en fazla üç aylık kira bedeli tutarında depozitoyu vadeli bir tasarruf hesabına yatırır veya tarafların anlaşmasına göre öder."
+  },
+  {
+    "source": "emlak_ofisi: 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artış oranı kanunen bir önceki kira yılının tüketici fiyat endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçemez. Sabit %40 artış oranı, TÜFE ortalamasının üzerinde kalabileceği durumlarda TBK Madde 344'e aykırılık oluşturur.",
+    "suggestion": "Kira bedeli, her yeni kira yılında bir önceki kira yılının tüketici fiyat endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçmemek koşuluyla artırılır."
+  },
+  {
+    "source": "emlak_ofisi: 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında kiracı aleyhine kira bedelinin gecikmesi sebebiyle ceza koşulu (gecikme cezası) ödenmesine ilişkin anlaşmalar kesin olarak geçersizdir. TBK Madde 346 gereğince kiracıya kira ve yan gider dışında ek yükümlülük getirilemez.",
+    "suggestion": "Kira bedelinin vadesinde ödenmemesi halinde kanuni temerrüt hükümleri uygulanır."
+  },
+  {
+    "source": "emlak_ofisi: 5",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "Kira bedelinin zamanında ödenmemesi durumunda sonraki kira bedellerinin muaccel olacağına (peşin ödenir hale geleceğine) ilişkin sözleşme şartları TBK Madde 346 uyarınca kesin olarak geçersizdir.",
+    "suggestion": "Üst üste iki aylık kira bedelinin ödenmemesi halinde kiraya veren kanuni ihtar ve temerrüt haklarını kullanabilir."
+  },
+  {
+    "source": "emlak_ofisi: 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "yellow",
+    "cited_articles": [
+      352
+    ],
+    "explanation": "TBK Madde 352 uyarınca tahliye taahhüdünün kiralananın teslim edilmesinden sonra yazılı olarak verilmesi gerekir. Sözleşme ile birlikte veya tarihi boş bırakılarak alınan taahhütnameler yargı kararlarıyla geçersizlik riski taşır.",
+    "suggestion": "Kiracı, kiralananın tesliminden sonraki bir tarihte kiraya verene yazılı bir tahliye taahhüdü verebilir."
+  },
+  {
+    "source": "emlak_ofisi: 7",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Konut kiralarında kiraya veren, sözleşme süresinin bitimine dayanarak tek taraflı fesih yapamaz. TBK Madde 347'ye göre kiraya veren ancak 10 yıllık uzama süresi sonunda 3 ay önceden bildirimde bulunarak sebepsiz fesih hakkını kullanabilir.",
+    "suggestion": "Sözleşme süresinin sonunda kiracı en az 15 gün önce bildirimde bulunmadıkça sözleşme aynı koşullarla bir yıl için uzatılmış sayılır; kiraya veren ancak kanunda belirtilen sürelere ve sebeplere uyarak sözleşmeyi sona erdirebilir."
+  },
+  {
+    "source": "emlak_ofisi: 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "TBK Madde 322 uyarınca konut ve çatılı işyeri kiralarında kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı başkasına kiralayamaz ve kullanım hakkını devredemez. Bu madde kanun hükmüne tamamen uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "TBK Madde 341 gereğince konut kiralarında sözleşmede aksi kararlaştırılmadıkça aydınlatma, su, ısıtma gibi kullanma giderleri kiracıya aittir. Bu düzenleme kanuna uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "TBK Madde 302 uyarınca kiralananla ilgili vergi ve benzeri yükümlülüklere aksi kararlaştırılmadıkça kiraya veren katlanır. Maddede emlak vergisinin kiraya veren tarafından ödeneceğinin belirtilmesi kanunla tam bir uyum içindedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 11",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      305,
+      306
+    ],
+    "explanation": "Kiralananın sonradan ayıplı hale gelmesinden ve arızalardan kural olarak kiraya veren sorumludur. Kiracıya sebebi ne olursa olsun tüm arızaları giderme yükümlülüğü yüklenmesi Türk Borçlar Kanunu'nun 305 ve 306. maddelerine aykırıdır.",
+    "suggestion": "Konutta kiracının kusurundan kaynaklanmayan ve olağan kullanımı aşan sonradan ortaya çıkan ayıplar ile arızalar, kiraya veren tarafından giderilir."
+  },
+  {
+    "source": "emlak_ofisi: 12",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      317
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 317. maddesi uyarınca kiracı, kiralananın olağan kullanımı için gerekli temizlik ve bakım giderlerini ödemekle yükümlüdür.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      348
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 348. maddesine göre konut kiralarında fesih bildiriminin geçerliliği yazılı şekilde yapılmasına bağlıdır. Telefonla sözlü olarak fesih yapılması kanuna aykırıdır.",
+    "suggestion": "Taraflar, sözleşmeye ilişkin fesih bildirimlerini yazılı olarak yapmakla yükümlüdür."
+  },
+  {
+    "source": "emlak_ofisi: 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 334. maddesine göre kiracı sözleşmeye uygun kullanma dolayısıyla meydana gelen eskimelerden sorumlu değildir ve tazminat ödeyeceğine ilişkin anlaşmalar geçersizdir. Kiracıya olağan kullanımdan doğan yıpranma payı ve boya yükümlülüğü getirilmesi yasaya aykırıdır.",
+    "suggestion": "Kiracı sözleşme sonunda kiralananı teslim aldığı durumda geri vermekle yükümlüdür; ancak olağan kullanımdan kaynaklanan eskime ve bozulmalardan sorumlu tutulamaz."
+  },
+  {
+    "source": "emlak_ofisi: 15",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      321
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 321. maddesi gereğince kiracı, kiraya verenin yazılı rızasıyla kiralananda yenilik ve değişiklik yapabilir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 16",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      313,
+      314
+    ],
+    "explanation": "Kira bedelinin ödenme zamanı ve şekli taraflarca serbestçe kararlaştırılabilir; bu düzenleme Türk Borçlar Kanunu'nun 313 ve 314. maddelerine uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 17",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      315
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 315. maddesine göre konut kiralarında kira bedeli ödenmezse kiraya veren kiracıya en az otuz gün süre verip sözleşmeyi feshedeceğini yazılı olarak bildirebilir.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 18",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      315,
+      346
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 315. maddesi uyarınca kiracıya en az 30 günlük yazılı süre verilmeden sözleşme derhal feshedilemez. Ayrıca 346. madde kiracı aleyhine bu tür cezai şart veya erken fesih sonuçları doğuran düzenlemeleri yasaklar.",
+    "suggestion": "Kira bedelinin ödenmemesi halinde kiraya veren, kiracıya yazılı olarak en az otuz gün süre verir; bu sürede ödeme yapılmazsa sözleşmeyi feshedebilir."
+  },
+  {
+    "source": "emlak_ofisi: 19",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 319. maddesi gereğince kiraya veren konutu ancak zorunlu durumlarda, uygun bir süre önce haber vermek ve kiracının yararlarını göz önünde tutmak şartıyla gezip görebilir. Dilediği zaman haber vermeksizin girmesi hukuka aykırıdır.",
+    "suggestion": "Kiraya veren, bakım veya sonraki kiralama için zorunlu olduğu ölçüde, kiracıya uygun bir süre önce haber vermek koşuluyla kiralananı gezip görebilir."
+  },
+  {
+    "source": "emlak_ofisi: 20",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      325
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 325. maddesine göre erken tahliyede kiracı sadece kiralananın benzer koşullarla yeniden kiraya verilebileceği makul süre boyunca sorumludur. Kalan tüm kiraların peşin ödenmesi şartı 346. maddedeki kiracı aleyhine düzenleme yasağına aykırıdır.",
+    "suggestion": "Kiracı sözleşme süresi dolmadan konutu boşaltırsa, kira sözleşmesinden doğan borçları konutun benzer koşullarla kiraya verilebileceği makul bir süre boyunca devam eder."
+  },
+  {
+    "source": "emlak_ofisi: 21",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      326
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 326. maddesine göre, kiracı ve kiraya veren kira sözleşmesinden doğan alacaklarını takas etme hakkından önceden feragat edemezler. Bu sebeple sözleşmedeki feragat kaydı geçersizdir.",
+    "suggestion": "Tarafların Türk Borçlar Kanunu'nun 326. maddesinden doğan takas ve mahsup hakları saklıdır."
+  },
+  {
+    "source": "emlak_ofisi: 22",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      331
+    ],
+    "explanation": "Madde düzenlemesi Türk Borçlar Kanunu'nun 331. maddesinde yer alan olağanüstü fesih hakkı ile tamamen uyumludur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 23",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "red",
+    "cited_articles": [
+      310,
+      351
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 310 ve 351. maddeleri uyarınca kiralananın el değiştirmesi halinde yeni malik doğrudan bir ay içinde tahliye talep edemez; gereksinim sebebiyle yazılı bildirimden itibaren 6 ay sonra dava açabilir. Kiracının kanuni haklarını kısıtlayan bu madde geçersizdir.",
+    "suggestion": "Konutun satılması halinde yeni malik, Türk Borçlar Kanunu hükümleri uyarınca sözleşmenin tarafı olur ve kanunda belirtilen süre ile şartlara uyarak haklarını kullanabilir."
+  },
+  {
+    "source": "emlak_ofisi: 24",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Sözleşme maddesi Türk Borçlar Kanunu'nun 347. maddesinde kiracılara tanınan bildirim süresi ve sözleşmenin kendiliğinden uzaması kuralına uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 25",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday kanun maddeleri arasında konutta evcil hayvan beslenmesi veya buna ilişkin izin şartlarını düzenleyen bir hüküm bulunmamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 26",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Madde düzenlemesi Türk Borçlar Kanunu'nun 319. maddesindeki kiracının kiralananın gösterilmesine katlanma borcuna uygun olarak yazılmıştır.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 27",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday kanun maddeleri arasında uyuşmazlık durumunda yetkili mahkeme ve icra dairelerinin belirlenmesine ilişkin bir düzenleme yer almamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "emlak_ofisi: 28",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.7,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday kanun maddeleri arasında tarafların tebligat adresleri ve adres değişikliği bildirim yükümlülüğüne dair bir kural yer almamaktadır.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Genel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday gösterilen TBK maddeleri (334, 321, 335, 325, 324) kiralananın teslim anındaki çalışır durumda olmasını değil; kullanım, geri verme ve değişiklik şartlarını düzenlemektedir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 2",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "Madde, TBK Madde 342'ye tamamen uygundur. Güvence bedeli 3 aylık kira tutarını aşmamış ve vadeli tasarruf hesabına yatırılması düzenlenmiştir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 3",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "Kira artış oranının tüketici fiyat endeksindeki 12 aylık ortalamalara göre belirleneceği yönündeki madde, TBK Madde 344 hükmü ile tamamen uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 4",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      341
+    ],
+    "explanation": "TBK Madde 341 uyarınca, aksi sözleşmede kararlaştırılmadığı sürece kullanma giderleri kiracıya aittir; bu madde kanuni esasa uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 5",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      318
+    ],
+    "explanation": "Kiracının kendisinin gidermekle yükümlü olmadığı ayıpları kiraya verene bildirme borcu, TBK Madde 318 düzenlemesine tam olarak uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 6",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      319
+    ],
+    "explanation": "Kiracının ayıpların giderilmesine veya zararların önlenmesine yönelik çalışmalara katlanma borcu TBK Madde 319 hükmü ile tam bir uyum içindedir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      323
+    ],
+    "explanation": "TBK Madde 323 gereğince kiracı, kiraya verenin yazılı rızasını almadıkça kira ilişkisini başkasına devredemez.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 8",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      356
+    ],
+    "explanation": "Ölen kiracı ile birlikte aynı konutta oturanların sözleşmeyi sürdürebileceğine dair bu madde TBK Madde 356 hükmüne tam olarak uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      302
+    ],
+    "explanation": "TBK Madde 302 gereğince vergi ve benzeri yükümlülüklere aksine sözleşme ile kiracının katlanacağı kararlaştırılabilir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Genel 10",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "Kiracının yönetim planına ve kararlara uyması, TBK Madde 316'da düzenlenen komşulara saygı gösterme ve özenle kullanma borcunun bir gereğidir.",
+    "suggestion": null
+  },
+  {
+    "source": "site_konut: Özel 1",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      342
+    ],
+    "explanation": "TBK Madde 342'ye göre güvence miktarı en fazla üç aylık kira bedeli olabilir ve bu tutarın kiraya verenin kişisel hesabı yerine vadeli bir banka hesabına yatırılması zorunludur. Sözleşmedeki altı aylık bedel ve kişisel hesaba ödeme şartı kanuna açıkça aykırıdır.",
+    "suggestion": "Kiracı, güvence olarak en fazla üç aylık kira bedelini, kiraya verenin onayı olmaksızın çekilmemek üzere vadeli bir tasarruf hesabına yatırır."
+  },
+  {
+    "source": "site_konut: Özel 2",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      343,
+      344
+    ],
+    "explanation": "TBK Madde 343 ve 344 uyarınca kiraya veren kira artış oranını serbestçe belirleyemez; artış oranı bir önceki kira yılının TÜFE 12 aylık ortalamasını geçemez. Kiracı aleyhine tek taraflı artış yetkisi veren düzenlemeler geçersizdir.",
+    "suggestion": "Kira artış oranı, yenilenen kira dönemlerinde bir önceki kira yılının tüketici fiyat endeksindeki (TÜFE) oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla belirlenir."
+  },
+  {
+    "source": "site_konut: Özel 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "TBK Madde 346 gereğince kiracıya kira bedeli ve yan giderler dışında başka bir ödeme yükümlülüğü getirilemez. İade edilmemek üzere talep edilen anahtar parası kiracı aleyhine getirilmiş yasadışı bir ödeme yükümlülüğüdür.",
+    "suggestion": "Sözleşmeden anahtar parasına ilişkin bu hüküm çıkarılmalıdır."
+  },
+  {
+    "source": "site_konut: Özel 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      317,
+      334
+    ],
+    "explanation": "TBK Madde 334 uyarınca kiracı kullanımdan kaynaklı olağan eskime ve bozulmalardan sorumlu tutulamaz ve tahliye anında ekstra tazminat veya boya/cila taahhüdü altına sokulamaz. TBK Madde 317 ise kiracıyı yalnızca olağan kullanım için gerekli temizlik ve bakımdan sorumlu tutar.",
+    "suggestion": "Kiracı, kiralananı teslim aldığı durumda geri vermekle yükümlüdür; ancak sözleşmeye uygun kullanımdan doğan olağan eskime ve bozulmalardan sorumlu tutulamaz."
+  },
+  {
+    "source": "site_konut: Özel 5",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      305,
+      307
+    ],
+    "explanation": "TBK Madde 305 ve 307 uyarınca kiralananda kullanımını etkileyen bir ayıp ortaya çıktığında, kiracı ayıbın giderilmesine kadar kira bedelinden ayıpla orantılı bir indirim talep etme hakkına sahiptir. Bu hakkın sözleşmeyle kaldırılması kanuna aykırıdır.",
+    "suggestion": "Kombinin arızalanması veya kiralananın kullanımını etkileyen bir ayıbın ortaya çıkması halinde kiracı, ayıbın giderilmesine kadar geçen süre için kira bedelinden ayıpla orantılı indirim talep edebilir."
+  },
+  {
+    "source": "site_konut: Özel 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      343
+    ],
+    "explanation": "TBK Madde 343 uyarınca kira sözleşmelerinde kira bedelinin belirlenmesi dışında kiracı aleyhine hiçbir değişiklik yapılamaz. Kiraya verene sözleşme şartlarını tek taraflı değiştirme yetkisi veren madde geçersizdir.",
+    "suggestion": "Sözleşme şartlarında yapılacak değişiklikler ancak tarafların karşılıklı yazılı mutabakatı ile gerçekleştirilebilir."
+  },
+  {
+    "source": "site_konut: Özel 7",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      350
+    ],
+    "explanation": "TBK Madde 350 gereğince gereksinim sebebiyle tahliye ancak belirli süreli sözleşmelerde sürenin sonunda 1 ay içinde açılacak bir dava ile talep edilebilir. 15 gün içinde bildirimsiz tahliye zorunluluğu getiren bu şart kanunun emredici tahliye kurallarına aykırıdır.",
+    "suggestion": "Kiraya verenin bakmakla yükümlü olduğu kişilerin konut gereksinimi ortaya çıkması halinde, tahliye işlemleri Türk Borçlar Kanunu'nun 350. maddesindeki yasal sürelere ve dava yoluna tabidir."
+  },
+  {
+    "source": "site_konut: Özel 8",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      315,
+      352
+    ],
+    "explanation": "TBK Madde 315'e göre kira ödenmediğinde en az 30 gün süreli yazılı ihtar çekilmesi gerekir; TBK Madde 352'ye göre ise iki haklı ihtar sonrası kira yılı sonunda dava açılmalıdır. İhtarsız ve doğrudan tahliye şartı kanuna aykırıdır.",
+    "suggestion": "Kiracının kira bedelini ödemede temerrüde düşmesi halinde, kiraya veren TBK Madde 315 ve 352 uyarınca yazılı ihtarname göndererek yasal haklarını kullanır."
+  },
+  {
+    "source": "site_konut: Özel 9",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "red",
+    "cited_articles": [
+      304,
+      305
+    ],
+    "explanation": "TBK Madde 301'e göre kiraya verenin mülkü kullanıma elverişli tutma borcu kiracı aleyhine değiştirilemez. Kiraya verenin teslimden sonraki tüm ayıplardan sorumsuz olduğuna dair şart TBK Madde 304 ve 305'e aykırı ve geçersizdir.",
+    "suggestion": "Kiraya veren, kiralananı sözleşme süresince amacına uygun kullanıma elverişli durumda bulundurmakla ve teslimden sonra ortaya çıkan ayıpları gidermekle yükümlüdür."
+  },
+  {
+    "source": "site_konut: Özel 10",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "green",
+    "cited_articles": [
+      316
+    ],
+    "explanation": "TBK Madde 316 uyarınca kiracı, kiralananı sözleşmeye uygun olarak özenle kullanmakla yükümlüdür. Konutta sigara içilmesinin yasaklanması özenle kullanma borcu kapsamında geçerli bir sözleşme şartıdır.",
+    "suggestion": ""
+  },
+  {
+    "source": "site_konut: Özel 11",
+    "label": "out_of_scope",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 4,
+    "config": "p2-low",
+    "contract_seconds": 59.4,
+    "risk": "out_of_scope",
+    "cited_articles": [],
+    "explanation": "Aday olarak verilen Türk Borçlar Kanunu maddeleri (299, 334, 344, 345, 352) sözleşmelerdeki yetkili mahkeme ve icra dairelerinin belirlenmesine ilişkin bir düzenleme içermemektedir.",
+    "suggestion": null
   }
 ]
