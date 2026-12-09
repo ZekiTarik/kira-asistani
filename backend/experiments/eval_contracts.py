@@ -55,7 +55,10 @@ def parse_args():
     parser.add_argument("--prompt-version", type=int, default=BATCH_PROMPT_VERSION)
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE, help="clauses per request")
     parser.add_argument("--parallel", type=int, default=DEFAULT_PARALLEL, help="requests sent at the same time")
-    parser.add_argument("--thinking", default="", help="minimal, low, medium or high (empty: model default)")
+    parser.add_argument(
+        "--thinking", default=gemini_client.THINKING_LEVEL,
+        help='minimal, low, medium or high; "" for the model default (the API setting if omitted)',
+    )
     parser.add_argument("--show-only", action="store_true", help="show saved results without calling the API")
     parser.add_argument("--split-only", action="store_true", help="only check clause splitting (no API call)")
     return parser.parse_args()

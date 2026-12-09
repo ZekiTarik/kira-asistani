@@ -30,9 +30,10 @@ TEXT_MODEL = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.6-flash")
 FALLBACK_TEXT_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 EMBEDDING_MODEL = "gemini-embedding-2"
 
-# How much the text model "thinks" before answering: minimal, low, medium or high.
-# Empty means the model's own default (medium for gemini-3.6-flash). Measured in EXPERIMENTS.md (Experiment 7).
-THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "")
+# How much the text model "thinks" before answering: minimal, low, medium or high; empty means the
+# model's own default (medium for gemini-3.6-flash). "low" kept every risky clause in two evaluation
+# runs and gave the same overall score as medium, with less thinking time (EXPERIMENTS.md, Experiment 7).
+THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
 
 
 # Transient errors: rate limit (429) and temporary server overload (503).

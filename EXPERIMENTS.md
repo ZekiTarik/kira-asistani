@@ -194,3 +194,32 @@ green, which does not mislead the user. No risky clause was missed.
 **Limits:** 28/28 on a small set means the true detection rate is likely above about 88%, not 100%.
 The new risky clauses are mostly textbook violations; real contracts often word them more subtly.
 Next: add grey-area clauses and have a lawyer review the labels.
+
+## Experiment 7: Speed settings (thinking level, model)
+
+**Question:** Can the analysis be faster without missing risky clauses?
+**Set:** the 78 clauses of Experiment 6 (28 risky). Script: `experiments/eval_contracts.py`.
+
+| Setting                                           | Risk detection | No false alarm | Out of scope | Overall |
+| ------------------------------------------------- | -------------- | -------------- | ------------ | ------- |
+| gemini-3.6-flash, thinking medium (model default) | 28/28          | 35/37          | 6/8          | 69/73   |
+| gemini-3.6-flash, thinking **low**, run 1         | 28/28          | 33/37          | 7/8          | 68/73   |
+| gemini-3.6-flash, thinking **low**, run 2         | 28/28          | 34/37          | 7/8          | 69/73   |
+| gemini-3.6-flash, thinking minimal                | **27/28**      | 33/37          | 6/8          | 66/73   |
+| gemini-3.5-flash-lite (model default)             | **27/28**      | 34/37          | 4/8          | 65/73   |
+
+**Decision:** thinking level `low` for the API. It kept all 28 risky clauses in two runs and matched the
+medium score. `minimal` missed an eviction undertaking signed with the contract (emlak_ofisi 6) and skipped
+a clause in a batch; Flash Lite called template Genel 18 (limits on rent reduction for defects) compliant.
+Lite stays the last fallback.
+
+**Speed:** the same 28-clause contract took about 8 s with `low` in the evening and up to 60 s at midday
+(with 2 parallel requests), against about 32 s with `medium`. Server load changes latency several-fold
+during the day, so only runs made at the same time can be compared. Running three contracts back to back
+also hit the free tier's per-minute limit (429), which added waiting time.
+
+**Run-to-run variance:** answers differ between runs (template Özel 7 was a false alarm in run 1 only),
+so a setting is accepted only after two runs.
+
+**Found:** site_konut Genel 1 ("delivered in working, usable condition") was answered out of scope because
+retrieval did not return TBK 301 among the five candidates. A retrieval issue, not a model issue.
