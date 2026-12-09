@@ -106,10 +106,10 @@ def test_short_texts_always_pass():
 # ---------- analyze_contract: parallel batches ----------
 
 import threading
-from types import SimpleNamespace
 
 import app.contract as contract
 
+from app.analysis import ClauseAnalysis
 
 class EmptyRetriever:
     def search_many(self, sentences, k=5, *, quick=False, save_to_cache=True):
@@ -120,8 +120,8 @@ def numbered_contract(count):
     return "\n".join(f"{i}- Kiracı {i}. yükümlülüğe uyar." for i in range(1, count + 1))
 
 
-def fake_analysis(risk="green"):
-    return SimpleNamespace(risk=risk)
+def fake_analysis(risk="green", explanation="Açıklama."):
+    return ClauseAnalysis(risk=risk, cited_articles=[], explanation=explanation, suggestion=None)
 
 
 def test_batches_are_analyzed_at_the_same_time(monkeypatch):
@@ -173,3 +173,22 @@ def test_section_names_keep_turkish_letters():
 def test_signature_line_is_not_part_of_the_last_clause():
     text = "1- Kiracı özenle kullanır.\n2- Uyuşmazlıklarda Ankara mahkemeleri yetkilidir.\nKiraya Veren      Kiracı"
     assert split_into_clauses(text)[-1]["text"] == "Uyuşmazlıklarda Ankara mahkemeleri yetkilidir."
+
+
+
+
+def test_model_sees_placeholders_and_the_report_shows_the_real_names(monkeypatch):
+    sent = []
+
+    def fake_batch(items, **options):
+        sent.extend(item["text"] for item in items)
+        # The model repeats the (masked) clause in its explanation, as real answers often do.
+        return {item["clause_id"]: fake_analysis(explanation=f"{item['text']} Uygundur.") for item in items}, "m"
+
+    monkeypatch.setattr(contract, "analyze_clauses_batch", fake_batch)
+    text = "Kiraya veren: Ayşe Demir\n1- Kiraya veren Ayşe Demir depozitoyu iade eder.\n2- Kiracı özenle kullanır."
+    results, _ = contract.analyze_contract(text, EmptyRetriever())
+
+    assert all("Ayşe" not in clause for clause in sent)
+    assert results[0]["text"] == "Kiraya veren Ayşe Demir depozitoyu iade eder."
+    assert results[0]["analysis"].explanation == "Kiraya veren Ayşe Demir depozitoyu iade eder. Uygundur."

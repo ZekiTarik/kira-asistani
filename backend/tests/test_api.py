@@ -31,12 +31,14 @@ CONTRACT = (
 class FakeRetriever:
     def __init__(self):
         self.articles = {344: ARTICLE_344}
+        self.queries = []  # texts that would be sent to the embedding API
 
     def search_many(self, sentences, k=5, *, quick=False, save_to_cache=True):
         assert save_to_cache is False, "the API must not cache user text"
+        self.queries += sentences
         return [[ARTICLE_344] for _ in sentences]
 
-
+    
 def clause_ids_in(prompt):
     return [line.split("clause_id: ")[1].rstrip("]") for line in prompt.splitlines() if line.startswith("[clause_id:")]
 
@@ -84,10 +86,20 @@ def test_analyze_returns_clause_results(client):
     assert first["cited_articles"][0]["text"] == ARTICLE_344["text"]
 
 
-def test_personal_data_is_masked_before_analysis(client):
+def test_personal_data_never_reaches_the_model_but_the_report_shows_it(client, monkeypatch):
+    prompts = []
+
+    def recording(prompt, *args, **kwargs):
+        prompts.append(prompt)
+        return fake_generate_json(prompt, *args, **kwargs)
+
+    monkeypatch.setattr(analysis, "generate_json", recording)
     third = client.post("/analyze", json={"text": CONTRACT}).json()["clauses"][2]
-    assert "[TCKN]" in third["text"] and "[IBAN]" in third["text"]
-    assert "12345678901" not in third["text"]
+    sent = "".join(prompts) + "".join(client.app.state.retriever.queries)
+
+    assert "[TCKN_1]" in sent and "[IBAN_1]" in sent
+    assert "12345678901" not in sent and "TR12" not in sent
+    assert "12345678901" in third["text"]  # the user sees their own clause as they wrote it
 
 
 def test_rejects_too_short_text(client):
