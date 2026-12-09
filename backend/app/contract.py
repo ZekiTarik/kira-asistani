@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from app.analysis import analyze_clause, analyze_clauses_batch
-from app.masking import mask_personal_data
+from app.masking import Masker
 
 BATCH_SIZE = 10  # Number of clauses evaluated per request.
 
@@ -152,8 +152,10 @@ def analyze_contract(
     quick / use_fallback: see gemini_client.generate_json (the API turns both on).
     cache_queries: False for real users, so their clauses are never written to the disk cache.
     """
-    # KVKK: personal data is masked before the text is sent to any external service.
-    text = mask_personal_data(text)
+    # KVKK: personal data is masked before the text is sent to any external service,
+    # and put back only in the result returned to the user.
+    masker = Masker()
+    text = masker.mask(text)
     clauses = split_into_clauses(text)
     if max_clauses is not None and len(clauses) > max_clauses:
         raise ContractTooLong(f"{len(clauses)} clauses found; the limit is {max_clauses}.")
@@ -181,9 +183,24 @@ def analyze_contract(
     )
 
     return (
-        [{"clause_id": c["clause_id"], "text": c["text"], "analysis": results[c["clause_id"]]} for c in clauses],
+        [
+            {
+                "clause_id": c["clause_id"],
+                "text": masker.unmask(c["text"]),
+                "analysis": _unmask_analysis(results[c["clause_id"]], masker),
+            }
+            for c in clauses
+        ],
         ", ".join(models) or None,  # more than one name if a fallback model answered part of the contract
     )
+
+
+def _unmask_analysis(analysis, masker):
+    """The model may repeat placeholders such as [KİŞİ_1]; the user sees the real values."""
+    return analysis.model_copy(update={
+        "explanation": masker.unmask(analysis.explanation),
+        "suggestion": masker.unmask(analysis.suggestion),
+    })
 
 
 def _analyze_batch(batch, options):

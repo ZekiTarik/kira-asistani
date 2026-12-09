@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: "Değerlendirir ve öneri yazar",
-    text: "Maddeyi yalnızca bulunan kanun metnine dayanarak değerlendirir. Kanuna aykırıysa nedenini açıklar ve yerine yazılabilecek bir metin önerir.",
+    text: "Yapıştırdığınız metni ya da yüklediğiniz PDF, Word veya TXT dosyasını numaralı maddelerine böler. Kimlik numarası, IBAN, telefon, e-posta ve taraf alanlarına yazılmış isim ve adresleri bu aşamada gizler; rapor size gösterilirken yerlerine geri koyar.",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function Home() {
                 <p className="mt-2 leading-relaxed text-ink-soft">{step.text}</p>
               </li>
             ))}
-                    </ol>
+                            </ol>
           <p className="mt-12 max-w-2xl leading-relaxed text-ink-soft">
             Kira Asistanı öncelikle kiracılar için tasarlandı: imzalamadan önce hangi maddeleri sorgulamanız
             gerektiğini gösterir. Ev sahipleri de sözleşmelerinde kanunla çelişen, yani mahkemede geçersiz
