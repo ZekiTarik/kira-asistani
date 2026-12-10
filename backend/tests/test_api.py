@@ -176,3 +176,22 @@ def test_rejects_documents_that_are_not_rental_contracts(client, monkeypatch):
 
     assert response.status_code == 422
     assert "kira sözleşmesine benzemiyor" in response.json()["detail"]
+
+
+
+
+# ---------- which model answered ----------
+
+def test_report_says_when_the_fallback_model_answered(client, monkeypatch):
+    def answered_by(model):
+        def fake(prompt, *args, **kwargs):
+            response = fake_generate_json(prompt, *args, **kwargs)
+            response.model_version = model
+            return response
+        return fake
+
+    monkeypatch.setattr(analysis, "generate_json", answered_by(main.TEXT_MODEL))
+    assert client.post("/analyze", json={"text": CONTRACT}).json()["fallback_used"] is False
+
+    monkeypatch.setattr(analysis, "generate_json", answered_by("gemini-3.5-flash-lite"))
+    assert client.post("/analyze", json={"text": CONTRACT}).json()["fallback_used"] is True

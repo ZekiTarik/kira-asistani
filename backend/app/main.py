@@ -20,7 +20,7 @@ from slowapi.util import get_remote_address
 
 from app.contract import ContractTooLong, analyze_contract, looks_like_rental_contract
 from app.extraction import MAX_FILE_BYTES, ExtractionError, extract_text
-from app.gemini_client import AIServiceUnavailable
+from app.gemini_client import TEXT_MODEL, AIServiceUnavailable
 from app.retrieval import LawRetriever
 
 # ---------- Limits (protect the API quota and our budget) ----------
@@ -111,6 +111,9 @@ class AnalyzeResponse(BaseModel):
     clauses: list[ClauseResult]
     summary: dict[str, int] = Field(description="Number of clauses per risk level.")
     model_version: str | None = Field(description="The model that actually answered (may be the fallback).")
+    fallback_used: bool = Field(
+        description="True if the fallback model answered part of the contract; the report then says so."
+    )
     disclaimer: str
 
 
@@ -239,6 +242,9 @@ def analyze(request: Request, body: AnalyzeRequest):
             ],
         ))
 
+        # model_version lists every model that answered ("a, b"); anything but the main model is a fallback.
+    fallback_used = any(not v.startswith(TEXT_MODEL) for v in (model_version or "").split(", ") if v)
     return AnalyzeResponse(
-        clauses=clauses, summary=summary, model_version=model_version, disclaimer=DISCLAIMER
+        clauses=clauses, summary=summary, model_version=model_version,
+        fallback_used=fallback_used, disclaimer=DISCLAIMER,
     )

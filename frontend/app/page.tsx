@@ -9,7 +9,7 @@ const GITHUB_URL = "https://github.com/ZekiTarik/kira-asistani";
 const STEPS = [
   {
     title: "Maddelere ayırır",
-    text: "Yapıştırdığınız metni ya da yüklediğiniz PDF, Word veya TXT dosyasını numaralı maddelerine böler. Kimlik numarası, IBAN, telefon ve e-posta gibi bilgileri bu aşamada gizler.",
+    text: "Yapıştırdığınız metni ya da yüklediğiniz PDF, Word veya TXT dosyasını numaralı maddelerine böler. Kimlik numarası, IBAN, telefon, e-posta ve taraf alanlarına yazılmış isim ve adresleri bu aşamada gizler; rapor size gösterilirken yerlerine geri koyar.",
   },
   {
     title: "İlgili kanun maddesini bulur",
@@ -17,13 +17,20 @@ const STEPS = [
   },
   {
     title: "Değerlendirir ve öneri yazar",
-    text: "Yapıştırdığınız metni ya da yüklediğiniz PDF, Word veya TXT dosyasını numaralı maddelerine böler. Kimlik numarası, IBAN, telefon, e-posta ve taraf alanlarına yazılmış isim ve adresleri bu aşamada gizler; rapor size gösterilirken yerlerine geri koyar.",
+    text: "Maddeyi yalnızca bulunan kanun metnine dayanarak değerlendirir. Kanuna aykırıysa nedenini açıklar ve yerine yazılabilecek bir metin önerir.",
   },
 ];
 
 export default function Home() {
   return (
     <>
+      <p className="border-b border-rule bg-sheet px-6 py-2.5 text-center text-sm text-ink-soft">
+        Bu bir teknik demodur. Gerçek kişisel bilgiler içeren bir sözleşme yüklemeyin; örnek analizle ya da
+        bilgileri çıkarılmış bir metinle deneyin.{" "}
+        <Link href="/gizlilik" className="text-stamp underline underline-offset-4">
+          Verileriniz nereye gidiyor?
+        </Link>
+      </p>
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
         <Link href="/" className="font-serif text-xl font-semibold tracking-tight">
           Kira Asistanı
@@ -80,7 +87,10 @@ export default function Home() {
       <footer className="border-t border-rule">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
           <p>Kira Asistanı hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın.</p>
-          <a href={GITHUB_URL} className="hover:text-stamp">Kaynak kodu GitHub’da</a>
+          <div className="flex gap-6">
+            <Link href="/gizlilik" className="hover:text-stamp">Gizlilik</Link>
+            <a href={GITHUB_URL} className="hover:text-stamp">Kaynak kodu GitHub’da</a>
+          </div>
         </div>
       </footer>
     </>
