@@ -66,8 +66,8 @@ export default function SpecimenSheet() {
         ))}
       </div>
       <figcaption className="border-t border-rule px-6 py-3 text-sm text-ink-soft sm:px-8">
-        Gerçek bir matbu kira sözleşmesinden alınmış maddeler. Kırmızı: kanuna aykırı, sarı: dikkat
-        edilmeli, yeşil: kanuna uygun.
+        Gerçek bir matbu kira sözleşmesinden alınmış maddeler. Kırmızı: kanuna aykırı, sarı: dikkat edilmeli, yeşil:
+        kanuna uygun.
       </figcaption>
     </figure>
   );

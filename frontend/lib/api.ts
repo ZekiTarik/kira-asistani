@@ -12,11 +12,9 @@ const NETWORK_ERROR = "Sunucuya ulaşılamadı. İnternet bağlantınızı kontr
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 export const SUPPORTED_FILE_TYPES = [".pdf", ".docx", ".txt"];
 
-
 // Upper limit for one analysis. The backend gives each AI request 60 seconds and then tries the
 // fallback model, so a normal analysis ends well before this; it only stops an endless wait.
 const ANALYZE_TIMEOUT_MS = 180_000;
-
 
 // An error whose message can be shown to the user as it is.
 export class ApiError extends Error {}
@@ -30,7 +28,7 @@ async function errorFrom(response: Response, fallback = GENERIC_ERROR): Promise<
 
 export async function analyzeContract(text: string): Promise<AnalyzeResponse> {
   let response: Response;
-    try {
+  try {
     response = await fetch(`${API_URL}/analyze`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -44,7 +42,7 @@ export async function analyzeContract(text: string): Promise<AnalyzeResponse> {
     throw new ApiError(NETWORK_ERROR);
   }
 
-    if (!response.ok) {
+  if (!response.ok) {
     // A 422 is either our Turkish message ("not a rental contract") or pydantic's length check,
     // whose "detail" is a list in technical English; for the latter we show our own sentence.
     const fallback =

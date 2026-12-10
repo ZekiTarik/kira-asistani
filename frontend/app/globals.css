@@ -6,17 +6,17 @@
   and the three pens a lawyer marks a contract with (red, highlighter yellow, green).
 */
 @theme {
-  --color-paper: #eef2f5;      /* page background: printed form paper */
-  --color-sheet: #fbfcfd;      /* the contract sheet itself */
-  --color-ink: #1e2a3a;        /* body text: blue-black fountain-pen ink */
-  --color-ink-soft: #4f5d6e;   /* secondary text */
-  --color-rule: #d3dbe3;       /* ruled lines and borders */
-  --color-stamp: #5b3e96;      /* brand and primary actions: official stamp violet */
+  --color-paper: #eef2f5; /* page background: printed form paper */
+  --color-sheet: #fbfcfd; /* the contract sheet itself */
+  --color-ink: #1e2a3a; /* body text: blue-black fountain-pen ink */
+  --color-ink-soft: #4f5d6e; /* secondary text */
+  --color-rule: #d3dbe3; /* ruled lines and borders */
+  --color-stamp: #5b3e96; /* brand and primary actions: official stamp violet */
   --color-stamp-dark: #462f78;
-  --color-red-pen: #c8322b;    /* clause conflicts with the law */
-  --color-highlight: #f2d24b;  /* clause needs attention */
-  --color-amber-ink: #7a5c00;  /* readable text color for "attention" labels */
-  --color-check: #2f7d4f;      /* clause complies with the law */
+  --color-red-pen: #c8322b; /* clause conflicts with the law */
+  --color-highlight: #f2d24b; /* clause needs attention */
+  --color-amber-ink: #7a5c00; /* readable text color for "attention" labels */
+  --color-check: #2f7d4f; /* clause complies with the law */
 }
 
 @theme inline {
@@ -72,13 +72,23 @@ body {
 /* ---------- The one orchestrated moment: the specimen gets marked up on page load ---------- */
 
 @keyframes draw-pen {
-  from { background-size: 0% 2px; }
-  to { background-size: 100% 2px; }
+  from {
+    background-size: 0% 2px;
+  }
+  to {
+    background-size: 100% 2px;
+  }
 }
 
 @keyframes note-in {
-  from { opacity: 0; transform: translateX(-6px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .specimen-pen {

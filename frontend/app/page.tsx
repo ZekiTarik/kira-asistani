@@ -25,8 +25,8 @@ export default function Home() {
   return (
     <>
       <p className="border-b border-rule bg-sheet px-6 py-2.5 text-center text-sm text-ink-soft">
-        Bu bir teknik demodur. Gerçek kişisel bilgiler içeren bir sözleşme yüklemeyin; örnek analizle ya da
-        bilgileri çıkarılmış bir metinle deneyin.{" "}
+        Bu bir teknik demodur. Gerçek kişisel bilgiler içeren bir sözleşme yüklemeyin; örnek analizle ya da bilgileri
+        çıkarılmış bir metinle deneyin.{" "}
         <Link href="/gizlilik" className="text-stamp underline underline-offset-4">
           Verileriniz nereye gidiyor?
         </Link>
@@ -36,8 +36,12 @@ export default function Home() {
           Kira Asistanı
         </Link>
         <nav className="flex gap-6 text-sm">
-          <a href="#nasil-calisir" className="hover:text-stamp">Nasıl çalışır</a>
-          <a href={GITHUB_URL} className="hover:text-stamp">GitHub</a>
+          <a href="#nasil-calisir" className="hover:text-stamp">
+            Nasıl çalışır
+          </a>
+          <a href={GITHUB_URL} className="hover:text-stamp">
+            GitHub
+          </a>
         </nav>
       </header>
 
@@ -49,15 +53,19 @@ export default function Home() {
                 İmzalamadan önce, kira sözleşmenizi kanunla karşılaştırın.
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
-                Maddeleri tek tek Türk Borçlar Kanunu ile karşılaştırır. Kanuna aykırı olanları işaretler,
-                nedenini kanun maddesiyle gösterir ve yerine ne yazılabileceğini önerir.
+                Maddeleri tek tek Türk Borçlar Kanunu ile karşılaştırır. Kanuna aykırı olanları işaretler, nedenini
+                kanun maddesiyle gösterir ve yerine ne yazılabileceğini önerir.
               </p>
             </>
           }
           specimen={<SpecimenSheet />}
         />
 
-        <section id="nasil-calisir" aria-labelledby="how-title" className="mt-28 scroll-mt-8 border-t border-rule pt-12">
+        <section
+          id="nasil-calisir"
+          aria-labelledby="how-title"
+          className="mt-28 scroll-mt-8 border-t border-rule pt-12"
+        >
           <h2 id="how-title" className="font-serif text-3xl font-semibold tracking-tight">
             Nasıl çalışır
           </h2>
@@ -69,17 +77,19 @@ export default function Home() {
                 <p className="mt-2 leading-relaxed text-ink-soft">{step.text}</p>
               </li>
             ))}
-                            </ol>
+          </ol>
           <p className="mt-12 max-w-2xl leading-relaxed text-ink-soft">
-            Kira Asistanı öncelikle kiracılar için tasarlandı: imzalamadan önce hangi maddeleri sorgulamanız
-            gerektiğini gösterir. Ev sahipleri de sözleşmelerinde kanunla çelişen, yani mahkemede geçersiz
-            sayılabilecek bir madde olup olmadığını görmek için kullanabilir.
+            Kira Asistanı öncelikle kiracılar için tasarlandı: imzalamadan önce hangi maddeleri sorgulamanız gerektiğini
+            gösterir. Ev sahipleri de sözleşmelerinde kanunla çelişen, yani mahkemede geçersiz sayılabilecek bir madde
+            olup olmadığını görmek için kullanabilir.
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
             Kanun metni Resmî Gazete’de yayımlanan haliyle{" "}
-            <a href="https://www.mevzuat.gov.tr" className="text-stamp underline underline-offset-4">mevzuat.gov.tr</a>{" "}
-            adresinden alınmıştır. Uyarıların altında gösterilen kanun maddeleri yapay zekâ tarafından yazılmaz,
-            her zaman bu resmî metinden gösterilir.
+            <a href="https://www.mevzuat.gov.tr" className="text-stamp underline underline-offset-4">
+              mevzuat.gov.tr
+            </a>{" "}
+            adresinden alınmıştır. Uyarıların altında gösterilen kanun maddeleri yapay zekâ tarafından yazılmaz, her
+            zaman bu resmî metinden gösterilir.
           </p>
         </section>
       </main>
@@ -88,8 +98,12 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
           <p>Kira Asistanı hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın.</p>
           <div className="flex gap-6">
-            <Link href="/gizlilik" className="hover:text-stamp">Gizlilik</Link>
-            <a href={GITHUB_URL} className="hover:text-stamp">Kaynak kodu GitHub’da</a>
+            <Link href="/gizlilik" className="hover:text-stamp">
+              Gizlilik
+            </Link>
+            <a href={GITHUB_URL} className="hover:text-stamp">
+              Kaynak kodu GitHub’da
+            </a>
           </div>
         </div>
       </footer>
