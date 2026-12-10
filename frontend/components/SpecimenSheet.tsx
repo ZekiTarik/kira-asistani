@@ -48,7 +48,7 @@ export default function SpecimenSheet() {
         {SPECIMEN.map((clause, i) => (
           <div
             key={clause.id}
-            className={`grid gap-x-6 sm:grid-cols-[minmax(0,1fr)_12.5rem] ${i > 0 ? "mt-[var(--line)]" : ""}`}
+            className={`grid gap-x-6 sm:grid-cols-[minmax(0,1fr)_12.5rem] ${i > 0 ? "mt-(--line)" : ""}`}
           >
             <p>
               {clause.id}-{" "}
@@ -57,7 +57,7 @@ export default function SpecimenSheet() {
               </span>
             </p>
             <p
-              className={`specimen-note border-l border-dotted pl-3 font-sans text-sm leading-[var(--line)] ${clause.noteColor}`}
+              className={`specimen-note border-l border-dotted pl-3 font-sans text-sm leading-(--line) ${clause.noteColor}`}
               style={{ animationDelay: `${clause.delay + 0.7}s` }}
             >
               {clause.note}
