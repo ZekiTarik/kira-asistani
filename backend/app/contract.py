@@ -134,8 +134,15 @@ def split_into_clauses(text):
         for clause in clauses
         for part in _split_inline_clauses(clause["clause_id"], clause["number"], clause["text"])
     ]
+    
+    # Numbering that starts again (an appendix, a second "1-") would repeat an id, and the analysis of
+    # one clause would overwrite the other's. Repeated ids get the occurrence number: "1", "1 (2)".
+    seen = {}
     for clause in clauses:
         del clause["number"]  # only needed while splitting
+        seen[clause["clause_id"]] = seen.get(clause["clause_id"], 0) + 1
+        if seen[clause["clause_id"]] > 1:
+            clause["clause_id"] += f" ({seen[clause['clause_id']]})"
 
     if not clauses:
         paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]

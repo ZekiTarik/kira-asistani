@@ -192,3 +192,11 @@ def test_model_sees_placeholders_and_the_report_shows_the_real_names(monkeypatch
     assert all("Ayşe" not in clause for clause in sent)
     assert results[0]["text"] == "Kiraya veren Ayşe Demir depozitoyu iade eder."
     assert results[0]["analysis"].explanation == "Kiraya veren Ayşe Demir depozitoyu iade eder. Uygundur."
+
+
+
+def test_restarted_numbering_gets_unique_clause_ids():
+    # An appendix often starts again from 1. Equal ids would let one clause's analysis
+    # overwrite another's in the report.
+    text = "1- Kiracı özenle kullanır.\n2- Kira ayın 5'inde ödenir.\nEk olarak:\n1- Depozito 6 aylık kiradır."
+    assert [c["clause_id"] for c in split_into_clauses(text)] == ["1", "2", "1 (2)"]
