@@ -38,5 +38,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
+            - run: npx next typegen # route types such as LayoutProps; npm run dev / build usually create them
       - run: npx tsc --noEmit
       - run: npm run build
