@@ -35,8 +35,8 @@ export default function PrivacyPage() {
 
       <h1 className="mt-12 font-serif text-4xl font-semibold tracking-tight">Verileriniz nereye gidiyor?</h1>
       <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-        Kira Asistanı bir teknik demodur. Aşağıda, yapıştırdığınız ya da yüklediğiniz sözleşmeye sırasıyla ne
-        olduğunu anlatıyoruz.
+        Kira Asistanı bir teknik demodur. Aşağıda, yapıştırdığınız ya da yüklediğiniz sözleşmeye sırasıyla ne olduğunu
+        anlatıyoruz.
       </p>
 
       <ol className="mt-10 space-y-8">
@@ -56,9 +56,9 @@ export default function PrivacyPage() {
           Gizlemenin sınırları
         </h2>
         <p className="mt-4 leading-relaxed text-ink-soft">
-          İsimler yalnızca etiketli alanlarda yazıldıklarında tanınır. Bir maddenin içinde etiketsiz geçen bir
-          isim ya da adres Google’a gidebilir. Bu yüzden gerçek kişisel bilgiler içeren bir sözleşme yüklemeyin;
-          “Örnek analizi gör” düğmesini ya da bilgileri çıkarılmış bir metni kullanın.
+          İsimler yalnızca etiketli alanlarda yazıldıklarında tanınır. Bir maddenin içinde etiketsiz geçen bir isim ya
+          da adres Google’a gidebilir. Bu yüzden gerçek kişisel bilgiler içeren bir sözleşme yüklemeyin; “Örnek analizi
+          gör” düğmesini ya da bilgileri çıkarılmış bir metni kullanın.
         </p>
       </section>
 

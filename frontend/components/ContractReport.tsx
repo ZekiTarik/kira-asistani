@@ -18,9 +18,12 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
         {isSample ? "Örnek sözleşmenin raporu" : "Sözleşmenizin raporu"}
       </h2>
       <p className="mt-3 max-w-2xl text-lg text-ink-soft">{summarySentence(clauses.length, summary)}</p>
-      
+
       {result.fallback_used && (
-        <p role="note" className="mt-5 max-w-2xl border-l-[3px] border-highlight bg-sheet px-4 py-3 text-sm leading-relaxed">
+        <p
+          role="note"
+          className="mt-5 max-w-2xl border-l-[3px] border-highlight bg-sheet px-4 py-3 text-sm leading-relaxed"
+        >
           <span className="font-semibold text-amber-ink">Yedek modelle hazırlandı. </span>
           Ana model yoğun olduğu için bu raporun bir kısmı daha hızlı ama daha az ayrıntılı bir modelle hazırlandı.
           Önemli bir karar vermeden önce birkaç dakika sonra tekrar incelemenizi öneririz.
@@ -52,15 +55,21 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
 function summarySentence(total: number, summary: Record<Risk, number>) {
   const parts = [`${total} madde incelendi.`];
   parts.push(
-    summary.red > 0
-      ? `${summary.red} madde kanuna aykırı görünüyor.`
-      : "Kanuna aykırı görünen bir madde bulunmadı."
+    summary.red > 0 ? `${summary.red} madde kanuna aykırı görünüyor.` : "Kanuna aykırı görünen bir madde bulunmadı.",
   );
   if (summary.yellow > 0) parts.push(`${summary.yellow} madde dikkat istiyor.`);
   return parts.join(" ");
 }
 
-function FilterButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function FilterButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
@@ -82,7 +91,9 @@ function ClauseRow({ clause }: { clause: ClauseResult }) {
       {/* The clause itself, marked like on paper: a pen stroke in the margin and on the text. */}
       <div className={`self-start border-l-[3px] pl-4 ${meta.bar}`}>
         <p className="text-sm text-ink-soft">{clause.clause_id}</p>
-        <p className={`mt-1 font-serif text-[1.0625rem] leading-8 ${clause.risk === "out_of_scope" ? "text-ink-soft" : ""}`}>
+        <p
+          className={`mt-1 font-serif text-[1.0625rem] leading-8 ${clause.risk === "out_of_scope" ? "text-ink-soft" : ""}`}
+        >
           <span className={meta.pen}>{clause.text}</span>
         </p>
       </div>

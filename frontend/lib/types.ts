@@ -27,7 +27,6 @@ export interface AnalyzeResponse {
   disclaimer: string;
 }
 
-
 // Returned by POST /extract: the text read from an uploaded file.
 export interface ExtractResponse {
   filename: string;

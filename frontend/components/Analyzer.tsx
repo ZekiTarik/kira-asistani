@@ -40,7 +40,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   const reading = status === "reading";
   const loading = status === "loading";
   const busy = reading || loading;
-    const clauseCount = countClauses(text);
+  const clauseCount = countClauses(text);
 
   function fail(message: string) {
     setStatus("error");
@@ -211,16 +211,16 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
               {reading && <p className="text-ink-soft">Dosyadaki metin okunuyor…</p>}
               {loading && (
                 <p className="text-ink-soft">
-                  {clauseCount > 0 ? `${clauseCount} madde` : "Maddeler"} kanunla karşılaştırılıyor. Bu işlem 1–2
-                  dakika sürebilir.
+                  {clauseCount > 0 ? `${clauseCount} madde` : "Maddeler"} kanunla karşılaştırılıyor. Bu işlem 1–2 dakika
+                  sürebilir.
                 </p>
               )}
               {status === "error" && <p className="border-l-[3px] border-red-pen pl-3 text-red-pen">{error}</p>}
             </div>
 
             <p id="privacy-note" className="mt-2 max-w-lg text-sm leading-relaxed text-ink-soft">
-              Yüklediğiniz dosya ve sözleşme metni saklanmaz. Kimlik numarası, IBAN, telefon, e-posta ve
-              taraf alanlarındaki isim ve adresler yapay zekâya gönderilmeden önce gizlenir.
+              Yüklediğiniz dosya ve sözleşme metni saklanmaz. Kimlik numarası, IBAN, telefon, e-posta ve taraf
+              alanlarındaki isim ve adresler yapay zekâya gönderilmeden önce gizlenir.
             </p>
           </form>
         </div>

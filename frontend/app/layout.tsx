@@ -6,7 +6,7 @@ import "./globals.css";
 const literata = Literata({
   variable: "--font-literata",
   subsets: ["latin", "latin-ext"], // latin-ext contains the Turkish letters ğ, ş, ı, İ
-  axes: ["opsz"],                  // optical sizes: finer details at large sizes
+  axes: ["opsz"], // optical sizes: finer details at large sizes
   style: ["normal", "italic"],
 });
 
