@@ -1,5 +1,7 @@
 # Kira Asistanı
 
+[![CI](https://github.com/ZekiTarik/kira-asistani/actions/workflows/ci.yml/badge.svg)](https://github.com/ZekiTarik/kira-asistani/actions/workflows/ci.yml)
+
 An AI assistant that flags risky clauses in Turkish residential rental contracts and grounds
 every warning in the relevant article of the Turkish Code of Obligations (TBK).
 
