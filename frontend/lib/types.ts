@@ -23,6 +23,7 @@ export interface AnalyzeResponse {
   clauses: ClauseResult[];
   summary: Record<Risk, number>;
   model_version: string | null;
+  fallback_used: boolean; // the backup model answered part of the contract
   disclaimer: string;
 }
 

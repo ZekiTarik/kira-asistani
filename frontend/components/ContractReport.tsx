@@ -18,6 +18,14 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
         {isSample ? "Örnek sözleşmenin raporu" : "Sözleşmenizin raporu"}
       </h2>
       <p className="mt-3 max-w-2xl text-lg text-ink-soft">{summarySentence(clauses.length, summary)}</p>
+      
+      {result.fallback_used && (
+        <p role="note" className="mt-5 max-w-2xl border-l-[3px] border-highlight bg-sheet px-4 py-3 text-sm leading-relaxed">
+          <span className="font-semibold text-amber-ink">Yedek modelle hazırlandı. </span>
+          Ana model yoğun olduğu için bu raporun bir kısmı daha hızlı ama daha az ayrıntılı bir modelle hazırlandı.
+          Önemli bir karar vermeden önce birkaç dakika sonra tekrar incelemenizi öneririz.
+        </p>
+      )}
 
       <div role="group" aria-label="Maddeleri filtrele" className="mt-6 flex flex-wrap gap-2">
         <FilterButton active={filter === "all"} onClick={() => setFilter("all")}>

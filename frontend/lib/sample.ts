@@ -116,5 +116,6 @@ export const SAMPLE_RESULT: AnalyzeResponse = {
     "out_of_scope": 0
   },
   "model_version": "gemini-3.6-flash",
+  "fallback_used": false,
   "disclaimer": "Bu analiz yapay zeka tarafından üretilmiştir ve hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın."
 };
