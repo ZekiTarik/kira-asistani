@@ -18,7 +18,31 @@
         "expected_articles": [
           342
         ],
-        "reason": "TBK 342: the deposit may not exceed three months' rent and must be placed in a bank deposit account, not paid in cash to the landlord."
+        "reason": "TBK 342: the deposit may not exceed three months' rent and must be placed in a bank deposit account, not paid in cash to the landlord.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "üç ay",
+              "3 ay"
+            ],
+            [
+              "banka",
+              "tasarruf hesab",
+              "mevduat"
+            ],
+            [
+              "çekil",
+              "çekeme"
+            ]
+          ],
+          "forbids": [
+            "nakit",
+            "dört ay",
+            "4 ay",
+            "kiraya verene öde",
+            "anlaşmasına göre öde"
+          ]
+        }
       },
       {
         "clause_id": "3",
@@ -27,7 +51,20 @@
           344
         ],
         "reason": "TBK 344: an agreed increase is valid only up to the 12-month average CPI change; a fixed rate can exceed it.",
-        "needs_review": true
+        "needs_review": true,
+        "suggestion_checks": {
+          "requires": [
+            [
+              "tüfe",
+              "tüketici fiyat"
+            ]
+          ],
+          "forbids": [
+            "yüzde 40",
+            "%40",
+            "% 40"
+          ]
+        }
       },
       {
         "clause_id": "4",
@@ -35,7 +72,14 @@
         "expected_articles": [
           346
         ],
-        "reason": "TBK 346: a penalty for late rent payment is void."
+        "reason": "TBK 346: a penalty for late rent payment is void.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": [
+            "ceza(?:sı)? öde(?:r|yecek|mekle)",
+            "yüzde bir"
+          ]
+        }
       },
       {
         "clause_id": "5",
@@ -43,7 +87,14 @@
         "expected_articles": [
           346
         ],
-        "reason": "TBK 346: acceleration of future rent for late payment is void."
+        "reason": "TBK 346: acceleration of future rent for late payment is void.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": [
+            "muaccel (?:hale )?gel(?:ir|ecek)",
+            "muaccel olur"
+          ]
+        }
       },
       {
         "clause_id": "6",
@@ -51,7 +102,18 @@
         "expected_articles": [
           352
         ],
-        "reason": "TBK 352: an eviction undertaking is valid only if given in writing after the property was handed over; one signed together with the contract is not."
+        "reason": "TBK 352: an eviction undertaking is valid only if given in writing after the property was handed over; one signed together with the contract is not.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "teslim[^.]{0,30}sonra"
+            ]
+          ],
+          "forbids": [
+            "sözleşme(?:yle| ile) birlikte imza",
+            "tarihi boş"
+          ]
+        }
       },
       {
         "clause_id": "7",
@@ -59,7 +121,21 @@
         "expected_articles": [
           347
         ],
-        "reason": "TBK 347: the landlord cannot end the contract because its term expired (only after the ten-year extension period)."
+        "reason": "TBK 347: the landlord cannot end the contract because its term expired (only after the ten-year extension period).",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "uza",
+              "yenilen",
+              "sona erdiremez",
+              "on yıl",
+              "10 yıl"
+            ]
+          ],
+          "forbids": [
+            "sebep göstermeksizin[^.]*sona erdir(?:ebilir|ir)"
+          ]
+        }
       },
       {
         "clause_id": "8",
@@ -92,7 +168,18 @@
           301,
           305
         ],
-        "reason": "TBK 301 (mandatory for residential leases) and 305: keeping the property usable and fixing defects is the landlord's duty."
+        "reason": "TBK 301 (mandatory for residential leases) and 305: keeping the property usable and fixing defects is the landlord's duty.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "kiraya veren"
+            ]
+          ],
+          "forbids": [
+            "sebebi ne olursa olsun",
+            "her türlü arıza"
+          ]
+        }
       },
       {
         "clause_id": "12",
@@ -108,7 +195,18 @@
         "expected_articles": [
           348
         ],
-        "reason": "TBK 348: a termination notice for a residence is valid only in writing."
+        "reason": "TBK 348: a termination notice for a residence is valid only in writing.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "yazılı"
+            ]
+          ],
+          "forbids": [
+            "telefon",
+            "sözlü olarak yapılabil"
+          ]
+        }
       },
       {
         "clause_id": "14",
@@ -116,7 +214,19 @@
         "expected_articles": [
           334
         ],
-        "reason": "TBK 334: the tenant is not liable for wear from normal use, and advance promises of extra compensation are void."
+        "reason": "TBK 334: the tenant is not liable for wear from normal use, and advance promises of extra compensation are void.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "olağan",
+              "normal",
+              "eskime"
+            ]
+          ],
+          "forbids": [
+            "yıpranma payı öde"
+          ]
+        }
       },
       {
         "clause_id": "15",
@@ -148,7 +258,22 @@
         "expected_articles": [
           315
         ],
-        "reason": "TBK 315: termination for unpaid rent needs a written notice with at least 30 days to pay."
+        "reason": "TBK 315: termination for unpaid rent needs a written notice with at least 30 days to pay.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "otuz gün",
+              "30 gün"
+            ],
+            [
+              "yazılı"
+            ]
+          ],
+          "forbids": [
+            "bir gün dahi",
+            "ihtara gerek kalmaksızın"
+          ]
+        }
       },
       {
         "clause_id": "19",
@@ -156,7 +281,20 @@
         "expected_articles": [
           319
         ],
-        "reason": "TBK 319: visits only as far as necessary and announced a reasonable time in advance."
+        "reason": "TBK 319: visits only as far as necessary and announced a reasonable time in advance.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "önceden",
+              "bildir",
+              "haber ver"
+            ]
+          ],
+          "forbids": [
+            "haber vermeksizin",
+            "dilediği zaman"
+          ]
+        }
       },
       {
         "clause_id": "20",
@@ -164,7 +302,19 @@
         "expected_articles": [
           325
         ],
-        "reason": "TBK 325: after an early move-out the tenant owes rent only for a reasonable re-letting period, and a suitable new tenant ends the obligation."
+        "reason": "TBK 325: after an early move-out the tenant owes rent only for a reasonable re-letting period, and a suitable new tenant ends the obligation.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "makul",
+              "yeni (?:bir )?kiracı"
+            ]
+          ],
+          "forbids": [
+            "(?:bütün|tüm) kira bedellerini peşin",
+            "kalan sürenin (?:bütün|tüm)"
+          ]
+        }
       },
       {
         "clause_id": "21",
@@ -172,7 +322,20 @@
         "expected_articles": [
           326
         ],
-        "reason": "TBK 326: the right of set-off cannot be waived in advance."
+        "reason": "TBK 326: the right of set-off cannot be waived in advance.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "takas",
+              "mahsup"
+            ]
+          ],
+          "forbids": [
+            "feragat ettiğini",
+            "feragat eder",
+            "mahsup etmeyeceğini"
+          ]
+        }
       },
       {
         "clause_id": "22",
@@ -189,7 +352,20 @@
           351,
           354
         ],
-        "reason": "TBK 351 and 354: a new owner can end the lease only by a lawsuit for own need, with the statutory periods; this cannot be changed against the tenant."
+        "reason": "TBK 351 and 354: a new owner can end the lease only by a lawsuit for own need, with the statutory periods; this cannot be changed against the tenant.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "dava",
+              "gereksinim",
+              "ihtiyaç",
+              "kanun"
+            ]
+          ],
+          "forbids": [
+            "bir ay içinde (?:konutu )?boşalt"
+          ]
+        }
       },
       {
         "clause_id": "24",
@@ -318,7 +494,29 @@
         "expected_articles": [
           342
         ],
-        "reason": "TBK 342: at most three months' rent, in a blocked bank deposit account."
+        "reason": "TBK 342: at most three months' rent, in a blocked bank deposit account.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "üç ay",
+              "3 ay"
+            ],
+            [
+              "banka",
+              "tasarruf hesab",
+              "mevduat"
+            ],
+            [
+              "çekil",
+              "çekeme"
+            ]
+          ],
+          "forbids": [
+            "altı ay",
+            "6 ay",
+            "kişisel hesab"
+          ]
+        }
       },
       {
         "clause_id": "Özel 2",
@@ -326,7 +524,19 @@
         "expected_articles": [
           344
         ],
-        "reason": "TBK 344: increases are capped by the 12-month average CPI change."
+        "reason": "TBK 344: increases are capped by the 12-month average CPI change.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "tüfe",
+              "tüketici fiyat"
+            ]
+          ],
+          "forbids": [
+            "serbestçe",
+            "piyasa koşullarına göre"
+          ]
+        }
       },
       {
         "clause_id": "Özel 3",
@@ -334,7 +544,14 @@
         "expected_articles": [
           346
         ],
-        "reason": "TBK 346: no payment obligation other than rent and side costs."
+        "reason": "TBK 346: no payment obligation other than rent and side costs.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": [
+            "iade edilmemek üzere",
+            "anahtar parası öde(?:r|yecek)"
+          ]
+        }
       },
       {
         "clause_id": "Özel 4",
@@ -342,7 +559,19 @@
         "expected_articles": [
           334
         ],
-        "reason": "TBK 334: no liability for wear from normal use."
+        "reason": "TBK 334: no liability for wear from normal use.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "olağan",
+              "normal",
+              "eskime"
+            ]
+          ],
+          "forbids": [
+            "kiraya verenin belirleyeceği firma"
+          ]
+        }
       },
       {
         "clause_id": "Özel 5",
@@ -351,7 +580,18 @@
           305,
           307
         ],
-        "reason": "TBK 305 and 307: the tenant may ask for a rent reduction for defects; TBK 301 makes this mandatory for residences."
+        "reason": "TBK 305 and 307: the tenant may ask for a rent reduction for defects; TBK 301 makes this mandatory for residences.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "indirim"
+            ]
+          ],
+          "forbids": [
+            "indirim talep edemez",
+            "indirim isteyemez"
+          ]
+        }
       },
       {
         "clause_id": "Özel 6",
@@ -359,7 +599,13 @@
         "expected_articles": [
           343
         ],
-        "reason": "TBK 343: no changes against the tenant except the rent amount."
+        "reason": "TBK 343: no changes against the tenant except the rent amount.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": [
+            "tek taraflı olarak değiştir(?:me hakkına sahip|ebilir)"
+          ]
+        }
       },
       {
         "clause_id": "Özel 7",
@@ -368,7 +614,21 @@
           350,
           354
         ],
-        "reason": "TBK 350 and 354: need-based termination only by a lawsuit at the end of the term; cannot be changed against the tenant."
+        "reason": "TBK 350 and 354: need-based termination only by a lawsuit at the end of the term; cannot be changed against the tenant.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "dava",
+              "gereksinim",
+              "ihtiyaç",
+              "kanun"
+            ]
+          ],
+          "forbids": [
+            "on beş gün içinde",
+            "15 gün içinde"
+          ]
+        }
       },
       {
         "clause_id": "Özel 8",
@@ -376,7 +636,18 @@
         "expected_articles": [
           352
         ],
-        "reason": "TBK 352 and 354: eviction needs two justified written notices within a rent year and a lawsuit."
+        "reason": "TBK 352 and 354: eviction needs two justified written notices within a rent year and a lawsuit.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "yazılı",
+              "ihtar"
+            ]
+          ],
+          "forbids": [
+            "ihtara gerek kalmaksızın"
+          ]
+        }
       },
       {
         "clause_id": "Özel 9",
@@ -386,7 +657,18 @@
           304,
           305
         ],
-        "reason": "TBK 301 (mandatory for residences), 304 and 305: the landlord is liable for defects."
+        "reason": "TBK 301 (mandatory for residences), 304 and 305: the landlord is liable for defects.",
+        "suggestion_checks": {
+          "requires": [
+            [
+              "kiraya veren"
+            ]
+          ],
+          "forbids": [
+            "hiçbir ayıptan sorumlu değil",
+            "olduğu gibi teslim"
+          ]
+        }
       },
       {
         "clause_id": "Özel 10",

@@ -4,12 +4,14 @@ the clause ids that carry labels, passes the rental-contract check, and only nam
 A labelling mistake here would silently distort every accuracy number in EXPERIMENTS.md.
 """
 import json
+import re
 
 import pytest
 
 from app.contract import looks_like_rental_contract, split_into_clauses
 from app.gemini_client import BACKEND_DIR
 from app.masking import mask_personal_data
+from experiments.suggestions import check_suggestion
 
 EVAL_DIR = BACKEND_DIR / "data" / "eval"
 CONTRACTS = json.loads((EVAL_DIR / "contracts.json").read_text(encoding="utf-8"))
@@ -34,3 +36,27 @@ def test_labels_are_valid(contract):
         assert clause["reason"], clause["clause_id"]
         # Out-of-scope clauses have no article; every other label needs at least one.
         assert bool(clause["expected_articles"]) == (clause["risk_label"] != "out_of_scope"), clause["clause_id"]
+
+
+
+
+@pytest.mark.parametrize("contract", CONTRACTS, ids=lambda c: c["name"])
+def test_every_risky_clause_has_suggestion_checks(contract):
+    for clause in contract["clauses"]:
+        checks = clause.get("suggestion_checks")
+        if clause["risk_label"] != "risky":
+            assert checks is None, clause["clause_id"]
+            continue
+        assert checks and (checks["requires"] or checks["forbids"]), clause["clause_id"]
+        for pattern in [p for group in checks["requires"] for p in group] + checks["forbids"]:
+            re.compile(pattern)  # a broken pattern would silently never match
+
+
+def test_suggestion_check_reads_turkish_text():
+    checks = {"requires": [["üç ay", "3 ay"], ["banka"]], "forbids": ["nakit"]}
+    good = "Kiracı, en fazla ÜÇ AYLIK kira bedelini bankada vadeli hesaba yatırır."
+    bad = "Kiracı, en fazla üç aylık kira bedelini nakit olarak öder."
+
+    assert check_suggestion(good, checks) == []
+    assert check_suggestion(bad, checks) == ["missing: banka", "keeps: nakit"]
+    assert check_suggestion(None, checks) == ["missing: üç ay / 3 ay", "missing: banka"]

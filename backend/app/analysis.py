@@ -35,11 +35,11 @@ class BatchAnalysisResponse(BaseModel):
     analyses: list[BatchClauseAnalysis]
 
 
-# Bump the matching version whenever a prompt changes, so results from different
 # prompts are never mixed. History: single v2 / batch v3 used Turkish risk codes
-# (kirmizi/sari/yesil/ilgisiz); v3 / v4 are identical apart from the English codes.
-PROMPT_VERSION = 3        # single-clause analysis
-BATCH_PROMPT_VERSION = 4  # batch analysis
+# (kirmizi/sari/yesil/ilgisiz); v3 / v4 are identical apart from the English codes;
+# v4 / v5 add to rule 6 that a suggestion must meet every condition of the article (Experiment 8).
+PROMPT_VERSION = 4        # single-clause analysis
+BATCH_PROMPT_VERSION = 5  # batch analysis
 
 COMMON_RULES = """Kurallar:
 1. YALNIZCA sana verilen kanun maddelerine dayan. Başka kanun, madde ya da içtihat uydurma; hafızandan madde numarası verme.
@@ -51,7 +51,7 @@ COMMON_RULES = """Kurallar:
    - "out_of_scope": Verilen kanun maddeleri bu konuyu düzenlemiyor.
 4. Madde birden fazla konu içeriyorsa her konuyu ayrı değerlendir, riski en sorunlu konuya göre belirle ve açıklamada hangi kısmın sorunlu olduğunu söyle.
 5. "explanation": Hukuk bilmeyen birinin anlayacağı sade Türkçeyle, en fazla 3 cümle; dayandığın kanun maddesine atıf yap.
-6. "suggestion": Risk "red" veya "yellow" ise, maddenin kanuna uygun hale getirilmiş alternatif metnini Türkçe yaz. "green" veya "out_of_scope" ise boş bırak.
+6. "suggestion": Risk "red" veya "yellow" ise, maddenin kanuna uygun hale getirilmiş alternatif metnini Türkçe yaz. "green" veya "out_of_scope" ise boş bırak. Önerilen metin, dayandığın kanun maddesinin bu konudaki BÜTÜN şartlarını (miktar, süre, şekil, ödeme ve saklama yöntemi gibi) karşılamalı; maddenin kanuna aykırı kısmını hiçbir biçimde korumamalı. Yalnızca göze batan sayıyı düzeltmekle yetinme: önerini yazdıktan sonra kanun maddesindeki her şartı tek tek kontrol et.
 7. Sözleşmenin bir konut kira sözleşmesi olduğunu varsay.
 8. Sözleşmenin bir konuda sessiz kalması tek başına risk değildir: Kanunun kiracıya tanıdığı bir koruma sözleşmede tekrar edilmemişse kanun hükmü yine de uygulanır. Bir maddeyi ancak kanuna aykırı bir şey söylüyorsa ya da kiracının kanuni bir hakkını kaldırıyor veya kısıtlıyorsa riskli say."""
 
