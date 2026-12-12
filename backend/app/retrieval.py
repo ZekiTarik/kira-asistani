@@ -14,6 +14,9 @@ ARTICLES_PATH = BACKEND_DIR / "data" / "tbk_rental_articles.json"
 EMBEDDING_DIM = 768
 EMBED_BATCH_SIZE = 20
 CACHE_PATH = BACKEND_DIR / "data" / "cache" / f"{EMBEDDING_MODEL}_{EMBEDDING_DIM}.json"
+# Vectors of the article paragraphs, shipped with the code so a server starts without any API call.
+# Rebuild after tbk_rental_articles.json changes:  python -m scripts.build_article_vectors
+ARTICLE_VECTORS_PATH = BACKEND_DIR / "data" / f"tbk_article_vectors_{EMBEDDING_MODEL}_{EMBEDDING_DIM}.json"
 
 
 def _embed_via_api(texts, quick=False):
@@ -31,6 +34,7 @@ def _embed_via_api(texts, quick=False):
         retry_timeouts=not quick,
     )
     return [e.values for e in response.embeddings]
+
 
 def embed(texts, role, *, quick=False, save_to_cache=True):
     """
@@ -54,7 +58,10 @@ def embed(texts, role, *, quick=False, save_to_cache=True):
             # Save after every batch so progress survives an interruption.
             CACHE_PATH.write_text(json.dumps(cache), encoding="utf-8")
 
-    matrix = np.array([cache[key(t)] for t in texts])
+    return _unit_length(np.array([cache[key(t)] for t in texts]))
+
+
+def _unit_length(matrix):
     return matrix / np.linalg.norm(matrix, axis=1, keepdims=True)
 
 
@@ -68,6 +75,35 @@ def query_text(sentence):
     return f"task: search result | query: {sentence}"
 
 
+def article_chunks(articles):
+    """Splits the articles into paragraphs: each paragraph is searched on its own."""
+    chunks = []
+    for article in articles:
+        heading = " > ".join(article["heading_path"])
+        for paragraph in article["text"].split("\n"):
+            chunks.append({"article_no": article["article_no"], "text": document_text(heading, paragraph)})
+    return chunks
+
+
+def save_article_vectors():
+    """Computes the vectors of all article paragraphs and saves them to ARTICLE_VECTORS_PATH."""
+    articles = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
+    texts = [c["text"] for c in article_chunks(articles)]
+    vectors = embed(texts, "document")
+    ARTICLE_VECTORS_PATH.write_text(json.dumps(dict(zip(texts, vectors.tolist()))), encoding="utf-8")
+    return len(texts)
+
+
+def load_article_vectors(texts):
+    """Reads the shipped vectors; None if the file is missing or does not match the current texts."""
+    if not ARTICLE_VECTORS_PATH.exists():
+        return None
+    stored = json.loads(ARTICLE_VECTORS_PATH.read_text(encoding="utf-8"))
+    if any(t not in stored for t in texts):
+        return None
+    return _unit_length(np.array([stored[t] for t in texts]))
+
+
 class LawRetriever:
     """Loads the articles once, prepares their vectors, then answers any number of searches."""
 
@@ -75,15 +111,13 @@ class LawRetriever:
         articles = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
         self.articles = {a["article_no"]: a for a in articles}
 
-        self.chunks = []
-        for article in articles:
-            heading = " > ".join(article["heading_path"])
-            for paragraph in article["text"].split("\n"):
-                self.chunks.append({
-                    "article_no": article["article_no"],
-                    "text": document_text(heading, paragraph),
-                })
-        self.chunk_vectors = embed([c["text"] for c in self.chunks], "document")
+        self.chunks = article_chunks(articles)
+        texts = [c["text"] for c in self.chunks]
+        vectors = load_article_vectors(texts)
+        if vectors is None:
+            # Missing or outdated file: compute the vectors with the API (slower, uses quota).
+            vectors = embed(texts, "document")
+        self.chunk_vectors = vectors
 
     def _top_articles(self, query_vector, k):
         """Finds the articles closest to a query vector. An article scores as its best paragraph."""
