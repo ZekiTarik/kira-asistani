@@ -223,3 +223,31 @@ so a setting is accepted only after two runs.
 
 **Found:** site_konut Genel 1 ("delivered in working, usable condition") was answered out of scope because
 retrieval did not return TBK 301 among the five candidates. A retrieval issue, not a model issue.
+
+## Experiment 8: Quality of suggested wordings (prompt v5, v6)
+
+**Question:** A suggestion is what a user copies into the contract. Does it meet every condition of the law?
+**Method:** each of the 23 risky clauses in `contracts.json` has `suggestion_checks`: phrases that must
+appear (e.g. "üç ay", "banka", "çekil" for a deposit), phrases that must not ("nakit", "kiraya verene öde"),
+and whether deleting the clause is a lawful fix on its own (`removal_ok`). `experiments/eval_suggestions.py`
+scores saved answers without API calls and prints every failure for review, because keyword checks miss
+negation ("ödemez" matched "öde" once; the pattern was fixed).
+
+**Found:** with thinking `low` (prompt v4) the deposit clause (emlak_ofisi 2) kept failing in every run:
+"en fazla üç aylık ... nakit olarak kiraya verene öder" fixed the amount but not the bank account.
+
+| Prompt, setting      | Risk detection | False alarms | Suggestions written | Suggestions pass |
+| -------------------- | -------------- | ------------ | ------------------- | ---------------- |
+| v4, medium           | 28/28          | 2            | 22/23               | 22/22            |
+| v4, low (2 runs)     | 28/28          | 3–4          | 23/23               | 22/23            |
+| v5, low (2 runs)     | 28/28          | 5            | 19, 22 /23          | all              |
+| **v6, low (2 runs)** | **28/28**      | **2**        | **23/23**           | **23/23**        |
+
+- **v5** added to rule 6: a suggestion must meet every condition of the article. Suggestions became correct,
+  but the model applied the check to the risk level as well (clauses that do not repeat a legal condition
+  were flagged, against rule 8) and left some suggestions empty.
+- **v6** makes a suggestion mandatory for red/yellow ("Bu madde sözleşmeden çıkarılmalıdır." when no
+  lawful version exists) and limits the condition check to the suggestion text.
+
+**Decision:** prompt v6 with thinking `low`: the accuracy of medium, every suggestion lawful, about three
+times faster. Both v6 runs gave identical scores.
