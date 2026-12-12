@@ -2,41 +2,112 @@
 
 [![CI](https://github.com/ZekiTarik/kira-asistani/actions/workflows/ci.yml/badge.svg)](https://github.com/ZekiTarik/kira-asistani/actions/workflows/ci.yml)
 
-An AI assistant that flags risky clauses in Turkish residential rental contracts and grounds
-every warning in the relevant article of the Turkish Code of Obligations (TBK).
+An AI assistant that flags risky clauses in Turkish residential rental contracts, grounds every
+warning in the relevant article of the Turkish Code of Obligations (TBK, articles 299–356) and
+suggests a lawful wording.
 
-> 🚧 Work in progress.
+![The report of an analyzed contract](docs/screenshot.png)
+
+Upload a PDF, Word or text file (or paste the text), review the extracted text, and get a report:
+each clause is marked **red** (against the law), **yellow** (unclear or one-sided), **green**
+(compliant) or **out of scope** (not governed by TBK rental law), with an explanation, the official
+text of the cited articles and a suggested rewrite.
 
 ## How it works
 
-1. **Mask personal data** (ID numbers, IBANs, phone numbers, e-mails) before anything leaves the server.
-2. **Split** the contract into clauses.
-3. **Retrieve** the most relevant TBK articles for each clause (RAG, semantic search with `gemini-embedding-2`).
-4. **Assess** the clauses in batches with an LLM that may only rely on the retrieved articles,
-   returning a risk level, a plain-language explanation and a suggested lawful wording.
-5. **Validate** the answer: article numbers that were not provided to the model are dropped,
-   and any clause the model skipped is re-analyzed on its own.
+1. **Check** that the text looks like a rental contract (no AI, no cost for wrong documents).
+2. **Mask personal data** (names, addresses, ID numbers, IBANs, phone numbers, e-mails) with
+   numbered placeholders before anything leaves the server; they are restored in the report.
+3. **Split** the contract into clauses (numbered lists, inline numbering, sections, signature lines).
+4. **Retrieve** the most relevant TBK articles for each clause: semantic search with
+   `gemini-embedding-2` over paragraph-level chunks (RAG).
+5. **Assess** the clauses in batches of 10, three batches in parallel, with `gemini-3.6-flash`
+   (thinking level low). The model may only rely on the retrieved articles and returns a risk
+   level, an explanation and a suggested wording. If the main model is unavailable, a fallback
+   model answers and the report says so.
+6. **Validate** the answer: article numbers that were not provided to the model are dropped,
+   any clause the model skipped is re-analyzed on its own, and the article texts shown to the
+   user come from our data, never from the model.
 
-Every design choice is backed by a measurement — see [EXPERIMENTS.md](EXPERIMENTS.md).
+Every design choice is backed by a measurement: see [EXPERIMENTS.md](EXPERIMENTS.md).
+
+## Measured results
+
+On a test set of 3 synthetic contracts with 78 hand-labeled clauses
+([Experiments 6–9](EXPERIMENTS.md)):
+
+| Metric                                  | Result      |
+| --------------------------------------- | ----------- |
+| Risky clauses detected (red/yellow)     | 28 / 28     |
+| Compliant clauses without a false alarm | 34 / 37     |
+| Out-of-scope clauses recognized         | 7 / 8       |
+| Overall (ambiguous clauses excluded)    | 69 / 73     |
+| Suggestions that remove the problem     | 23 / 23     |
+| Time for a 60-clause contract           | 16.6 s      |
+| Cost of a typical 29-clause contract    | about $0.06 |
+
+The labels were made by me from the text of the law and have not yet been reviewed by a lawyer;
+the remaining disagreements are listed in EXPERIMENTS.md.
+
+## Privacy and abuse protection
+
+- No user accounts, and contracts are never stored: the text is processed in memory and discarded.
+- Personal data is masked before the text is sent to the AI; user text is never cached or logged.
+- The Gemini API is used on the paid tier, where prompts are not used to improve Google's products.
+- Rate limits per client (5 analyses per hour) and a site-wide daily cap (25 analyses) put a known
+  ceiling on cost; credits are prepaid without auto-reload.
+
+## Limitations
+
+- **Not legal advice.** Every report says so; important decisions need a lawyer.
+- Residential rental contracts only, assessed against TBK 299–356. Other laws (e.g. the
+  Condominium Law) are recognized as out of scope rather than assessed.
+- Known errors on the test set: one retrieval miss and a few borderline labels (see EXPERIMENTS.md).
+
+## Run locally
+
+Requirements: Python 3.11, Node.js 26, a [Gemini API key](https://aistudio.google.com/apikey).
+
+```powershell
+# Backend (http://127.0.0.1:8000, API docs at /docs)
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env      # then add your GEMINI_API_KEY to .env
+fastapi dev app/main.py
+
+# Frontend (http://localhost:3000), in a second terminal
+cd frontend
+npm ci
+npm run dev
+```
+
+Tests: `pip install -r requirements-test.txt`, then `python -m pytest` in `backend`. They use fakes
+and never call the API. CI runs them, plus lint, format, type checks and a build, on every pull request.
 
 ## Project structure
 
 ```
 backend/
-├── app/            # application code (retrieval, analysis, masking, API)
-├── scripts/        # data pipeline: TBK PDF -> clean, structured JSON
+├── app/            # API, masking, clause splitting, retrieval, analysis
+├── scripts/        # data pipeline: TBK PDF -> structured JSON, precomputed article vectors
 ├── experiments/    # evaluation scripts behind EXPERIMENTS.md
+├── tests/
 └── data/
     ├── tbk_rental_articles.json   # TBK articles 299–356 with heading hierarchy
-    └── eval/                      # test sets and saved evaluation results
+    └── eval/                      # labeled test contracts and saved results
+frontend/
+├── app/            # pages (analyzer, privacy notice)
+├── components/     # upload, report
+└── lib/            # API client and types
 ```
 
 ## Tech stack
 
-- **Backend:** Python, FastAPI, Gemini API (`gemini-embedding-2`, Gemini Flash)
-- **Database:** PostgreSQL + pgvector (planned)
-- **Frontend:** Next.js, Tailwind CSS (planned)
-- **Mobile:** Capacitor (planned)
+- **Backend:** Python 3.11, FastAPI, Gemini API (`gemini-3.6-flash`, `gemini-embedding-2`), NumPy, slowapi
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS 4
+- **Quality:** pytest, ESLint, Prettier, GitHub Actions CI
 
 ## Data source
 
@@ -45,9 +116,10 @@ The law text comes from the official legislation portal [mevzuat.gov.tr](https:/
 
 ## Türkçe özet
 
-Kira Asistanı, konut kira sözleşmelerindeki riskli maddeleri yapay zekayla tespit eden ve her
-uyarıyı Türk Borçlar Kanunu'ndaki ilgili maddeye dayandıran bir uygulamadır. Kişisel veriler
-maskelendikten sonra sözleşme maddelere bölünür, her madde için ilgili kanun maddeleri anlamsal
-aramayla bulunur ve yapay zeka yalnızca bu maddelere dayanarak risk değerlendirmesi yapar.
+Kira Asistanı, konut kira sözleşmelerindeki riskli maddeleri yapay zekâyla tespit eden, her uyarıyı
+Türk Borçlar Kanunu'nun ilgili maddesine dayandıran ve kanuna uygun bir ifade öneren bir web
+uygulamasıdır. Kişisel veriler maskelendikten sonra sözleşme maddelere bölünür, her madde için ilgili
+kanun maddeleri anlamsal aramayla bulunur ve yapay zekâ yalnızca bu maddelere dayanarak değerlendirme
+yapar. Sözleşmeler saklanmaz, kullanıcı hesabı yoktur.
 
-> Bu uygulama hukuki tavsiye değildir.
+> Bu uygulama hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın.
