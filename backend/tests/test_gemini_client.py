@@ -1,6 +1,8 @@
 """
 Retry, timeout and fallback behaviour, tested with fake API calls (no network, no waiting).
 """
+
+import logging
 from types import SimpleNamespace
 
 import pytest
@@ -92,3 +94,18 @@ def test_thinking_level_is_sent_only_when_set(monkeypatch):
 
     assert configs[0].thinking_config is None  # empty setting: the model's own default
     assert configs[1].thinking_config.thinking_level.value.lower() == "low"
+
+
+
+
+def test_token_usage_is_logged(monkeypatch, caplog):
+    def fake_generate_content(model, contents, config):
+        usage = SimpleNamespace(prompt_token_count=6000, candidates_token_count=900, thoughts_token_count=400)
+        return SimpleNamespace(model_version=model, usage_metadata=usage)
+
+    monkeypatch.setattr(gemini_client.client.models, "generate_content", fake_generate_content)
+    caplog.set_level(logging.INFO, logger="kira_asistani")
+    generate_json("prompt", "system", None)
+
+    # Thinking tokens are billed as output, so they are added to it.
+    assert f"{gemini_client.TEXT_MODEL}: 6000 input, 1300 output tokens (400 thinking)" in caplog.text

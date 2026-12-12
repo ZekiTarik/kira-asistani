@@ -29,8 +29,11 @@ MIN_CHARS = 50
 MAX_CHARS = 25_000
 MAX_CLAUSES = 60
 RATE_LIMIT_PER_IP = os.getenv("RATE_LIMIT_PER_IP", "5/hour")
-EXTRACT_RATE_LIMIT_PER_IP = os.getenv("EXTRACT_RATE_LIMIT_PER_IP", "30/hour")  # no AI, so more generous
-DAILY_ANALYSIS_LIMIT = int(os.getenv("DAILY_ANALYSIS_LIMIT", "100"))
+EXTRACT_RATE_LIMIT_PER_IP = os.getenv("EXTRACT_RATE_LIMIT_PER_IP", "30/hour")  
+# no AI, so more generous
+# Site-wide ceiling per day. With a paid API this is also the ceiling of what abuse can cost
+# in a day (about 25 x the cost of one analysis, see the token log lines).
+DAILY_ANALYSIS_LIMIT = int(os.getenv("DAILY_ANALYSIS_LIMIT", "25"))
 
 # Origins allowed to call the API from a browser (the web frontend). Comma-separated.
 ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")

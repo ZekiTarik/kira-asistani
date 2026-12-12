@@ -14,6 +14,7 @@ Usage (from the backend folder):
   python -m experiments.eval_contracts --thinking low --show-only   # saved results, no API call
 """
 import argparse
+import logging
 import time
 
 import app.contract as contract_module
@@ -91,6 +92,10 @@ def check_splitting(contracts):
 
 def main():
     args = parse_args()
+    # Show the project's log lines (batch timings, token usage) while the script runs.
+    project_logger = logging.getLogger("kira_asistani")
+    project_logger.addHandler(logging.StreamHandler())
+    project_logger.setLevel(logging.INFO)
     contracts = load_contracts()
     if not check_splitting(contracts) or args.split_only:
         return
