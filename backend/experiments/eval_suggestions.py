@@ -45,6 +45,9 @@ def main():
             for source, problems in failed.items():
                 if problems:
                     print(f"   ✗ {source}: {'; '.join(problems)}\n      {records[source]['suggestion']}")
+            for source, record in records.items():
+                if record in flagged and not record.get("suggestion"):
+                    print(f"   – {source}: flagged {record['risk']} but no suggestion")
             print()
 
 

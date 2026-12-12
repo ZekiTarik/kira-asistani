@@ -37,9 +37,11 @@ class BatchAnalysisResponse(BaseModel):
 
 # prompts are never mixed. History: single v2 / batch v3 used Turkish risk codes
 # (kirmizi/sari/yesil/ilgisiz); v3 / v4 are identical apart from the English codes;
-# v4 / v5 add to rule 6 that a suggestion must meet every condition of the article (Experiment 8).
-PROMPT_VERSION = 4        # single-clause analysis
-BATCH_PROMPT_VERSION = 5  # batch analysis
+# v4 / v5 add to rule 6 that a suggestion must meet every condition of the article;
+# v5 / v6 make the suggestion mandatory for red/yellow and limit that check to the suggestion,
+# because v5 also raised risk levels and left some suggestions empty (Experiment 8).
+PROMPT_VERSION = 5        # single-clause analysis
+BATCH_PROMPT_VERSION = 6  # batch analysis
 
 COMMON_RULES = """Kurallar:
 1. YALNIZCA sana verilen kanun maddelerine dayan. Başka kanun, madde ya da içtihat uydurma; hafızandan madde numarası verme.
@@ -51,7 +53,7 @@ COMMON_RULES = """Kurallar:
    - "out_of_scope": Verilen kanun maddeleri bu konuyu düzenlemiyor.
 4. Madde birden fazla konu içeriyorsa her konuyu ayrı değerlendir, riski en sorunlu konuya göre belirle ve açıklamada hangi kısmın sorunlu olduğunu söyle.
 5. "explanation": Hukuk bilmeyen birinin anlayacağı sade Türkçeyle, en fazla 3 cümle; dayandığın kanun maddesine atıf yap.
-6. "suggestion": Risk "red" veya "yellow" ise, maddenin kanuna uygun hale getirilmiş alternatif metnini Türkçe yaz. "green" veya "out_of_scope" ise boş bırak. Önerilen metin, dayandığın kanun maddesinin bu konudaki BÜTÜN şartlarını (miktar, süre, şekil, ödeme ve saklama yöntemi gibi) karşılamalı; maddenin kanuna aykırı kısmını hiçbir biçimde korumamalı. Yalnızca göze batan sayıyı düzeltmekle yetinme: önerini yazdıktan sonra kanun maddesindeki her şartı tek tek kontrol et.
+6. "suggestion": Risk "red" veya "yellow" ise MUTLAKA doldur: maddenin kanuna uygun hale getirilmiş alternatif metnini Türkçe yaz; maddenin kanuna uygun bir hali yoksa "Bu madde sözleşmeden çıkarılmalıdır." yaz. "green" veya "out_of_scope" ise boş bırak. Öneriyi yazarken dayandığın kanun maddesinin bu konudaki bütün şartlarını (miktar, süre, şekil, ödeme ve saklama yöntemi gibi) karşıla ve maddenin kanuna aykırı kısmını hiçbir biçimde koruma; yalnızca göze batan sayıyı düzeltmekle yetinme. Bu kontrol yalnızca öneri metni içindir: bir maddenin riskini, kanundaki bir şartı tekrar etmediği için yükseltme (kural 8).
 7. Sözleşmenin bir konut kira sözleşmesi olduğunu varsay.
 8. Sözleşmenin bir konuda sessiz kalması tek başına risk değildir: Kanunun kiracıya tanıdığı bir koruma sözleşmede tekrar edilmemişse kanun hükmü yine de uygulanır. Bir maddeyi ancak kanuna aykırı bir şey söylüyorsa ya da kiracının kanuni bir hakkını kaldırıyor veya kısıtlıyorsa riskli say."""
 
