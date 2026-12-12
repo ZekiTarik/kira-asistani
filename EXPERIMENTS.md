@@ -251,3 +251,23 @@ negation ("ödemez" matched "öde" once; the pattern was fixed).
 
 **Decision:** prompt v6 with thinking `low`: the accuracy of medium, every suggestion lawful, about three
 times faster. Both v6 runs gave identical scores.
+
+## Experiment 9: Cost of an analysis on the paid tier
+
+**Question:** What does one analysis really cost, and does a higher thinking level pay for itself?
+
+**Setup:** Paid tier (prepaid credits, no auto-reload). Token usage logged from `usage_metadata` of each request; thinking tokens are billed as output. Prices per 1M tokens for gemini-3.6-flash: introductory $0.75 input / $3.75 output until 31 Dec 2026, then $1.50 / $7.50. Costs below use the full price.
+
+| Thinking | Run                                     | Input tokens | Output tokens (thinking) | Time           | Cost per clause | Accuracy       |
+| -------- | --------------------------------------- | ------------ | ------------------------ | -------------- | --------------- | -------------- |
+| low      | 60-clause file, 6 batches               | 36,969       | 8,212 (0)                | 16.6 s         | ≈ $0.002        | 69/73 (Exp. 8) |
+| medium   | 3 eval contracts, 78 clauses, 9 batches | 50,379       | 54,597 (44,925)          | 107 s in total | ≈ $0.006        | 69/73          |
+
+**Result:**
+
+- A typical 29-clause contract costs about $0.06 at the full price ($0.03 at the introductory price).
+- With the daily limit of 25 analyses, abuse costs at most about $3 a day.
+- Medium thinking is about 3x more expensive and 3x slower with the same accuracy: about 80% of its output is thinking. At low the model reports no thinking tokens for these clauses.
+- Medium flagged Genel 9 and Genel 11 of the template as red; both are already on the list of labels to review with a lawyer.
+
+**Decision:** Keep `GEMINI_THINKING_LEVEL=low`.
