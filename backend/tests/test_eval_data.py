@@ -60,3 +60,13 @@ def test_suggestion_check_reads_turkish_text():
     assert check_suggestion(good, checks) == []
     assert check_suggestion(bad, checks) == ["missing: banka", "keeps: nakit"]
     assert check_suggestion(None, checks) == ["missing: üç ay / 3 ay", "missing: banka"]
+
+
+
+
+def test_removing_a_clause_passes_only_where_allowed():
+    removal = "Bu madde sözleşmeden çıkarılmalıdır."
+    assert check_suggestion(removal, {"requires": [["takas"]], "forbids": [], "removal_ok": True}) == []
+    assert check_suggestion(removal, {"requires": [["banka"]], "forbids": [], "removal_ok": False}) == [
+        "missing: banka"
+    ]

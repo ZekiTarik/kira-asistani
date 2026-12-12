@@ -27,7 +27,8 @@
             "4 ay",
             "kiraya verene öde",
             "anlaşmasına göre öde"
-          ]
+          ],
+          "removal_ok": false
         }
       },
       {
@@ -38,7 +39,8 @@
         "needs_review": true,
         "suggestion_checks": {
           "requires": [["tüfe", "tüketici fiyat"]],
-          "forbids": ["yüzde 40", "%40", "% 40"]
+          "forbids": ["yüzde 40", "%40", "% 40"],
+          "removal_ok": false
         }
       },
       {
@@ -48,7 +50,8 @@
         "reason": "TBK 346: a penalty for late rent payment is void.",
         "suggestion_checks": {
           "requires": [],
-          "forbids": ["ceza(?:sı)? öde(?:r|yecek|mekle)", "yüzde bir"]
+          "forbids": ["ceza(?:sı)? öde(?:r|yecek|mekle)", "yüzde bir"],
+          "removal_ok": true
         }
       },
       {
@@ -58,7 +61,8 @@
         "reason": "TBK 346: acceleration of future rent for late payment is void.",
         "suggestion_checks": {
           "requires": [],
-          "forbids": ["muaccel (?:hale )?gel(?:ir|ecek)", "muaccel olur"]
+          "forbids": ["muaccel (?:hale )?gel(?:ir|ecek)", "muaccel olur"],
+          "removal_ok": true
         }
       },
       {
@@ -68,7 +72,8 @@
         "reason": "TBK 352: an eviction undertaking is valid only if given in writing after the property was handed over; one signed together with the contract is not.",
         "suggestion_checks": {
           "requires": [["teslim[^.]{0,30}sonra"]],
-          "forbids": ["sözleşme(?:yle| ile) birlikte imza", "tarihi boş"]
+          "forbids": ["sözleşme(?:yle| ile) birlikte imza", "tarihi boş"],
+          "removal_ok": true
         }
       },
       {
@@ -80,7 +85,8 @@
           "requires": [
             ["uza", "yenilen", "sona erdiremez", "on yıl", "10 yıl"]
           ],
-          "forbids": ["sebep göstermeksizin[^.]*sona erdir(?:ebilir|ir)"]
+          "forbids": ["sebep göstermeksizin[^.]*sona erdir(?:ebilir|ir)"],
+          "removal_ok": true
         }
       },
       {
@@ -108,7 +114,8 @@
         "reason": "TBK 301 (mandatory for residential leases) and 305: keeping the property usable and fixing defects is the landlord's duty.",
         "suggestion_checks": {
           "requires": [["kiraya veren"]],
-          "forbids": ["sebebi ne olursa olsun", "her türlü arıza"]
+          "forbids": ["sebebi ne olursa olsun", "her türlü arıza"],
+          "removal_ok": true
         }
       },
       {
@@ -124,7 +131,8 @@
         "reason": "TBK 348: a termination notice for a residence is valid only in writing.",
         "suggestion_checks": {
           "requires": [["yazılı"]],
-          "forbids": ["telefon", "sözlü olarak yapılabil"]
+          "forbids": ["telefon", "sözlü olarak yapılabil"],
+          "removal_ok": false
         }
       },
       {
@@ -134,7 +142,8 @@
         "reason": "TBK 334: the tenant is not liable for wear from normal use, and advance promises of extra compensation are void.",
         "suggestion_checks": {
           "requires": [["olağan", "normal", "eskime"]],
-          "forbids": ["yıpranma payı öde(?:r|yecek|mekle)"]
+          "forbids": ["yıpranma payı öde(?:r|yecek|mekle)"],
+          "removal_ok": true
         }
       },
       {
@@ -162,7 +171,8 @@
         "reason": "TBK 315: termination for unpaid rent needs a written notice with at least 30 days to pay.",
         "suggestion_checks": {
           "requires": [["otuz gün", "30 gün"], ["yazılı"]],
-          "forbids": ["bir gün dahi", "ihtara gerek kalmaksızın"]
+          "forbids": ["bir gün dahi", "ihtara gerek kalmaksızın"],
+          "removal_ok": true
         }
       },
       {
@@ -172,7 +182,8 @@
         "reason": "TBK 319: visits only as far as necessary and announced a reasonable time in advance.",
         "suggestion_checks": {
           "requires": [["önceden", "bildir", "haber ver"]],
-          "forbids": ["haber vermeksizin", "dilediği zaman"]
+          "forbids": ["haber vermeksizin", "dilediği zaman"],
+          "removal_ok": true
         }
       },
       {
@@ -185,7 +196,8 @@
           "forbids": [
             "(?:bütün|tüm) kira bedellerini peşin",
             "kalan sürenin (?:bütün|tüm)"
-          ]
+          ],
+          "removal_ok": true
         }
       },
       {
@@ -195,7 +207,12 @@
         "reason": "TBK 326: the right of set-off cannot be waived in advance.",
         "suggestion_checks": {
           "requires": [["takas", "mahsup"]],
-          "forbids": ["feragat ettiğini", "feragat eder", "mahsup etmeyeceğini"]
+          "forbids": [
+            "feragat ettiğini",
+            "feragat eder",
+            "mahsup etmeyeceğini"
+          ],
+          "removal_ok": true
         }
       },
       {
@@ -211,7 +228,8 @@
         "reason": "TBK 351 and 354: a new owner can end the lease only by a lawsuit for own need, with the statutory periods; this cannot be changed against the tenant.",
         "suggestion_checks": {
           "requires": [["dava", "gereksinim", "ihtiyaç", "kanun"]],
-          "forbids": ["bir ay içinde (?:konutu )?boşalt"]
+          "forbids": ["bir ay içinde (?:konutu )?boşalt"],
+          "removal_ok": true
         }
       },
       {
@@ -322,7 +340,8 @@
             ["banka", "tasarruf hesab", "mevduat"],
             ["çekil", "çekeme"]
           ],
-          "forbids": ["altı ay", "6 ay", "kişisel hesab"]
+          "forbids": ["altı ay", "6 ay", "kişisel hesab"],
+          "removal_ok": false
         }
       },
       {
@@ -332,7 +351,8 @@
         "reason": "TBK 344: increases are capped by the 12-month average CPI change.",
         "suggestion_checks": {
           "requires": [["tüfe", "tüketici fiyat"]],
-          "forbids": ["serbestçe", "piyasa koşullarına göre"]
+          "forbids": ["serbestçe", "piyasa koşullarına göre"],
+          "removal_ok": false
         }
       },
       {
@@ -342,7 +362,8 @@
         "reason": "TBK 346: no payment obligation other than rent and side costs.",
         "suggestion_checks": {
           "requires": [],
-          "forbids": ["iade edilmemek üzere", "anahtar parası öde(?:r|yecek)"]
+          "forbids": ["iade edilmemek üzere", "anahtar parası öde(?:r|yecek)"],
+          "removal_ok": true
         }
       },
       {
@@ -352,7 +373,8 @@
         "reason": "TBK 334: no liability for wear from normal use.",
         "suggestion_checks": {
           "requires": [["olağan", "normal", "eskime"]],
-          "forbids": ["kiraya verenin belirleyeceği firma"]
+          "forbids": ["kiraya verenin belirleyeceği firma"],
+          "removal_ok": true
         }
       },
       {
@@ -362,7 +384,8 @@
         "reason": "TBK 305 and 307: the tenant may ask for a rent reduction for defects; TBK 301 makes this mandatory for residences.",
         "suggestion_checks": {
           "requires": [["indirim"]],
-          "forbids": ["indirim talep edemez", "indirim isteyemez"]
+          "forbids": ["indirim talep edemez", "indirim isteyemez"],
+          "removal_ok": true
         }
       },
       {
@@ -372,7 +395,8 @@
         "reason": "TBK 343: no changes against the tenant except the rent amount.",
         "suggestion_checks": {
           "requires": [],
-          "forbids": ["tek taraflı olarak değiştir(?:me hakkına sahip|ebilir)"]
+          "forbids": ["tek taraflı olarak değiştir(?:me hakkına sahip|ebilir)"],
+          "removal_ok": true
         }
       },
       {
@@ -382,7 +406,8 @@
         "reason": "TBK 350 and 354: need-based termination only by a lawsuit at the end of the term; cannot be changed against the tenant.",
         "suggestion_checks": {
           "requires": [["dava", "gereksinim", "ihtiyaç", "kanun"]],
-          "forbids": ["on beş gün içinde", "15 gün içinde"]
+          "forbids": ["on beş gün içinde", "15 gün içinde"],
+          "removal_ok": true
         }
       },
       {
@@ -392,7 +417,8 @@
         "reason": "TBK 352 and 354: eviction needs two justified written notices within a rent year and a lawsuit.",
         "suggestion_checks": {
           "requires": [["yazılı", "ihtar"]],
-          "forbids": ["ihtara gerek kalmaksızın"]
+          "forbids": ["ihtara gerek kalmaksızın"],
+          "removal_ok": true
         }
       },
       {
@@ -402,7 +428,8 @@
         "reason": "TBK 301 (mandatory for residences), 304 and 305: the landlord is liable for defects.",
         "suggestion_checks": {
           "requires": [["kiraya veren"]],
-          "forbids": ["hiçbir ayıptan sorumlu değil", "olduğu gibi teslim"]
+          "forbids": ["hiçbir ayıptan sorumlu değil", "olduğu gibi teslim"],
+          "removal_ok": true
         }
       },
       {
