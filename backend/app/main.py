@@ -35,8 +35,17 @@ EXTRACT_RATE_LIMIT_PER_IP = os.getenv("EXTRACT_RATE_LIMIT_PER_IP", "30/hour")
 # in a day (about 25 x the cost of one analysis, see the token log lines).
 DAILY_ANALYSIS_LIMIT = int(os.getenv("DAILY_ANALYSIS_LIMIT", "25"))
 
+# Number of proxies in front of the server that append to X-Forwarded-For: 0 locally, set on the host.
+TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "0"))
+
+
+def parse_origins(value):
+    """'https://a.com, https://b.com' -> ['https://a.com', 'https://b.com']"""
+    return [origin.strip() for origin in value.split(",") if origin.strip()]
+
+
 # Origins allowed to call the API from a browser (the web frontend). Comma-separated.
-ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+ALLOWED_ORIGINS = parse_origins(os.getenv("ALLOWED_ORIGINS", "http://localhost:3000"))
 
 logger = logging.getLogger("kira_asistani")
 
@@ -130,7 +139,20 @@ async def lifespan(app: FastAPI):
     yield
 
 
-limiter = Limiter(key_func=get_remote_address)
+def client_ip(request: Request):
+    """
+    The address rate limits are counted per. Behind a proxy every request seems to come from the
+    proxy, so the client's address is read from X-Forwarded-For. Only the entries our own proxies
+    appended (on the right) are trusted: anything to their left can be written by the client.
+    """
+    if TRUSTED_PROXY_HOPS > 0:
+        hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+        if len(hops) >= TRUSTED_PROXY_HOPS:
+            return hops[-TRUSTED_PROXY_HOPS]
+    return get_remote_address(request)
+
+
+limiter = Limiter(key_func=client_ip)
 
 # The title appears on the auto-generated documentation page (/docs).
 app = FastAPI(title="Kira Asistanı API", lifespan=lifespan)

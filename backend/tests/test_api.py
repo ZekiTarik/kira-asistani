@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
+from starlette.requests import Request
 
 import app.analysis as analysis
 import app.main as main
@@ -210,3 +211,26 @@ def test_daily_budget_stops_analyses_for_the_day(client):
 def test_default_daily_budget_is_small_enough_for_a_paid_api():
     # On a paid API this is the ceiling of what abuse can cost in a day.
     assert main.DAILY_ANALYSIS_LIMIT <= 25
+
+
+
+
+def make_request(forwarded_for=None):
+    headers = [(b"x-forwarded-for", forwarded_for.encode())] if forwarded_for else []
+    return Request({"type": "http", "headers": headers, "client": ("10.0.0.1", 5000)})
+
+
+def test_client_ip_ignores_forwarded_header_without_a_proxy(monkeypatch):
+    # Locally there is no proxy, so the header could only come from the client itself.
+    monkeypatch.setattr(main, "TRUSTED_PROXY_HOPS", 0)
+    assert main.client_ip(make_request("1.2.3.4")) == "10.0.0.1"
+
+
+def test_client_ip_uses_the_address_added_by_our_proxy(monkeypatch):
+    # The client wrote 1.2.3.4 itself to dodge the limit; our proxy appended the real 5.6.7.8.
+    monkeypatch.setattr(main, "TRUSTED_PROXY_HOPS", 1)
+    assert main.client_ip(make_request("1.2.3.4, 5.6.7.8")) == "5.6.7.8"
+
+
+def test_allowed_origins_ignore_spaces_and_empty_items():
+    assert main.parse_origins("https://a.vercel.app, https://b.com,") == ["https://a.vercel.app", "https://b.com"]
