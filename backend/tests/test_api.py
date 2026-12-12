@@ -195,3 +195,18 @@ def test_report_says_when_the_fallback_model_answered(client, monkeypatch):
 
     monkeypatch.setattr(analysis, "generate_json", answered_by("gemini-3.5-flash-lite"))
     assert client.post("/analyze", json={"text": CONTRACT}).json()["fallback_used"] is True
+
+
+
+
+def test_daily_budget_stops_analyses_for_the_day(client):
+    client.app.state.daily_budget = main.DailyBudget(1)
+    assert client.post("/analyze", json={"text": CONTRACT}).status_code == 200
+    response = client.post("/analyze", json={"text": CONTRACT})
+    assert response.status_code == 503
+    assert "kapasitemiz doldu" in response.json()["detail"]
+
+
+def test_default_daily_budget_is_small_enough_for_a_paid_api():
+    # On a paid API this is the ceiling of what abuse can cost in a day.
+    assert main.DAILY_ANALYSIS_LIMIT <= 25

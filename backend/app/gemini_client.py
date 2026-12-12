@@ -2,6 +2,7 @@
 Gemini API client and shared helpers.
 The retrieval and analysis modules use the client defined here.
 """
+import logging
 import os
 import time
 from pathlib import Path
@@ -29,6 +30,8 @@ TEXT_MODEL = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.6-flash")
 # in EXPERIMENTS.md (Experiment 4) and has its own quota. Set to an empty value to disable.
 FALLBACK_TEXT_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 EMBEDDING_MODEL = "gemini-embedding-2"
+
+logger = logging.getLogger("kira_asistani.gemini")
 
 # How much the text model "thinks" before answering: minimal, low, medium or high; empty means the
 # model's own default (medium for gemini-3.6-flash). "low" kept every risky clause in two evaluation
@@ -112,13 +115,29 @@ def generate_json(prompt, system_prompt, schema, *, quick=False, use_fallback=Fa
     last_error = None
     for model in models:
         try:
-            return call_with_retry(
+            response = call_with_retry(
                 lambda: client.models.generate_content(model=model, contents=prompt, config=config),
                 max_attempts=max_attempts,
                 base_delay=base_delay,
                 retry_timeouts=not quick,
             )
+            _log_usage(model, response)
+            return response
         except AIServiceUnavailable as error:
             last_error = error
             print(f"   {model} unavailable, trying the next model if any...")
     raise last_error
+
+
+
+
+def _log_usage(model, response):
+    """Logs the tokens of one request: the basis of its cost (thinking tokens are billed as output)."""
+    usage = getattr(response, "usage_metadata", None)
+    if usage is None:
+        return
+    thinking = usage.thoughts_token_count or 0
+    output = (usage.candidates_token_count or 0) + thinking
+    logger.info(
+        "%s: %d input, %d output tokens (%d thinking)", model, usage.prompt_token_count or 0, output, thinking
+    )
