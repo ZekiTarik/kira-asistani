@@ -6,6 +6,8 @@ An AI assistant that flags risky clauses in Turkish residential rental contracts
 warning in the relevant article of the Turkish Code of Obligations (TBK, articles 299–356) and
 suggests a lawful wording.
 
+**Live demo:** [kira-asistani.vercel.app](https://kira-asistani.vercel.app) (the backend runs on a free instance, so the first analysis after a quiet period can take about a minute longer).
+
 ![The report of an analyzed contract](docs/screenshot.png)
 
 Upload a PDF, Word or text file (or paste the text), review the extracted text, and get a report:
@@ -55,7 +57,8 @@ the remaining disagreements are listed in EXPERIMENTS.md.
 - Personal data is masked before the text is sent to the AI; user text is never cached or logged.
 - The Gemini API is used on the paid tier, where prompts are not used to improve Google's products.
 - Rate limits per client (5 analyses per hour) and a site-wide daily cap (25 analyses) put a known
-  ceiling on cost; credits are prepaid without auto-reload.
+  ceiling on cost; credits are prepaid without auto-reload. The client address is read only from the
+  entries our host's proxies add, so it cannot be forged with a header.
 
 ## Limitations
 
@@ -85,6 +88,19 @@ npm run dev
 
 Tests: `pip install -r requirements-test.txt`, then `python -m pytest` in `backend`. They use fakes
 and never call the API. CI runs them, plus lint, format, type checks and a build, on every pull request.
+
+## Deployment
+
+- **Backend:** [Render](https://render.com) (Frankfurt, free instance), with `/health` as the health check.
+  It deploys automatically from `main` once CI has passed.
+- **Frontend:** [Vercel](https://vercel.com), deploying from `main`; `NEXT_PUBLIC_API_URL` points to the backend.
+- **Backend settings on the host:** `GEMINI_API_KEY`, `ALLOWED_ORIGINS` (the frontend address),
+  `TRUSTED_PROXY_HOPS=3` and `PYTHON_VERSION=3.11.10`.
+
+`TRUSTED_PROXY_HOPS` was measured rather than guessed. On Render a request passes Cloudflare and two
+Render proxies, each appending to `X-Forwarded-For`, so the client's address is the third entry from
+the right; anything further left can be written by the client. A request with a forged
+`X-Forwarded-For: 1.2.3.4` header was still rate-limited under its real address.
 
 ## Project structure
 
