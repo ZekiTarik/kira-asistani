@@ -234,3 +234,10 @@ def test_client_ip_uses_the_address_added_by_our_proxy(monkeypatch):
 
 def test_allowed_origins_ignore_spaces_and_empty_items():
     assert main.parse_origins("https://a.vercel.app, https://b.com,") == ["https://a.vercel.app", "https://b.com"]
+
+
+
+def test_whoami_shows_the_callers_own_addresses(client):
+    body = client.get("/whoami", headers={"X-Forwarded-For": "1.2.3.4"}).json()
+    assert body["forwarded_for"] == "1.2.3.4"
+    assert body["rate_limit_key"] == body["client"]  # TRUSTED_PROXY_HOPS is 0 in tests
