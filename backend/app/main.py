@@ -179,16 +179,6 @@ def health():
     return {"status": "ok"}
 
 
-# TEMPORARY: shows the caller its own address as the server sees it, to measure TRUSTED_PROXY_HOPS
-# on the host. It only echoes the caller's own request and logs nothing. Remove after measuring.
-@app.get("/whoami")
-def whoami(request: Request):
-    return {
-        "client": request.client.host if request.client else None,
-        "forwarded_for": request.headers.get("x-forwarded-for"),
-        "rate_limit_key": client_ip(request),
-    }
-
 @app.post("/extract", response_model=ExtractResponse)
 @limiter.limit(EXTRACT_RATE_LIMIT_PER_IP)
 def extract(request: Request, file: UploadFile = File(description="A .pdf, .docx or .txt contract file")):
