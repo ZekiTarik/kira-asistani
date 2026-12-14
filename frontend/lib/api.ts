@@ -16,6 +16,13 @@ export const SUPPORTED_FILE_TYPES = [".pdf", ".docx", ".txt"];
 // fallback model, so a normal analysis ends well before this; it only stops an endless wait.
 const ANALYZE_TIMEOUT_MS = 180_000;
 
+// The free backend sleeps after 15 idle minutes and needs about a minute to wake up. Called when
+// the page opens, so the server is usually awake by the time the user has chosen a file.
+// It costs nothing (no AI) and its result is not needed, so a failure is ignored.
+export function wakeBackend() {
+  fetch(`${API_URL}/health`, { cache: "no-store" }).catch(() => {});
+}
+
 // An error whose message can be shown to the user as it is.
 export class ApiError extends Error {}
 
