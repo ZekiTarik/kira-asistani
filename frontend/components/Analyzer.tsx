@@ -1,14 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import ContractReport from "@/components/ContractReport";
-import { ApiError, SUPPORTED_FILE_TYPES, analyzeContract, checkFile, extractText } from "@/lib/api";
+
+import { ApiError, SUPPORTED_FILE_TYPES, analyzeContract, checkFile, extractText, wakeBackend } from "@/lib/api";
 import { SAMPLE_CONTRACT, SAMPLE_RESULT } from "@/lib/sample";
 import type { AnalyzeResponse } from "@/lib/types";
 
 const MIN_CHARS = 50;
 const MAX_CHARS = 25_000;
+// A normal analysis takes about 15 seconds; a longer wait usually means the server is waking up.
+const SLOW_AFTER_MS = 20_000;
 
 // reading: a file is being converted to text; loading: the contract is being analyzed.
 type Status = "idle" | "reading" | "loading" | "error";
@@ -33,6 +36,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
   const [isSample, setIsSample] = useState(false);
   const [reportId, setReportId] = useState(0); // a new id resets the report's filter
+  const [slow, setSlow] = useState(false); // the current request takes longer than usual
   const reportRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -41,6 +45,15 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   const loading = status === "loading";
   const busy = reading || loading;
   const clauseCount = countClauses(text);
+
+  useEffect(wakeBackend, []); // once, when the page opens
+
+  // Shows the "server is waking up" note if a request is still running after SLOW_AFTER_MS.
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [busy]);
 
   function fail(message: string) {
     setStatus("error");
@@ -64,6 +77,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
     }
     setStatus("loading");
     setError("");
+    setSlow(false);
     try {
       showReport(await analyzeContract(text), false);
     } catch (err) {
@@ -80,6 +94,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
     }
     setStatus("reading");
     setError("");
+    setSlow(false);
     try {
       const data = await extractText(file);
       setText(data.text);
@@ -213,6 +228,12 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
                 <p className="text-ink-soft">
                   {clauseCount > 0 ? `${clauseCount} madde` : "Maddeler"} kanunla karşılaştırılıyor. Bu işlem 1–2 dakika
                   sürebilir.
+                </p>
+              )}
+              {busy && slow && (
+                <p className="mt-1 text-ink-soft">
+                  Beklenenden uzun sürüyor: sunucu uyku modundan çıkıyor olabilir, bu bir dakika kadar sürebilir. Lütfen
+                  sayfayı kapatmayın.
                 </p>
               )}
               {status === "error" && <p className="border-l-[3px] border-red-pen pl-3 text-red-pen">{error}</p>}

@@ -16,10 +16,25 @@ const albertSans = Albert_Sans({
   subsets: ["latin", "latin-ext"],
 });
 
+const TITLE = "Kira Asistanı: Kira sözleşmenizi kanunla karşılaştırın";
+const DESCRIPTION =
+  "Kira sözleşmenizdeki maddeleri Türk Borçlar Kanunu ile karşılaştırır, kanuna aykırı olanları işaretler ve yerine ne yazılabileceğini gösterir.";
+
 export const metadata: Metadata = {
-  title: "Kira Asistanı: Kira sözleşmenizi kanunla karşılaştırın",
-  description:
-    "Kira sözleşmenizdeki maddeleri Türk Borçlar Kanunu ile karşılaştırır, kanuna aykırı olanları işaretler ve yerine ne yazılabileceğini gösterir.",
+  // Base for absolute links in the preview cards (WhatsApp, LinkedIn need full addresses).
+  metadataBase: new URL("https://kira-asistani.vercel.app"),
+  title: TITLE,
+  description: DESCRIPTION,
+  // Open Graph: the card shown when the link is shared. The image is app/opengraph-image.png.
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    siteName: "Kira Asistanı",
+    locale: "tr_TR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
