@@ -271,3 +271,27 @@ times faster. Both v6 runs gave identical scores.
 - Medium flagged Genel 9 and Genel 11 of the template as red; both are already on the list of labels to review with a lawyer.
 
 **Decision:** Keep `GEMINI_THINKING_LEVEL=low`.
+
+## Experiment 10: Consistency across repeated runs
+
+**Question:** Does the same clause get the same label when the same contract is analyzed again?
+
+**Setup:** The 78 labelled clauses (3 contracts) with the production settings (gemini-3.6-flash, thinking level low, batch prompt v6, 10 clauses per batch). Four runs: two from Experiment 8 (11 Dec, saved as `p1-low` and `p2-low`: 1 and 2 parallel requests, which changes only the timing, not what the model sees) and two new ones (15 Dec, `low-run2` and `low-run3`). Compared clause by clause with `python -m experiments.consistency`. A change of label is one of three kinds: severity (red ↔ yellow, still flagged), detection (flagged in one run, not in another) or scope (green ↔ out of scope).
+
+| Result                    | Clauses       |
+| ------------------------- | ------------- |
+| Same label in every run   | 72 / 78 (92%) |
+| Red ↔ yellow              | 2             |
+| Flagged in some runs only | 3             |
+| Green ↔ out of scope      | 1             |
+
+Overall accuracy per run: 69, 69, 68 and 67 / 73. Risk detection: 28/28 in every run.
+
+**Result:**
+
+- No risky clause was missed in any run. All three detection changes go the same way: a clause labelled compliant got an extra warning in some runs (template Genel 19, Özel 4, Özel 7). For a tenant this is the less harmful direction.
+- Genel 19 (TBK 321), Özel 7 (TBK 302) and Genel 9 (TBK 317/319, red in every run) concern rules the parties may change ("aksi kararlaştırılmadıkça"). The model sometimes treats a clause that departs from the default rule as unlawful. Part of this may be a labelling question, since some housing provisions cannot be changed against the tenant and others can; these clauses go to the lawyer review.
+- site_konut Genel 1 is the known retrieval miss (TBK 301 is not among the candidates); in one run the model still answered green.
+- The same variation explains why the live site gave slightly different counts for one 60-clause contract (24/1/30/5, 23/2/29/6, 25/0/30/5).
+
+**Decision:** Keep the settings and report accuracy as a range over runs (67–69 / 73). Options for later, each to be measured before it is adopted: a prompt rule for provisions the parties may change (after the lawyer review), majority voting for borderline clauses (more calls per analysis), or a lower temperature (Google recommends the default 1.0 for Gemini 3, so only if it measurably helps).
