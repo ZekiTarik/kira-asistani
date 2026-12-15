@@ -18,7 +18,7 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from app.contract import ContractTooLong, analyze_contract, looks_like_rental_contract
+from app.contract import ContractTooLong, analyze_contract, count_clauses, looks_like_rental_contract
 from app.extraction import MAX_FILE_BYTES, ExtractionError, extract_text
 from app.gemini_client import TEXT_MODEL, AIServiceUnavailable
 from app.retrieval import LawRetriever
@@ -101,6 +101,7 @@ class AnalyzeRequest(BaseModel):
 class ExtractResponse(BaseModel):
     filename: str
     text: str = Field(description="Text extracted from the file, to be reviewed by the user before analysis.")
+    clause_count: int = Field(description="Number of clauses the analysis will find in this text (no AI involved).")
 
 
 class CitedArticle(BaseModel):
@@ -199,7 +200,7 @@ def extract(request: Request, file: UploadFile = File(description="A .pdf, .docx
                 "analiz edilebilir; yalnızca sözleşme maddelerini kopyalayıp yapıştırmayı deneyin."
             ).replace(",", "."),
         )
-    return ExtractResponse(filename=file.filename or "", text=text)
+    return ExtractResponse(filename=file.filename or "", text=text, clause_count=count_clauses(text))
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)

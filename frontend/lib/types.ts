@@ -31,4 +31,5 @@ export interface AnalyzeResponse {
 export interface ExtractResponse {
   filename: string;
   text: string;
+  clause_count: number; // counted by the backend with the same rules the analysis uses
 }

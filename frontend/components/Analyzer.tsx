@@ -16,7 +16,8 @@ const SLOW_AFTER_MS = 20_000;
 // reading: a file is being converted to text; loading: the contract is being analyzed.
 type Status = "idle" | "reading" | "loading" | "error";
 
-// Rough count of numbered clauses ("1- ...", "2. ...", "Madde 3) ..."), for the waiting message.
+// Rough count of numbered clauses ("1- ...", "2. ...", "Madde 3) ..."), for the waiting message when
+// the text was typed or pasted. It misses clauses that start mid-line, so it is shown as approximate.
 function countClauses(text: string) {
   return (text.match(/^\s*(?:madde\s*)?\d+\s*[-.)–]/gim) ?? []).length;
 }
@@ -37,6 +38,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   const [isSample, setIsSample] = useState(false);
   const [reportId, setReportId] = useState(0); // a new id resets the report's filter
   const [slow, setSlow] = useState(false); // the current request takes longer than usual
+  const [fileClauseCount, setFileClauseCount] = useState<number | null>(null); // exact count for a file's text
   const reportRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -99,6 +101,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
       const data = await extractText(file);
       setText(data.text);
       setSourceFile(data.filename || file.name);
+      setFileClauseCount(data.clause_count ?? null); // null if an older backend sent no count
       setStatus("idle");
       textareaRef.current?.focus();
     } catch (err) {
@@ -132,6 +135,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
   function showSample() {
     setText(SAMPLE_CONTRACT);
     setSourceFile(null);
+    setFileClauseCount(null);
     setError("");
     showReport(SAMPLE_RESULT, true);
   }
@@ -178,6 +182,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
                 value={text}
                 onChange={(e) => {
                   setText(e.target.value);
+                  setFileClauseCount(null); // the text changed, so the file's count may no longer be right
                   if (!e.target.value) setSourceFile(null); // the box was cleared: the file note no longer applies
                 }}
                 maxLength={MAX_CHARS}
@@ -226,8 +231,12 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
               {reading && <p className="text-ink-soft">Dosyadaki metin okunuyor…</p>}
               {loading && (
                 <p className="text-ink-soft">
-                  {clauseCount > 0 ? `${clauseCount} madde` : "Maddeler"} kanunla karşılaştırılıyor. Bu işlem 1–2 dakika
-                  sürebilir.
+                  {fileClauseCount !== null
+                    ? `${fileClauseCount} madde`
+                    : clauseCount > 0
+                      ? `Yaklaşık ${clauseCount} madde`
+                      : "Maddeler"}{" "}
+                  kanunla karşılaştırılıyor. Bu işlem 1–2 dakika sürebilir.
                 </p>
               )}
               {busy && slow && (
