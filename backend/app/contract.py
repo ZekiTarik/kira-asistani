@@ -149,6 +149,10 @@ def split_into_clauses(text):
         clauses = [{"clause_id": str(i), "text": p} for i, p in enumerate(paragraphs, start=1)]
     return clauses
 
+def count_clauses(text):
+    """The number of clauses analyze_contract will analyze: the same masking and splitting, no AI."""
+    return len(split_into_clauses(Masker().mask(text)))
+
 def analyze_contract(
     text, retriever, *, max_clauses=None, quick=False, use_fallback=False, cache_queries=True
 ):

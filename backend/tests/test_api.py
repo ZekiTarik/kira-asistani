@@ -150,7 +150,15 @@ def test_extract_returns_text(client):
         "/extract", files={"file": ("sozlesme.txt", "1- Kiracı özenle kullanır.".encode("utf-8"), "text/plain")}
     )
     assert response.status_code == 200
-    assert response.json() == {"filename": "sozlesme.txt", "text": "1- Kiracı özenle kullanır."}
+    assert response.json() == {"filename": "sozlesme.txt", "text": "1- Kiracı özenle kullanır.", "clause_count": 1}
+
+
+def test_extract_counts_clauses_like_the_analysis(client):
+    # Clause 2 starts in the middle of a line. A simple line-by-line count finds 2 clauses;
+    # the analysis splits it like this and finds 3, and the waiting message must say the same.
+    text = "1- Kiracı özenle kullanır. 2- Kira her ayın beşinde ödenir.\n3- Depozito iade edilir."
+    response = client.post("/extract", files={"file": ("sozlesme.txt", text.encode("utf-8"), "text/plain")})
+    assert response.json()["clause_count"] == 3
 
 
 def test_extract_rejects_unsupported_file(client):
