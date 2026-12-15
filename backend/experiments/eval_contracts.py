@@ -11,7 +11,9 @@ Usage (from the backend folder):
   python -m experiments.eval_contracts --thinking low     # experiment settings, saved separately
   python -m experiments.eval_contracts --batch-size 5 --parallel 6
   python -m experiments.eval_contracts --model gemini-3.5-flash-lite
-  python -m experiments.eval_contracts --thinking low --show-only   # saved results, no API call
+  python -m experiments.eval_contracts --thinking low --show-only   
+  python -m experiments.eval_contracts --run 2            # a repeat of the default run, saved separately # 
+  saved results, no API call
 """
 import argparse
 import logging
@@ -60,6 +62,7 @@ def parse_args():
         "--thinking", default=gemini_client.THINKING_LEVEL,
         help='minimal, low, medium or high; "" for the model default (the API setting if omitted)',
     )
+    parser.add_argument("--run", type=int, default=1, help="repeat number, to measure consistency (Experiment 10)")
     parser.add_argument("--show-only", action="store_true", help="show saved results without calling the API")
     parser.add_argument("--split-only", action="store_true", help="only check clause splitting (no API call)")
     return parser.parse_args()
@@ -74,6 +77,8 @@ def config_name(args):
         parts.append(f"p{args.parallel}")
     if args.thinking:
         parts.append(args.thinking)
+    if args.run > 1:
+        parts.append(f"run{args.run}")
     return "-".join(parts)
 
 
