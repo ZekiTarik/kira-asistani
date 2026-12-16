@@ -39,6 +39,19 @@ logger = logging.getLogger("kira_asistani.gemini")
 THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
 
 
+
+def optional_number(value, kind):
+    """An optional number setting from the environment: None if it is missing or empty."""
+    return kind(value) if value not in (None, "") else None
+
+
+# Sampling. Temperature 0 and a fixed seed made repeated analyses agree more often with no loss of
+# accuracy (EXPERIMENTS.md, Experiment 12). An empty value restores the model's own default
+# (temperature 1.0 for Gemini 3, which Google recommends in general).
+TEMPERATURE = optional_number(os.getenv("GEMINI_TEMPERATURE", "0"), float)
+SEED = optional_number(os.getenv("GEMINI_SEED", "42"), int)
+
+
 # Transient errors: rate limit (429) and temporary server overload (503).
 TRANSIENT_ERRORS = ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE")
 
@@ -111,6 +124,8 @@ def generate_json(prompt, system_prompt, schema, *, quick=False, use_fallback=Fa
         response_mime_type="application/json",
         response_schema=schema,
         thinking_config=types.ThinkingConfig(thinking_level=THINKING_LEVEL) if THINKING_LEVEL else None,
+        temperature=TEMPERATURE,
+        seed=SEED,
     )
     last_error = None
     for model in models:

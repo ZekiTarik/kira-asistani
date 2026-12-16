@@ -99,7 +99,7 @@ def print_vote_comparison(rows, sizes):
 def main():
     parser = argparse.ArgumentParser(description="Compare repeated runs of the contract evaluation.")
     parser.add_argument(
-        "--configs", nargs="+", default=["low", "low-run2", "low-run3"],
+        "--configs", nargs="+", required=True,
         help="settings names of the saved runs to compare (as eval_contracts prints them)",
     )
     parser.add_argument("--vote", type=int, nargs="*", default=[], help="vote sizes to simulate, e.g. 3 5")

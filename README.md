@@ -24,7 +24,7 @@ text of the cited articles and a suggested rewrite.
 4. **Retrieve** the most relevant TBK articles for each clause: semantic search with
    `gemini-embedding-2` over paragraph-level chunks (RAG).
 5. **Assess** the clauses in batches of 10, three batches in parallel, with `gemini-3.6-flash`
-   (thinking level low). The model may only rely on the retrieved articles and returns a risk
+   (thinking level low, temperature 0, fixed seed). The model may only rely on the retrieved articles and returns a risk
    level, an explanation and a suggested wording. If the main model is unavailable, a fallback
    model answers and the report says so.
 6. **Validate** the answer: article numbers that were not provided to the model are dropped,
@@ -36,18 +36,18 @@ Every design choice is backed by a measurement: see [EXPERIMENTS.md](EXPERIMENTS
 ## Measured results
 
 On a test set of 3 synthetic contracts with 78 hand-labeled clauses
-([Experiments 6–10b](EXPERIMENTS.md)):
+([Experiments 6–12](EXPERIMENTS.md)):
 
-| Metric                                  | Result                                    |
-| --------------------------------------- | ----------------------------------------- |
-| Risky clauses detected (red/yellow)     | 28 / 28 in 9 of 10 runs, 27 / 28 once     |
-| Compliant clauses without a false alarm | 33–36 / 37                                |
-| Out-of-scope clauses recognized         | 6–7 / 8                                   |
-| Overall (ambiguous clauses excluded)    | 67–70 / 73 over 10 runs (68.4 on average) |
-| Same label in all 10 runs               | 71 / 78                                   |
-| Suggestions that remove the problem     | 23 / 23                                   |
-| Time for a 60-clause contract           | 16.6 s                                    |
-| Cost of a typical 29-clause contract    | about $0.06                               |
+| Metric                                  | Result                                   |
+| --------------------------------------- | ---------------------------------------- |
+| Risky clauses detected (red/yellow)     | 28 / 28 in every run                     |
+| Compliant clauses without a false alarm | 34–36 / 37                               |
+| Out-of-scope clauses recognized         | 6 / 8                                    |
+| Overall (ambiguous clauses excluded)    | 68–70 / 73 over 5 runs (69.2 on average) |
+| Same label in all 5 runs                | 74 / 78                                  |
+| Suggestions that remove the problem     | 23 / 23                                  |
+| Time for a 60-clause contract           | 16.6 s                                   |
+| Cost of a typical 29-clause contract    | about $0.06                              |
 
 The labels were made by me from the text of the law and have not yet been reviewed by a lawyer;
 the remaining disagreements are listed in EXPERIMENTS.md.

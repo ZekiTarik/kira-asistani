@@ -13,6 +13,7 @@ Usage (from the backend folder):
   python -m experiments.eval_contracts --model gemini-3.5-flash-lite
   python -m experiments.eval_contracts --thinking low --show-only   
   python -m experiments.eval_contracts --run 2            # a repeat of the default run, saved separately # 
+  python -m experiments.eval_contracts --temperature 0 --seed 42 --run 2   # Experiment 12
   saved results, no API call
 """
 import argparse
@@ -62,6 +63,9 @@ def parse_args():
         "--thinking", default=gemini_client.THINKING_LEVEL,
         help='minimal, low, medium or high; "" for the model default (the API setting if omitted)',
     )
+    parser.add_argument("--temperature", type=float, default=gemini_client.TEMPERATURE,
+    help="sampling temperature (Experiment 12); the model default if omitted")
+    parser.add_argument("--seed", type=int, default=gemini_client.SEED, help="fixed sampling seed (Experiment 12)")
     parser.add_argument("--run", type=int, default=1, help="repeat number, to measure consistency (Experiment 10)")
     parser.add_argument("--show-only", action="store_true", help="show saved results without calling the API")
     parser.add_argument("--split-only", action="store_true", help="only check clause splitting (no API call)")
@@ -77,6 +81,10 @@ def config_name(args):
         parts.append(f"p{args.parallel}")
     if args.thinking:
         parts.append(args.thinking)
+    if args.temperature is not None:
+        parts.append(f"t{args.temperature:g}")
+    if args.seed is not None:
+        parts.append(f"s{args.seed}")
     if args.run > 1:
         parts.append(f"run{args.run}")
     return "-".join(parts)
@@ -113,6 +121,8 @@ def main():
     # Experiment settings are applied to the same modules the API uses.
     gemini_client.TEXT_MODEL = args.model
     gemini_client.THINKING_LEVEL = args.thinking
+    gemini_client.TEMPERATURE = args.temperature
+    gemini_client.SEED = args.seed
     contract_module.BATCH_SIZE = args.batch_size
     contract_module.MAX_PARALLEL_BATCHES = args.parallel
 
