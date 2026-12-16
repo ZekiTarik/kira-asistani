@@ -1,5 +1,4 @@
-from app.contract import looks_like_rental_contract, split_into_clauses
-
+from app.contract import looks_like_commercial_lease, looks_like_rental_contract, split_into_clauses
 
 def test_splits_numbered_clauses_with_sections():
     text = (
@@ -200,3 +199,24 @@ def test_restarted_numbering_gets_unique_clause_ids():
     # overwrite another's in the report.
     text = "1- Kiracı özenle kullanır.\n2- Kira ayın 5'inde ödenir.\nEk olarak:\n1- Depozito 6 aylık kiradır."
     assert [c["clause_id"] for c in split_into_clauses(text)] == ["1", "2", "1 (2)"]
+
+
+
+def test_recognizes_a_commercial_lease_by_its_stated_use():
+    # Printed forms state the use of the premises on a line of its own.
+    assert looks_like_commercial_lease("Kiralananın ne için kullanılacağı: Dükkan\nKira bedeli aylık 40.000 TL.")
+    assert looks_like_commercial_lease("İŞYERİ KİRA SÖZLEŞMESİ\nKiracı: ...")
+
+
+def test_recognizes_a_commercial_lease_by_its_terms():
+    assert looks_like_commercial_lease("Kira bedeline KDV eklenir. Kiracı, kira stopajını vergi dairesine yatırır.")
+
+
+def test_a_home_that_may_not_be_used_as_a_workplace_is_not_a_commercial_lease():
+    # Residential leases often forbid business use; naming it does not make them commercial.
+    text = "Kiralanan konut olarak kullanılacak; işyeri olarak kullanılamaz ve ticari faaliyet yapılamaz."
+    assert not looks_like_commercial_lease(text)
+
+
+def test_one_commercial_word_is_not_enough():
+    assert not looks_like_commercial_lease("Site aidatı KDV dahil olarak kiracı tarafından ödenir.")

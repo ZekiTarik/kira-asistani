@@ -18,7 +18,9 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from app.contract import ContractTooLong, analyze_contract, count_clauses, looks_like_rental_contract
+from app.contract import (
+    ContractTooLong, analyze_contract, count_clauses, looks_like_commercial_lease, looks_like_rental_contract,
+)
 from app.extraction import MAX_FILE_BYTES, ExtractionError, extract_text
 from app.gemini_client import TEXT_MODEL, AIServiceUnavailable
 from app.retrieval import LawRetriever
@@ -127,6 +129,9 @@ class AnalyzeResponse(BaseModel):
     fallback_used: bool = Field(
         description="True if the fallback model answered part of the contract; the report then says so."
     )
+    commercial_lease: bool = Field(
+        description="True if the contract looks like a lease of a shop or an office; the report then notes the scope."
+    )
     disclaimer: str
 
 
@@ -208,7 +213,7 @@ def extract(request: Request, file: UploadFile = File(description="A .pdf, .docx
 def analyze(request: Request, body: AnalyzeRequest):
     # A plain "def" (not "async def") is intentional: the Gemini calls are blocking,
     # and FastAPI runs plain functions in a thread pool so other requests are not held up.
-        # Checked first, so a wrong document uses neither the daily budget nor the AI quota.
+    # Checked first, so a wrong document uses neither the daily budget nor the AI quota.
     if not looks_like_rental_contract(body.text):
         raise HTTPException(
             status_code=422,
@@ -268,9 +273,9 @@ def analyze(request: Request, body: AnalyzeRequest):
             ],
         ))
 
-        # model_version lists every model that answered ("a, b"); anything but the main model is a fallback.
+    # model_version lists every model that answered ("a, b"); anything but the main model is a fallback.
     fallback_used = any(not v.startswith(TEXT_MODEL) for v in (model_version or "").split(", ") if v)
     return AnalyzeResponse(
         clauses=clauses, summary=summary, model_version=model_version,
-        fallback_used=fallback_used, disclaimer=DISCLAIMER,
+        fallback_used=fallback_used, commercial_lease=looks_like_commercial_lease(body.text), disclaimer=DISCLAIMER,
     )

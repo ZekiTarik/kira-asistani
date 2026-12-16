@@ -43,6 +43,32 @@ def looks_like_rental_contract(text):
     return len(RENTAL_TERMS.findall(text)) >= 3
 
 
+
+# Words that hardly ever appear in a residential lease. "İşyeri" and "ticari" are left out on purpose:
+# residential leases often say the home "işyeri olarak kullanılamaz".
+COMMERCIAL_TERMS = re.compile(r"\b(dükk[aâ]n|mağaza|stopaj|kdv|katma değer vergisi|vergi levhası)")
+# The title, or a printed form's line on the use of the premises ("Kiralananın ne için kullanılacağı: Dükkan").
+COMMERCIAL_USE = re.compile(
+    r"işyeri kira sözleşmesi|(?:cinsi|kullanılacağı|kullanım amacı)\s*:\s*(?:iş ?yeri|dükk[aâ]n|mağaza|ofis|büro)"
+)
+
+
+def looks_like_commercial_lease(text):
+    """
+    A quick check without AI for a lease of a shop or an office. Such contracts are still analyzed
+    (most TBK rules for homes also apply to roofed workplaces), but the report says that tax and
+    commercial terms are outside the scope.
+    """
+    lowered = turkish_lower(text)
+    if COMMERCIAL_USE.search(lowered):
+        return True
+    return len(set(COMMERCIAL_TERMS.findall(lowered))) >= 2
+
+
+def turkish_lower(text):
+    """Lower case with Turkish rules: Python's lower() turns "İ" into "i" plus a combining dot, "I" into "i"."""
+    return text.replace("İ", "i").replace("I", "ı").lower()
+
 # Clause starts such as "1- ...", "1. ...", "1) ...", "Madde 1 - ...".
 CLAUSE_START = re.compile(r"^\s*(?:madde\s*)?(\d+)\s*[-.)–]\s*(.*)$", re.IGNORECASE)
 
@@ -70,7 +96,7 @@ def _section_name(heading):
     combining dot (so "KİRA" would read "Ki̇ra"), and "I" into "i" instead of "ı".
     """
     word = heading.split()[0]
-    return word[0] + word[1:].replace("İ", "i").replace("I", "ı").lower()
+    return word[0] + turkish_lower(word[1:])
 
 def _is_closing_statement(lines, i):
     """True if lines[i] starts the closing statement (checked together with the next two lines)."""

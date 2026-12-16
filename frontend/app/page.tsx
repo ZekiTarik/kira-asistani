@@ -19,6 +19,10 @@ const STEPS = [
     title: "Değerlendirir ve öneri yazar",
     text: "Maddeyi yalnızca bulunan kanun metnine dayanarak değerlendirir. Kanuna aykırıysa nedenini açıklar ve yerine yazılabilecek bir metin önerir.",
   },
+  {
+    title: "İmzalamadan önce, konut kira sözleşmenizi kanunla karşılaştırın.",
+    text: "Ev kiralarken imzalayacağınız sözleşmenin maddelerini tek tek Türk Borçlar Kanunu ile karşılaştırır.Kanuna aykırı olanları işaretler, nedenini kanun maddesiyle gösterir ve yerine ne yazılabileceğini önerir.",
+  },
 ];
 
 export default function Home() {

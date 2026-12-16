@@ -243,3 +243,9 @@ def test_client_ip_uses_the_address_added_by_our_proxy(monkeypatch):
 def test_allowed_origins_ignore_spaces_and_empty_items():
     assert main.parse_origins("https://a.vercel.app, https://b.com,") == ["https://a.vercel.app", "https://b.com"]
 
+
+
+def test_analysis_says_whether_the_contract_looks_like_a_commercial_lease(client):
+    assert client.post("/analyze", json={"text": CONTRACT}).json()["commercial_lease"] is False
+    shop = "Kiralananın ne için kullanılacağı: Dükkan\n" + CONTRACT
+    assert client.post("/analyze", json={"text": shop}).json()["commercial_lease"] is True

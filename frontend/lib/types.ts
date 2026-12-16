@@ -24,6 +24,7 @@ export interface AnalyzeResponse {
   summary: Record<Risk, number>;
   model_version: string | null;
   fallback_used: boolean; // the backup model answered part of the contract
+  commercial_lease: boolean; // looks like a shop or office lease: tax and commercial terms are out of scope
   disclaimer: string;
 }
 
