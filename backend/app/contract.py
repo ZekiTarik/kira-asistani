@@ -11,8 +11,11 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import app.analysis as analysis
+import app.gemini_client as gemini_client
 from app.analysis import analyze_clause, analyze_clauses_batch
 from app.masking import Masker
+from app.result_cache import ResultCache
 
 BATCH_SIZE = 10  # Number of clauses evaluated per request.
 
@@ -180,7 +183,7 @@ def count_clauses(text):
     return len(split_into_clauses(Masker().mask(text)))
 
 def analyze_contract(
-    text, retriever, *, max_clauses=None, quick=False, use_fallback=False, cache_queries=True
+    text, retriever, *, max_clauses=None, quick=False, use_fallback=False, cache_queries=True, result_cache=None
 ):
     """
     Returns ([{"clause_id", "text", "analysis"}, ...], actual model version).
@@ -188,6 +191,7 @@ def analyze_contract(
     max_clauses: if set, longer contracts raise ContractTooLong before any API call.
     quick / use_fallback: see gemini_client.generate_json (the API turns both on).
     cache_queries: False for real users, so their clauses are never written to the disk cache.
+    result_cache: a ResultCache; the same masked text then gets the same answer without an API call.
     """
     # KVKK: personal data is masked before the text is sent to any external service,
     # and put back only in the result returned to the user.
@@ -197,6 +201,19 @@ def analyze_contract(
     if max_clauses is not None and len(clauses) > max_clauses:
         raise ContractTooLong(f"{len(clauses)} clauses found; the limit is {max_clauses}.")
 
+    
+    cache_key = None
+    if result_cache is not None:
+        cache_key = ResultCache.key(
+            text, gemini_client.TEXT_MODEL, analysis.BATCH_PROMPT_VERSION,
+            gemini_client.THINKING_LEVEL, gemini_client.TEMPERATURE, gemini_client.SEED,
+        )
+        cached = result_cache.get(cache_key)
+        if cached is not None:
+            results, model_version = cached
+            logger.info("%d clauses taken from the result cache", len(clauses))
+            return _unmasked(clauses, results, masker), model_version
+    
     candidate_lists = retriever.search_many(
         [c["text"] for c in clauses], quick=quick, save_to_cache=cache_queries
     )
@@ -219,17 +236,25 @@ def analyze_contract(
         "%d clauses in %d batches analyzed in %.1f s", len(clauses), len(batches), time.perf_counter() - started
     )
 
-    return (
-        [
-            {
-                "clause_id": c["clause_id"],
-                "text": masker.unmask(c["text"]),
-                "analysis": _unmask_analysis(results[c["clause_id"]], masker),
-            }
-            for c in clauses
-        ],
-        ", ".join(models) or None,  # more than one name if a fallback model answered part of the contract
-    )
+    
+    model_version = ", ".join(models) or None  # more than one name if a fallback model answered a part
+    # Only answers of the main model are kept: a report the fallback model wrote while the main model
+    # was busy should not be shown again for an hour.
+    if cache_key is not None and models and all(m.startswith(gemini_client.TEXT_MODEL) for m in models):
+        result_cache.put(cache_key, (results, model_version))
+    return _unmasked(clauses, results, masker), model_version
+
+
+def _unmasked(clauses, results, masker):
+    """The report for the user: clause texts and analyses with the real personal data put back."""
+    return [
+        {
+            "clause_id": c["clause_id"],
+            "text": masker.unmask(c["text"]),
+            "analysis": _unmask_analysis(results[c["clause_id"]], masker),
+        }
+        for c in clauses
+    ]
 
 
 def _unmask_analysis(analysis, masker):
