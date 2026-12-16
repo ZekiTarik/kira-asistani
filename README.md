@@ -36,18 +36,18 @@ Every design choice is backed by a measurement: see [EXPERIMENTS.md](EXPERIMENTS
 ## Measured results
 
 On a test set of 3 synthetic contracts with 78 hand-labeled clauses
-([Experiments 6–10](EXPERIMENTS.md)):
+([Experiments 6–10b](EXPERIMENTS.md)):
 
-| Metric                                  | Result                 |
-| --------------------------------------- | ---------------------- |
-| Risky clauses detected (red/yellow)     | 28 / 28 in every run   |
-| Compliant clauses without a false alarm | 33–34 / 37             |
-| Out-of-scope clauses recognized         | 6–7 / 8                |
-| Overall (ambiguous clauses excluded)    | 67–69 / 73 over 4 runs |
-| Same label in all 4 runs                | 72 / 78                |
-| Suggestions that remove the problem     | 23 / 23                |
-| Time for a 60-clause contract           | 16.6 s                 |
-| Cost of a typical 29-clause contract    | about $0.06            |
+| Metric                                  | Result                                    |
+| --------------------------------------- | ----------------------------------------- |
+| Risky clauses detected (red/yellow)     | 28 / 28 in 9 of 10 runs, 27 / 28 once     |
+| Compliant clauses without a false alarm | 33–36 / 37                                |
+| Out-of-scope clauses recognized         | 6–7 / 8                                   |
+| Overall (ambiguous clauses excluded)    | 67–70 / 73 over 10 runs (68.4 on average) |
+| Same label in all 10 runs               | 71 / 78                                   |
+| Suggestions that remove the problem     | 23 / 23                                   |
+| Time for a 60-clause contract           | 16.6 s                                    |
+| Cost of a typical 29-clause contract    | about $0.06                               |
 
 The labels were made by me from the text of the law and have not yet been reviewed by a lawyer;
 the remaining disagreements are listed in EXPERIMENTS.md.

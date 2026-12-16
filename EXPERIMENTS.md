@@ -289,9 +289,40 @@ Overall accuracy per run: 69, 69, 68 and 67 / 73. Risk detection: 28/28 in every
 
 **Result:**
 
-- No risky clause was missed in any run. All three detection changes go the same way: a clause labelled compliant got an extra warning in some runs (template Genel 19, Özel 4, Özel 7). For a tenant this is the less harmful direction.
+- No risky clause was missed in these four runs (but see Experiment 10b). All three detection changes go the same way: a clause labelled compliant got an extra warning in some runs (template Genel 19, Özel 4, Özel 7). For a tenant this is the less harmful direction.
 - Genel 19 (TBK 321), Özel 7 (TBK 302) and Genel 9 (TBK 317/319, red in every run) concern rules the parties may change ("aksi kararlaştırılmadıkça"). The model sometimes treats a clause that departs from the default rule as unlawful. Part of this may be a labelling question, since some housing provisions cannot be changed against the tenant and others can; these clauses go to the lawyer review.
 - site_konut Genel 1 is the known retrieval miss (TBK 301 is not among the candidates); in one run the model still answered green.
 - The same variation explains why the live site gave slightly different counts for one 60-clause contract (24/1/30/5, 23/2/29/6, 25/0/30/5).
 
 **Decision:** Keep the settings and report accuracy as a range over runs (67–69 / 73). Options for later, each to be measured before it is adopted: a prompt rule for provisions the parties may change (after the lawyer review), majority voting for borderline clauses (more calls per analysis), or a lower temperature (Google recommends the default 1.0 for Gemini 3, so only if it measurably helps).
+
+## Experiment 10b: Ten runs and a simulated majority vote
+
+**Question:** How stable are the labels over more runs, and would answering each clause with a majority vote of several analyses be worth its cost?
+
+**Setup:** Six more runs with the same settings (`low-run4` to `low-run9`), ten in total. The majority vote is simulated from the saved runs with no extra API call: every combination of 3 runs (120) or 5 runs (252) is voted, and a tie goes to the more cautious label (red, then yellow, out of scope, green).
+
+| Result                    | Clauses |
+| ------------------------- | ------- |
+| Same label in all 10 runs | 71 / 78 |
+| Flagged in some runs only | 5       |
+| Red ↔ yellow              | 1       |
+| Green ↔ out of scope      | 1       |
+
+Overall accuracy per run: 67–70 / 73 (68.4 on average). Risk detection: 28/28 in nine runs, 27/28 in one.
+
+| Analyses per clause | Expected correct | Stability | Calls |
+| ------------------- | ---------------- | --------- | ----- |
+| 1 (today)           | 68.4 / 73        | 97.4%     | 1x    |
+| Vote of 3           | 68.8 / 73        | 98.2%     | 3x    |
+| Vote of 5           | 68.9 / 73        | 98.9%     | 5x    |
+
+**Result:**
+
+- Four runs had hidden a rare miss. In one run of ten, emlak_ofisi 6 (an eviction undertaking signed together with the contract, TBK 352) was answered out of scope: the model said TBK 352 was not among the candidates, although it was and the other nine runs cited it. One miss in 280 analyses of risky clauses.
+- Most errors are systematic, not random: Genel 9, Genel 21 and site_konut Genel 10 are wrong in every run (about 3 points), while the variation between runs costs about 1–2 points.
+- Template Özel 4 (a 10-day limit and a "technical impossibility" exception on the landlord's repair duty, TBK 306) was flagged in 6 of 10 runs although labelled compliant. It joins Genel 9, Genel 19, Özel 6 and Özel 7 on the list for the lawyer review.
+- A vote of 3 adds 0.4 expected correct answers and 0.8 points of stability for three times the calls; a vote of 5 hardly more.
+- The score checks labels, not articles: site_konut Genel 1 is sometimes scored correct (green) while citing TBK 334 instead of 301, because retrieval does not find TBK 301 for it.
+
+**Decision:** No majority vote. The effort goes to the systematic errors instead: the lawyer review of the borderline labels, recognizing general references and Condominium Law clauses as out of scope, and the TBK 301 retrieval miss. A cheaper safety net to test later: analyzing a clause a second time only when the first answer is "out of scope".
