@@ -23,6 +23,7 @@ from app.contract import (
 )
 from app.extraction import MAX_FILE_BYTES, ExtractionError, extract_text
 from app.gemini_client import TEXT_MODEL, AIServiceUnavailable
+from app.result_cache import ResultCache
 from app.retrieval import LawRetriever
 
 # ---------- Limits (protect the API quota and our budget) ----------
@@ -36,6 +37,11 @@ EXTRACT_RATE_LIMIT_PER_IP = os.getenv("EXTRACT_RATE_LIMIT_PER_IP", "30/hour")
 # Site-wide ceiling per day. With a paid API this is also the ceiling of what abuse can cost
 # in a day (about 25 x the cost of one analysis, see the token log lines).
 DAILY_ANALYSIS_LIMIT = int(os.getenv("DAILY_ANALYSIS_LIMIT", "25"))
+
+# Recent results kept in memory, so the same contract analyzed again shows the same report
+# (masked results only, never on disk; see app/result_cache.py and the privacy page).
+RESULT_CACHE_ENTRIES = int(os.getenv("RESULT_CACHE_ENTRIES", "50"))
+RESULT_CACHE_SECONDS = int(os.getenv("RESULT_CACHE_SECONDS", "3600"))
 
 # Number of proxies in front of the server that append to X-Forwarded-For: 0 locally, set on the host.
 TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "0"))
@@ -142,7 +148,9 @@ async def lifespan(app: FastAPI):
     # Runs once at startup: load the law articles and their vectors, then serve requests.
     app.state.retriever = LawRetriever()
     app.state.daily_budget = DailyBudget(DAILY_ANALYSIS_LIMIT)
+    app.state.result_cache = ResultCache(RESULT_CACHE_ENTRIES, RESULT_CACHE_SECONDS)
     yield
+
 
 
 def client_ip(request: Request):
@@ -238,6 +246,7 @@ def analyze(request: Request, body: AnalyzeRequest):
             quick=True,            # short retries: users should not wait minutes
             use_fallback=True,     # try the fallback model if the main one is unavailable
             cache_queries=False,   # never write a user's contract text to disk
+            result_cache=request.app.state.result_cache,
         )
     except ContractTooLong:
         raise HTTPException(

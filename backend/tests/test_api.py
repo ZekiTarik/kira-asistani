@@ -191,21 +191,54 @@ def test_rejects_documents_that_are_not_rental_contracts(client, monkeypatch):
 
 # ---------- which model answered ----------
 
+def answered_by(model):
+    """A fake LLM whose answers say which model gave them."""
+    def fake(prompt, *args, **kwargs):
+        response = fake_generate_json(prompt, *args, **kwargs)
+        response.model_version = model
+        return response
+    return fake
+
+
 def test_report_says_when_the_fallback_model_answered(client, monkeypatch):
-    def answered_by(model):
-        def fake(prompt, *args, **kwargs):
-            response = fake_generate_json(prompt, *args, **kwargs)
-            response.model_version = model
-            return response
-        return fake
-
-    monkeypatch.setattr(analysis, "generate_json", answered_by(main.TEXT_MODEL))
-    assert client.post("/analyze", json={"text": CONTRACT}).json()["fallback_used"] is False
-
     monkeypatch.setattr(analysis, "generate_json", answered_by("gemini-3.5-flash-lite"))
     assert client.post("/analyze", json={"text": CONTRACT}).json()["fallback_used"] is True
 
+    # Answers of the fallback model are not cached, so the main model answers the same contract again.
+    monkeypatch.setattr(analysis, "generate_json", answered_by(main.TEXT_MODEL))
+    assert client.post("/analyze", json={"text": CONTRACT}).json()["fallback_used"] is False
 
+
+# ---------- result cache ----------
+
+def test_same_contract_again_gives_the_same_report_without_calling_the_model(client, monkeypatch):
+    calls = []
+
+    def counting(prompt, *args, **kwargs):
+        calls.append(prompt)
+        return answered_by(main.TEXT_MODEL)(prompt, *args, **kwargs)
+
+    monkeypatch.setattr(analysis, "generate_json", counting)
+    first = client.post("/analyze", json={"text": CONTRACT}).json()
+    second = client.post("/analyze", json={"text": CONTRACT}).json()
+
+    assert second == first
+    assert len(calls) == 1  # one batch for the first analysis, none for the second
+
+
+def test_cached_report_shows_each_users_own_personal_data(client, monkeypatch):
+    monkeypatch.setattr(analysis, "generate_json", answered_by(main.TEXT_MODEL))
+    client.post("/analyze", json={"text": CONTRACT})
+
+    def must_not_be_called(*args, **kwargs):
+        raise AssertionError("the masked text is the same, so the cached result must be used")
+
+    monkeypatch.setattr(analysis, "generate_json", must_not_be_called)
+    other_person = CONTRACT.replace("12345678901", "10987654321")
+    third = client.post("/analyze", json={"text": other_person}).json()["clauses"][2]
+
+    assert "10987654321" in third["text"]
+    assert "12345678901" not in third["text"]
 
 
 def test_daily_budget_stops_analyses_for_the_day(client):

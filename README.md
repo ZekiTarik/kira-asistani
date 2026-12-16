@@ -54,6 +54,8 @@ the remaining disagreements are listed in EXPERIMENTS.md.
 
 ## Privacy and abuse protection
 
+- No user accounts, and contracts are never written to disk or a database. So that the same contract shows the
+  same report when analyzed again, the masked report is kept in memory for at most an hour.
 - No user accounts, and contracts are never stored: the text is processed in memory and discarded.
 - Personal data is masked before the text is sent to the AI; user text is never cached or logged.
 - The Gemini API is used on the paid tier, where prompts are not used to improve Google's products.

@@ -18,11 +18,11 @@ const FLOW = [
   },
   {
     title: "Gizlenmiş metin Google’a gönderilir",
-    text: "Maddeleri kanunla karşılaştırmak için gizlenmiş metin Google’ın Gemini yapay zekâ servisine gönderilir. Bu demo Gemini’nin ücretsiz katmanını kullanır; Google’ın şartlarına göre ücretsiz katmana gönderilen içerik Google ürünlerini geliştirmek için kullanılabilir ve insanlar tarafından okunabilir.",
+    text: "Maddeleri kanunla karşılaştırmak için gizlenmiş metin Google’ın Gemini yapay zekâ servisine gönderilir. Kira Asistanı Gemini’nin ücretli katmanını kullanır; Google’ın şartlarına göre bu katmanda gönderilen içerik Google ürünlerini geliştirmek için kullanılmaz, yalnızca kötüye kullanımı tespit etmek için sınırlı bir süre kayıt altında tutulur.",
   },
   {
-    title: "Hiçbir şey kaydedilmez",
-    text: "Sözleşme metniniz ve raporunuz veritabanına yazılmaz; sayfayı kapattığınızda kaybolur. Sunucu kayıtlarında yalnızca hata ve süre bilgileri tutulur, sözleşme metni tutulmaz.",
+    title: "Diske hiçbir şey yazılmaz",
+    text: "Sözleşme metniniz ve raporunuz veritabanına ya da diske yazılmaz. Aynı metni tekrar incelediğinizde aynı raporu görmeniz için, kişisel bilgileri gizlenmiş rapor en fazla bir saat sunucunun belleğinde tutulur ve sonra silinir. Sunucu kayıtlarında yalnızca hata ve süre bilgileri tutulur, sözleşme metni tutulmaz.",
   },
 ];
 

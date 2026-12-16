@@ -249,7 +249,7 @@ export default function Analyzer({ intro, specimen }: { intro: React.ReactNode; 
             </div>
 
             <p id="privacy-note" className="mt-2 max-w-lg text-sm leading-relaxed text-ink-soft">
-              Yüklediğiniz dosya ve sözleşme metni saklanmaz. Kimlik numarası, IBAN, telefon, e-posta ve taraf
+              Yüklediğiniz dosya ve sözleşme metni diske kaydedilmez. Kimlik numarası, IBAN, telefon, e-posta ve taraf
               alanlarındaki isim ve adresler yapay zekâya gönderilmeden önce gizlenir.
             </p>
           </form>
