@@ -8,7 +8,7 @@ import re
 
 import pytest
 
-from app.contract import looks_like_rental_contract, split_into_clauses
+from app.contract import looks_like_commercial_lease, looks_like_rental_contract, split_into_clauses
 from app.gemini_client import BACKEND_DIR
 from app.masking import mask_personal_data
 from experiments.suggestions import check_suggestion
@@ -70,3 +70,9 @@ def test_removing_a_clause_passes_only_where_allowed():
     assert check_suggestion(removal, {"requires": [["banka"]], "forbids": [], "removal_ok": False}) == [
         "missing: banka"
     ]
+
+
+
+@pytest.mark.parametrize("contract", CONTRACTS, ids=lambda c: c["name"])
+def test_residential_contract_is_not_taken_for_a_commercial_lease(contract):
+    assert not looks_like_commercial_lease(contract["text"])

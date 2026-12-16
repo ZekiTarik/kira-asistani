@@ -30,6 +30,17 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
         </p>
       )}
 
+      {result.commercial_lease && (
+        <p
+          role="note"
+          className="mt-5 max-w-2xl border-l-[3px] border-highlight bg-sheet px-4 py-3 text-sm leading-relaxed"
+        >
+          <span className="font-semibold text-amber-ink">İşyeri kira sözleşmesine benziyor. </span>
+          Kira Asistanı konut kiraları için tasarlandı. Konut ve çatılı işyerleri için ortak olan kurallar
+          değerlendirildi, ancak vergi (stopaj, KDV) ve ticari hükümler bu raporun kapsamı dışında.
+        </p>
+      )}
+
       <div role="group" aria-label="Maddeleri filtrele" className="mt-6 flex flex-wrap gap-2">
         <FilterButton active={filter === "all"} onClick={() => setFilter("all")}>
           Tümü <span className="text-ink-soft">{clauses.length}</span>

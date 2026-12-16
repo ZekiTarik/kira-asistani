@@ -16,9 +16,9 @@ const albertSans = Albert_Sans({
   subsets: ["latin", "latin-ext"],
 });
 
-const TITLE = "Kira Asistanı: Kira sözleşmenizi kanunla karşılaştırın";
+const TITLE = "Kira Asistanı: Konut kira sözleşmenizi kanunla karşılaştırın";
 const DESCRIPTION =
-  "Kira sözleşmenizdeki maddeleri Türk Borçlar Kanunu ile karşılaştırır, kanuna aykırı olanları işaretler ve yerine ne yazılabileceğini gösterir.";
+  "Ev kiralarken imzalayacağınız sözleşmenin maddelerini Türk Borçlar Kanunu ile karşılaştırır, kanuna aykırı olanları işaretler ve yerine ne yazılabileceğini gösterir.";
 
 export const metadata: Metadata = {
   // Base for absolute links in the preview cards (WhatsApp, LinkedIn need full addresses).
