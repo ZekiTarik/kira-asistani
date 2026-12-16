@@ -97,6 +97,33 @@ def test_thinking_level_is_sent_only_when_set(monkeypatch):
 
 
 
+def test_temperature_and_seed_are_sent_only_when_set(monkeypatch):
+    configs = []
+
+    def fake_generate_content(model, contents, config):
+        configs.append(config)
+        return SimpleNamespace(model_version=model)
+
+    monkeypatch.setattr(gemini_client.client.models, "generate_content", fake_generate_content)
+
+    monkeypatch.setattr(gemini_client, "TEMPERATURE", None)
+    monkeypatch.setattr(gemini_client, "SEED", None)
+    generate_json("prompt", "system", None)
+    monkeypatch.setattr(gemini_client, "TEMPERATURE", 0.0)
+    monkeypatch.setattr(gemini_client, "SEED", 42)
+    generate_json("prompt", "system", None)
+
+    assert configs[0].temperature is None and configs[0].seed is None  # the model's defaults
+    assert configs[1].temperature == 0.0 and configs[1].seed == 42
+
+
+def test_optional_number_setting():
+    assert gemini_client.optional_number("", float) is None
+    assert gemini_client.optional_number(None, int) is None
+    assert gemini_client.optional_number("0.5", float) == 0.5
+    assert gemini_client.optional_number("42", int) == 42
+
+
 
 def test_token_usage_is_logged(monkeypatch, caplog):
     def fake_generate_content(model, contents, config):

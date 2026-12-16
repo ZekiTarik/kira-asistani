@@ -326,3 +326,25 @@ Overall accuracy per run: 67–70 / 73 (68.4 on average). Risk detection: 28/28 
 - The score checks labels, not articles: site_konut Genel 1 is sometimes scored correct (green) while citing TBK 334 instead of 301, because retrieval does not find TBK 301 for it.
 
 **Decision:** No majority vote. The effort goes to the systematic errors instead: the lawyer review of the borderline labels, recognizing general references and Condominium Law clauses as out of scope, and the TBK 301 retrieval miss. A cheaper safety net to test later: analyzing a clause a second time only when the first answer is "out of scope".
+
+## Experiment 12: Temperature 0 and a fixed seed
+
+**Question:** Do a temperature of 0 and a fixed seed make repeated analyses agree more often, without losing accuracy? Google recommends keeping Gemini 3 at its default temperature of 1.0, so quality was checked as well.
+
+**Setup:** The settings of Experiment 10b plus `temperature=0` and `seed=42`; five runs of the 78 labelled clauses (`low-t0-s42`, `low-t0-s42-run2` to `-run5`). To compare like with like, the old setting is summarized over every set of five of its ten runs.
+
+|                                  | Temperature 1.0 (default)             | Temperature 0, seed 42       |
+| -------------------------------- | ------------------------------------- | ---------------------------- |
+| Same label in 5 runs             | 72.4 / 78 on average (71–75)          | 74 / 78                      |
+| Two analyses agree on a clause   | 96.2%                                 | 97.7%                        |
+| Overall accuracy per run         | 67–70 / 73 (68.4 on average, 10 runs) | 68–70 / 73 (69.2 on average) |
+| Risk detection                   | 28/28 in 9 of 10 runs                 | 28/28 in all 5 runs          |
+| Suggestions that pass the checks | 23/23 (21/22 in one run)              | 23/23 in all 5 runs          |
+
+**Result:**
+
+- Disagreements between two analyses fell by about 40%, with no loss of accuracy or suggestion quality. Output lengths and times stayed normal (no repetition loops).
+- The answers are still not deterministic: no explanation was word for word the same in all five runs, and four clauses still changed label (Genel 16 in 2 of 5 runs, Özel 4, Özel 6, site_konut Genel 1).
+- For a 30-clause contract analyzed twice, the chance that at least one label differs drops from roughly 70% to roughly 50%. A setting alone cannot promise the same report for the same contract.
+
+**Decision:** Temperature 0 and seed 42 become the defaults (`GEMINI_TEMPERATURE`, `GEMINI_SEED`; an empty value restores the model's own). Showing the same report for the same contract needs a short-lived cache of results (next change).
