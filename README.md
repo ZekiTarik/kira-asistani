@@ -36,7 +36,7 @@ Every design choice is backed by a measurement: see [EXPERIMENTS.md](EXPERIMENTS
 ## Measured results
 
 On a test set of 3 synthetic contracts with 78 hand-labeled clauses
-([Experiments 6–12](EXPERIMENTS.md)):
+([Experiments 6–13](EXPERIMENTS.md)):
 
 | Metric                                  | Result                                   |
 | --------------------------------------- | ---------------------------------------- |
@@ -44,6 +44,7 @@ On a test set of 3 synthetic contracts with 78 hand-labeled clauses
 | Compliant clauses without a false alarm | 34–36 / 37                               |
 | Out-of-scope clauses recognized         | 6 / 8                                    |
 | Overall (ambiguous clauses excluded)    | 68–70 / 73 over 5 runs (69.2 on average) |
+| Cites one of the expected TBK articles  | 63 / 65 (97%)                            |
 | Same label in all 5 runs                | 74 / 78                                  |
 | Suggestions that remove the problem     | 23 / 23                                  |
 | Time for a 60-clause contract           | 16.6 s                                   |

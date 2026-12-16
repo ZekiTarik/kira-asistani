@@ -109,13 +109,20 @@ class Scoreboard:
 
     def __init__(self):
         self.counts = {label: [0, 0] for label in ACCEPTED_RISKS}  # [correct, total]
+        # Clauses that cite at least one of their expected articles: [cites one, clauses with expected articles].
+        # A right label for the wrong legal reason misleads the user too (Experiment 13).
+        self.grounding = [0, 0]
 
-    def score(self, label, risk):
+    def score(self, label, risk, expected_articles=None, cited=None):
         """Records one answer and returns the mark to print: ✓, ✗ or – (not scored)."""
         accepted = ACCEPTED_RISKS.get(label)
         if accepted is None:
             return "–"
         self.counts[label][1] += 1
+        if expected_articles:
+            self.grounding[1] += 1
+            if set(cited or []) & set(expected_articles):
+                self.grounding[0] += 1
         if risk in accepted:
             self.counts[label][0] += 1
             return "✓"
@@ -129,3 +136,6 @@ class Scoreboard:
             total_correct += correct
             total += count
         print(f"  {'Overall':<42} {total_correct}/{total}  (ambiguous clauses excluded)")
+        grounded, with_articles = self.grounding
+        if with_articles:
+            print(f"  {'Cites an expected article':<42} {grounded}/{with_articles}")

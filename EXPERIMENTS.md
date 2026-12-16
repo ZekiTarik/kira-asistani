@@ -6,6 +6,12 @@ and every experiment can be re-run with the scripts in `backend/experiments/`.
 
 > 🇹🇷 Bu dosya, projedeki her tasarım kararının dayandığı ölçümleri kaydeder.
 
+## Evaluation rules
+
+- The 78 labelled clauses are the development set: prompts and settings are tuned on them.
+- A held-out set is collected only after the system is frozen, labelled blind by people (not by the AI that tunes the prompts), and measured once. Its result is reported as it is; any change made after looking at it is reported separately, as "after tuning".
+- Every result names the model, prompt version and settings it was measured with.
+
 ## Experiment 1 — Local embedding models and chunking (3 Dec 2026)
 
 **Question:** Which embedding model best finds the right TBK article for a contract sentence?
@@ -348,3 +354,16 @@ Overall accuracy per run: 67–70 / 73 (68.4 on average). Risk detection: 28/28 
 - For a 30-clause contract analyzed twice, the chance that at least one label differs drops from roughly 70% to roughly 50%. A setting alone cannot promise the same report for the same contract.
 
 **Decision:** Temperature 0 and seed 42 become the defaults (`GEMINI_TEMPERATURE`, `GEMINI_SEED`; an empty value restores the model's own). Showing the same report for the same contract needs a short-lived cache of results (next change).
+
+## Experiment 13: Does a right label cite the right article?
+
+**Question:** A label can be right for the wrong legal reason, which misleads a user as much as a wrong label. How often does the answer cite one of the articles the clause is expected to rest on?
+
+**Setup:** `eval_contracts` now counts, for every scored clause with expected articles (65 of the 73), whether the cited articles include at least one of them, and lists clauses with the right label but other articles. Measured on the five saved runs of Experiment 12 (temperature 0, seed 42), with no API call.
+
+**Result:** 63 / 65 in every run (97%); risky clauses 27 / 28. The same two clauses each time:
+
+- Template Genel 14 (meters to be transferred within 15 days, otherwise "a reason for eviction"): red in every run, as labelled, but citing TBK 315/316 (notice before termination) instead of TBK 354 (the grounds for eviction cannot be changed against the tenant) and TBK 341.
+- site_konut Genel 1: the known retrieval miss. TBK 301 is not among the candidates, so the answer cites no article.
+
+**Decision:** Grounding is reported in every evaluation from now on. Both clauses go to the targeted fixes; the grounding of Genel 14 is also on the list for the lawyer.

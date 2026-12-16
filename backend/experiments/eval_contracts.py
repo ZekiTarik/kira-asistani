@@ -159,6 +159,7 @@ def main():
 
     overall = Scoreboard()
     misses = []
+    other_articles = []  # right label, but none of the expected articles cited
     for contract in contracts:
         scoreboard = Scoreboard()
         seconds = None
@@ -167,10 +168,13 @@ def main():
             if record is None:
                 continue
             seconds = record.get("contract_seconds", seconds)
-            mark = scoreboard.score(clause["risk_label"], record["risk"])
-            overall.score(clause["risk_label"], record["risk"])
+            articles = (clause["expected_articles"], record["cited_articles"])
+            mark = scoreboard.score(clause["risk_label"], record["risk"], *articles)
+            overall.score(clause["risk_label"], record["risk"], *articles)
             if mark == "✗":
                 misses.append((contract["name"], clause, record))
+            elif mark == "✓" and clause["expected_articles"] and not set(articles[0]) & set(articles[1]):
+                other_articles.append((contract["name"], clause, record))
         timing = f"{seconds} s" if seconds is not None else "time not recorded"
         print(f"--- {contract['name']} ({len(contract['clauses'])} clauses, {timing}) ---")
         scoreboard.print_summary()
@@ -186,6 +190,14 @@ def main():
             if clause.get("reason"):
                 print(f"   label reason: {clause['reason']}")
             print(f"   model said:   {record['explanation']}\n")
+
+
+
+    if other_articles:
+        print("\nRight label, other articles:")
+        for name, clause, record in other_articles:
+            print(f"~ {name} / {clause['clause_id']}: expected {clause['expected_articles']}, "
+                  f"cited {record['cited_articles']}")
 
 
 if __name__ == "__main__":
