@@ -35,7 +35,7 @@ Every design choice is backed by a measurement: see [EXPERIMENTS.md](EXPERIMENTS
 
 ## Measured results
 
-On a test set of 3 synthetic contracts with 78 hand-labeled clauses
+On the development set, first 3 synthetic contracts with 78 hand-labeled clauses
 ([Experiments 6–13](EXPERIMENTS.md)):
 
 | Metric                                  | Result                                   |
@@ -50,6 +50,11 @@ On a test set of 3 synthetic contracts with 78 hand-labeled clauses
 | Time for a 60-clause contract           | 16.6 s                                   |
 | Cost of a typical 29-clause contract    | about $0.06                              |
 
+Since [Experiment 14](EXPERIMENTS.md) the development set has 100 clauses: 22 new clauses quoted
+or adapted from Court of Cassation decisions or written from the statute, for rules the first 78
+did not cover. With the final labels, all 11 new risky clauses were detected, none of the 7 new
+compliant clauses got a false alarm, and every risky clause in all four contracts (39/39) was flagged.
+
 The labels were made by me from the text of the law and have not yet been reviewed by a lawyer;
 the remaining disagreements are listed in EXPERIMENTS.md.
 
@@ -57,7 +62,6 @@ the remaining disagreements are listed in EXPERIMENTS.md.
 
 - No user accounts, and contracts are never written to disk or a database. So that the same contract shows the
   same report when analyzed again, the masked report is kept in memory for at most an hour.
-- No user accounts, and contracts are never stored: the text is processed in memory and discarded.
 - Personal data is masked before the text is sent to the AI; user text is never cached or logged.
 - The Gemini API is used on the paid tier, where prompts are not used to improve Google's products.
 - Rate limits per client (5 analyses per hour) and a site-wide daily cap (25 analyses) put a known
