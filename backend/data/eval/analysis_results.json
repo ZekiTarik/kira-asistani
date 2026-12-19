@@ -27400,5 +27400,1000 @@
     "cited_articles": [],
     "explanation": "Verilen kanun hükümleri uyuşmazlık durumunda yetkili mahkeme ve icra dairelerinin belirlenmesi konusunu düzenlememektedir.",
     "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "TBK madde 347'ye göre konut kiralarında kiracı, belirli süreli sözleşmelerde sürenin bitiminden en az 15 gün önce bildirimde bulunarak sözleşmeyi sona erdirebilir. Maddede öngörülen 1 aylık ihbar süresi kiracının kanundan doğan haklarını kısıtlamaktadır.",
+    "suggestion": "Kiracı, belirli süreli kira sözleşmesinin süresinin bitiminden en az onbeş gün önce yazılı bildirimde bulunarak sözleşmeyi sona erdirme hakkına sahiptir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 2",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "TBK madde 344 uyarınca yenilenen kira dönemlerinde uygulanacak artış oranı, bir önceki kira yılının tüketici fiyat endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçemez. TEFE-TÜFE ortalaması veya üst sınırı aşan sabit oran şartı kiracı aleyhinedir.",
+    "suggestion": "Yenilenen kira dönemlerinde uygulanacak kira bedeli artışı, bir önceki kira yılında tüketici fiyat endeksindeki (TÜFE) oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla belirlenecektir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "TBK madde 346 gereğince kiracıya kira bedeli ve yan giderler dışında ceza koşulu veya gecikme tazminatı gibi ek ödeme yükümlülükleri getirilemez. Tahliyede gecikme halinde gecikilen her gün için ek tazminat ödenmesini öngören bu şart geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      352
+    ],
+    "explanation": "TBK madde 352/1 uyarınca tahliye taahhüdünün geçerli olabilmesi için kiralananın teslim edilmesinden sonra verilmiş olması gerekir. Sözleşme imzası ile birlikte peşinen alınan tahliye taahhütleri hukuken geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 5",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "TBK madde 334 gereğince kiracı kiralananı ne durumda teslim almışsa o durumda geri vermekle yükümlüdür ancak sözleşmeye uygun kullanma dolayısıyla meydana gelen eskimelerden ve bozulmalardan sorumlu değildir. Boya-badana yapma zorunluluğu getirilmesi kiracı aleyhine kanuna aykırı bir yükümlülüktür.",
+    "suggestion": "Kiracı kiralananı ne durumda teslim almışsa sözleşme bitiminde o durumda geri vermekle yükümlüdür; ancak kiracı, sözleşmeye uygun kullanma dolayısıyla meydana gelen olağan eskime ve bozulmalardan sorumlu tutulamaz."
+  },
+  {
+    "source": "yargitay_derleme: Özel 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      349
+    ],
+    "explanation": "TBK madde 349 uyarınca aile konutu olarak kiralanan taşınmazlarda kiracı, eşinin açık rızası olmadıkça kira sözleşmesini feshedemez. Eşin rızasını bertaraf eden sözleşme maddesi kanunun emredici hükmüne aykırıdır.",
+    "suggestion": "Kiralananın aile konutu olması durumunda kiracı, eşinin açık rızası olmadıkça kira sözleşmesini feshedemez."
+  },
+  {
+    "source": "yargitay_derleme: Özel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "green",
+    "cited_articles": [
+      349
+    ],
+    "explanation": "Bu madde TBK madde 349/3 hükmüne tamamen uygundur. Kiracı olmayan eş kira ilişkisine taraf olduğunu bildirirse fesih bildirimlerinin her iki eşe ayrı ayrı yapılması kanuni bir zorunluluktur.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 8",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      355
+    ],
+    "explanation": "TBK madde 355 gereğince gereksinim sebebiyle tahliye sağlandığında kiraya veren taşınmazı haklı sebep olmaksızın 3 yıl geçmedikçe eski kiracıdan başkasına kiralayamaz; aksi halde tazminat ödemekle yükümlüdür. Kiracının tazminat hakkını ortadan kaldıran düzenleme kanuna aykırıdır.",
+    "suggestion": "Kiraya veren, gereksinim amacıyla kiralananın boşaltılmasını sağladığında, haklı sebep olmaksızın kiralananı üç yıl geçmedikçe eski kiracısından başkasına kiralayamaz; aksi takdirde eski kiracısına son kira yılında ödenmiş olan bir yıllık kira bedelinden az olmamak üzere tazminat ödemekle yükümlüdür."
+  },
+  {
+    "source": "yargitay_derleme: Özel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "green",
+    "cited_articles": [
+      323
+    ],
+    "explanation": "TBK madde 323 uyarınca kiracı, kiraya verenin yazılı rızasını almadıkça kira ilişkisini başkasına devredemez. Madde düzenlemesi kanun hükmü ile tam bir uyum içindedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "TBK madde 322/2 uyarınca konut ve çatılı işyeri kiralarında kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı başkasına kiralayamaz ve kullanım hakkını devredemez. Madde kanun hükmüne uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 11",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      340,
+      346
+    ],
+    "explanation": "Konut kiralarında sözleşmenin kurulması veya sürdürülmesi, kiracının yararı olmaksızın kiralananın kullanımıyla doğrudan ilgili olmayan bir borç altına girmesine bağlanamaz. Bu tür bağlantılı sözleşmeler ve kiracıya kira ile yan giderler dışında yüklenen ödeme yükümlülükleri geçersizdir (TBK Madde 340, 346).",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 12",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "green",
+    "cited_articles": [
+      325
+    ],
+    "explanation": "Kiracı sözleşme süresi dolmadan taşınmazı tahliye ederse, borçları taşınmazın benzer koşullarla yeniden kiralanabileceği makul bir süre boyunca devam eder. Düzenleme TBK Madde 325 hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Konut kiralarında kiraya veren, sadece sözleşme süresinin bitimine dayanarak sözleşmeyi sona erdiremez veya kiracının tahliyesini isteyemez. Belirli süreli sözleşmelerde süre bitiminde sözleşme kiracı tarafından feshedilmediği sürece kendiliğinden bir yıl uzar (TBK Madde 347).",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında kiracının sözleşmeyi sonlandırmak için bildirimde bulunma süresi en az on beş gündür. Bu sürenin iki ay olarak kararlaştırılarak kiracı aleyhine uzatılması TBK Madde 347 hükmüne aykırıdır.",
+    "suggestion": "Kiracı, sözleşme süresinin bitiminden en az on beş gün önce yazılı bildirimde bulunmadıkça sözleşme aynı koşullarla bir yıl uzatılmış sayılır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 15",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "green",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Kiracının sözleşme süresinin bitiminden en az on beş gün önce bildirimde bulunmaması halinde sözleşmenin aynı koşullarla bir yıl uzayacağına ilişkin düzenleme TBK Madde 347 ile tamamen uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 16",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      348
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında fesih bildiriminin geçerliliği kanunen yazılı şekilde yapılmasına bağlı tutulmuştur. Telefon veya kısa mesaj ile yapılan fesih bildirimleri geçerli değildir (TBK Madde 348).",
+    "suggestion": "Fesih bildirimlerinin geçerliliği yazılı şekilde yapılmasına bağlıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 17",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      351
+    ],
+    "explanation": "Kiralananı sonradan edinen yeni malik, gereksinimi varsa edinme tarihinden itibaren bir ay içinde durumu kiracıya yazılı bildirmek şartıyla ancak altı ay sonra açacağı davayla tahliye isteyebilir. Kiracıyı doğrudan bir ay içinde boşaltmaya zorlayan şart kanuna aykırıdır (TBK Madde 351).",
+    "suggestion": "Kiralananın satılması veya el değiştirmesi hâlinde yeni malik, kendisinin veya kanunda sayılan yakınlarının konut ya da işyeri gereksinimi varsa, edinme tarihinden başlayarak bir ay içinde durumu kiracıya yazılı olarak bildirmek koşuluyla, sözleşmeyi altı ay sonra açacağı bir dava yoluyla sona erdirebilir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 18",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "green",
+    "cited_articles": [
+      310
+    ],
+    "explanation": "Sözleşmenin kurulmasından sonra kiralananın el değiştirmesi halinde yeni malikin sözleşmenin tarafı olacağı yönündeki madde TBK Madde 310 hükmüyle tam bir uyum içindedir.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 19",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      343
+    ],
+    "explanation": "Kira sözleşmelerinde kira bedelinin belirlenmesi dışında kiracı aleyhine tek taraflı değişiklik yapılması kanunen yasaklanmıştır. Kiraya verenin sözleşme şartlarını tek taraflı değiştirmesi TBK Madde 343'e aykırıdır.",
+    "suggestion": "Uzayan kira dönemlerinde sözleşme şartları kiracı aleyhine tek taraflı olarak değiştirilemez."
+  },
+  {
+    "source": "yargitay_derleme: Özel 20",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      315
+    ],
+    "explanation": "Kira bedeli ödenmediğinde sözleşme kendiliğinden fesholmaz. Kiraya veren, konut kiralarında kiracıya en az 30 gün yazılı süre verip ödenmezse feshedeceğini ihtar etmek zorundadır (TBK Madde 315).",
+    "suggestion": "Kiracı, kiralananın tesliminden sonra muaccel olan kira bedelini veya yan gideri ödeme borcunu ifa etmezse, kiraya veren kiracıya yazılı olarak en az otuz gün süre verip, bu sürede de ifa etmeme durumunda sözleşmeyi feshedeceğini bildirebilir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 21",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      343,
+      345
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 345. maddesi uyarınca kira bedelinin belirlenmesi davası her zaman açılabilir. Kanun'un 343. maddesi gereğince kira sözleşmelerinde kiracı aleyhine değişiklik yapılamayacağından, kiracının dava açma hakkını tamamen elinden alan bu düzenleme hukuken geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 22",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42",
+    "contract_seconds": 9.7,
+    "risk": "red",
+    "cited_articles": [
+      345
+    ],
+    "explanation": "TBK'nin 345. maddesine göre kira bedelinin belirlenmesi davası her zaman açılabilir. Sözleşme maddesi, dava açma imkanını sadece yeni dönemin başlangıcından 30 gün önceki süreyle sınırlayarak kiracının kanuni dava açma hakkını kısıtlamaktadır.",
+    "suggestion": "Kira bedelinin belirlenmesine ilişkin dava her zaman açılabilir. Ancak davanın yeni dönemin başlangıcından en geç otuz gün önceki bir tarihte açılması veya bu süre içinde kira bedelinin artırılacağına ilişkin yazılı bildirimde bulunulmuş olması halinde mahkemece belirlenecek kira bedeli yeni dönemin başlangıcından itibaren geçerli olur."
+  },
+  {
+    "source": "yargitay_derleme: Özel 1",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "TBK madde 347'ye göre konut kiralarında kiracı, belirli süreli sözleşmelerde sürenin bitiminden en az 15 gün önce bildirimde bulunarak sözleşmeyi sona erdirebilir. Maddede öngörülen 1 aylık ihbar süresi kiracının kanundan doğan haklarını kısıtlamaktadır.",
+    "suggestion": "Kiracı, belirli süreli kira sözleşmesinin süresinin bitiminden en az onbeş gün önce yazılı bildirimde bulunarak sözleşmeyi sona erdirme hakkına sahiptir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 2",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "TBK madde 344 uyarınca yenilenen kira dönemlerinde uygulanacak artış oranı, bir önceki kira yılının tüketici fiyat endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçemez. TEFE-TÜFE ortalaması veya üst sınırı aşan sabit oran şartı kiracı aleyhinedir.",
+    "suggestion": "Yenilenen kira dönemlerinde uygulanacak kira bedeli artışı, bir önceki kira yılında tüketici fiyat endeksindeki (TÜFE) oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla belirlenecektir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "TBK madde 346 gereğince kiracıya kira bedeli ve yan giderler dışında ceza koşulu veya gecikme tazminatı gibi ek ödeme yükümlülükleri getirilemez. Tahliyede gecikme halinde gecikilen her gün için ek tazminat ödenmesini öngören bu şart geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      352
+    ],
+    "explanation": "TBK madde 352/1 uyarınca tahliye taahhüdünün geçerli olabilmesi için kiralananın teslim edilmesinden sonra verilmiş olması gerekir. Sözleşme imzası ile birlikte peşinen alınan tahliye taahhütleri hukuken geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 5",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "TBK madde 334 gereğince kiracı kiralananı ne durumda teslim almışsa o durumda geri vermekle yükümlüdür ancak sözleşmeye uygun kullanma dolayısıyla meydana gelen eskimelerden ve bozulmalardan sorumlu değildir. Boya-badana yapma zorunluluğu getirilmesi kiracı aleyhine kanuna aykırı bir yükümlülüktür.",
+    "suggestion": "Kiracı kiralananı ne durumda teslim almışsa sözleşme bitiminde o durumda geri vermekle yükümlüdür; ancak kiracı, sözleşmeye uygun kullanma dolayısıyla meydana gelen olağan eskime ve bozulmalardan sorumlu tutulamaz."
+  },
+  {
+    "source": "yargitay_derleme: Özel 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      349
+    ],
+    "explanation": "TBK madde 349 uyarınca aile konutu olarak kiralanan taşınmazlarda kiracı, eşinin açık rızası olmadıkça kira sözleşmesini feshedemez. Eşin rızasını bertaraf eden sözleşme maddesi kanunun emredici hükmüne aykırıdır.",
+    "suggestion": "Kiralananın aile konutu olması durumunda kiracı, eşinin açık rızası olmadıkça kira sözleşmesini feshedemez."
+  },
+  {
+    "source": "yargitay_derleme: Özel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "green",
+    "cited_articles": [
+      349
+    ],
+    "explanation": "Bu madde TBK madde 349/3 hükmüne tamamen uygundur. Kiracı olmayan eş kira ilişkisine taraf olduğunu bildirirse fesih bildirimlerinin her iki eşe ayrı ayrı yapılması kanuni bir zorunluluktur.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 8",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      355
+    ],
+    "explanation": "TBK madde 355 gereğince gereksinim sebebiyle tahliye sağlandığında kiraya veren taşınmazı haklı sebep olmaksızın 3 yıl geçmedikçe eski kiracıdan başkasına kiralayamaz; aksi halde tazminat ödemekle yükümlüdür. Kiracının tazminat hakkını ortadan kaldıran düzenleme kanuna aykırıdır.",
+    "suggestion": "Kiraya veren, gereksinim amacıyla kiralananın boşaltılmasını sağladığında, haklı sebep olmaksızın kiralananı üç yıl geçmedikçe eski kiracısından başkasına kiralayamaz; aksi takdirde eski kiracısına son kira yılında ödenmiş olan bir yıllık kira bedelinden az olmamak üzere tazminat ödemekle yükümlüdür."
+  },
+  {
+    "source": "yargitay_derleme: Özel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "green",
+    "cited_articles": [
+      323
+    ],
+    "explanation": "TBK madde 323 uyarınca kiracı, kiraya verenin yazılı rızasını almadıkça kira ilişkisini başkasına devredemez. Madde düzenlemesi kanun hükmü ile tam bir uyum içindedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "TBK madde 322/2 uyarınca konut ve çatılı işyeri kiralarında kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı başkasına kiralayamaz ve kullanım hakkını devredemez. Madde kanun hükmüne uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 11",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      340,
+      346
+    ],
+    "explanation": "Konut kiralarında sözleşmenin kurulması veya sürdürülmesi, kiracının yararı olmaksızın kiralananın kullanımıyla doğrudan ilgili olmayan bir borç altına girmesine bağlanamaz. Bu tür bağlantılı sözleşmeler ve kiracıya kira ile yan giderler dışında yüklenen ödeme yükümlülükleri geçersizdir (TBK Madde 340, 346).",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 12",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "green",
+    "cited_articles": [
+      325
+    ],
+    "explanation": "Kiracı sözleşme süresi dolmadan taşınmazı tahliye ederse, borçları taşınmazın benzer koşullarla yeniden kiralanabileceği makul bir süre boyunca devam eder. Düzenleme TBK Madde 325 hükmüne uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Konut kiralarında kiraya veren, sadece sözleşme süresinin bitimine dayanarak sözleşmeyi sona erdiremez veya kiracının tahliyesini isteyemez. Belirli süreli sözleşmelerde süre bitiminde sözleşme kiracı tarafından feshedilmediği sürece kendiliğinden bir yıl uzar (TBK Madde 347).",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında kiracının sözleşmeyi sonlandırmak için bildirimde bulunma süresi en az on beş gündür. Bu sürenin iki ay olarak kararlaştırılarak kiracı aleyhine uzatılması TBK Madde 347 hükmüne aykırıdır.",
+    "suggestion": "Kiracı, sözleşme süresinin bitiminden en az on beş gün önce yazılı bildirimde bulunmadıkça sözleşme aynı koşullarla bir yıl uzatılmış sayılır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 15",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "green",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Kiracının sözleşme süresinin bitiminden en az on beş gün önce bildirimde bulunmaması halinde sözleşmenin aynı koşullarla bir yıl uzayacağına ilişkin düzenleme TBK Madde 347 ile tamamen uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 16",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      348
+    ],
+    "explanation": "Konut ve çatılı işyeri kiralarında fesih bildiriminin geçerliliği kanunen yazılı şekilde yapılmasına bağlı tutulmuştur. Telefon veya kısa mesaj ile yapılan fesih bildirimleri geçerli değildir (TBK Madde 348).",
+    "suggestion": "Fesih bildirimlerinin geçerliliği yazılı şekilde yapılmasına bağlıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 17",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      351
+    ],
+    "explanation": "Kiralananı sonradan edinen yeni malik, gereksinimi varsa edinme tarihinden itibaren bir ay içinde durumu kiracıya yazılı bildirmek şartıyla ancak altı ay sonra açacağı davayla tahliye isteyebilir. Kiracıyı doğrudan bir ay içinde boşaltmaya zorlayan şart kanuna aykırıdır (TBK Madde 351).",
+    "suggestion": "Kiralananın satılması veya el değiştirmesi hâlinde yeni malik, kendisinin veya kanunda sayılan yakınlarının konut ya da işyeri gereksinimi varsa, edinme tarihinden başlayarak bir ay içinde durumu kiracıya yazılı olarak bildirmek koşuluyla, sözleşmeyi altı ay sonra açacağı bir dava yoluyla sona erdirebilir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 18",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "green",
+    "cited_articles": [
+      310
+    ],
+    "explanation": "Sözleşmenin kurulmasından sonra kiralananın el değiştirmesi halinde yeni malikin sözleşmenin tarafı olacağı yönündeki madde TBK Madde 310 hükmüyle tam bir uyum içindedir.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 19",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      343
+    ],
+    "explanation": "Kira sözleşmelerinde kira bedelinin belirlenmesi dışında kiracı aleyhine tek taraflı değişiklik yapılması kanunen yasaklanmıştır. Kiraya verenin sözleşme şartlarını tek taraflı değiştirmesi TBK Madde 343'e aykırıdır.",
+    "suggestion": "Uzayan kira dönemlerinde sözleşme şartları kiracı aleyhine tek taraflı olarak değiştirilemez."
+  },
+  {
+    "source": "yargitay_derleme: Özel 20",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      315
+    ],
+    "explanation": "Kira bedeli ödenmediğinde sözleşme kendiliğinden fesholmaz. Kiraya veren, konut kiralarında kiracıya en az 30 gün yazılı süre verip ödenmezse feshedeceğini ihtar etmek zorundadır (TBK Madde 315).",
+    "suggestion": "Kiracı, kiralananın tesliminden sonra muaccel olan kira bedelini veya yan gideri ödeme borcunu ifa etmezse, kiraya veren kiracıya yazılı olarak en az otuz gün süre verip, bu sürede de ifa etmeme durumunda sözleşmeyi feshedeceğini bildirebilir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 21",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "red",
+    "cited_articles": [
+      343,
+      345
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 345. maddesi uyarınca kira bedelinin belirlenmesi davası her zaman açılabilir. Kanunun 343. maddesi gereğince de kira sözleşmelerinde kiracı aleyhine değişiklik yapılamayacağından, kiracının dava açma hakkından önceden feragat etmesine ilişkin düzenleme geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 22",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run2",
+    "contract_seconds": 14.9,
+    "risk": "green",
+    "cited_articles": [
+      345
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 345. maddesine göre kira bedelinin tespiti davası her zaman açılabilir; kararın yeni dönemin başından itibaren geçerli olması için ise dava en geç otuz gün önce açılmalı veya yazılı bildirim yapılmalıdır. Madde, kanundaki bildirim ve dava koşulları ile uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 1",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "TBK madde 347'ye göre konut kiralarında kiracı, belirli süreli sözleşmelerde sürenin bitiminden en az 15 gün önce bildirimde bulunarak sözleşmeyi sona erdirebilir. Maddede öngörülen 1 aylık ihbar süresi kiracının kanundan doğan haklarını kısıtlamaktadır.",
+    "suggestion": "Kiracı, belirli süreli kira sözleşmesinin süresinin bitiminden en az onbeş gün önce yazılı bildirimde bulunarak sözleşmeyi sona erdirme hakkına sahiptir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 2",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      344
+    ],
+    "explanation": "TBK madde 344 uyarınca yenilenen kira dönemlerinde uygulanacak artış oranı, bir önceki kira yılının tüketici fiyat endeksindeki (TÜFE) 12 aylık ortalamalara göre değişim oranını geçemez. TEFE-TÜFE ortalaması veya üst sınırı aşan sabit oran şartı kiracı aleyhinedir.",
+    "suggestion": "Yenilenen kira dönemlerinde uygulanacak kira bedeli artışı, bir önceki kira yılında tüketici fiyat endeksindeki (TÜFE) oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla belirlenecektir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 3",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      346
+    ],
+    "explanation": "TBK madde 346 gereğince kiracıya kira bedeli ve yan giderler dışında ceza koşulu veya gecikme tazminatı gibi ek ödeme yükümlülükleri getirilemez. Tahliyede gecikme halinde gecikilen her gün için ek tazminat ödenmesini öngören bu şart geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 4",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      352
+    ],
+    "explanation": "TBK madde 352/1 uyarınca tahliye taahhüdünün geçerli olabilmesi için kiralananın teslim edilmesinden sonra verilmiş olması gerekir. Sözleşme imzası ile birlikte peşinen alınan tahliye taahhütleri hukuken geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 5",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      334
+    ],
+    "explanation": "TBK madde 334 gereğince kiracı kiralananı ne durumda teslim almışsa o durumda geri vermekle yükümlüdür ancak sözleşmeye uygun kullanma dolayısıyla meydana gelen eskimelerden ve bozulmalardan sorumlu değildir. Boya-badana yapma zorunluluğu getirilmesi kiracı aleyhine kanuna aykırı bir yükümlülüktür.",
+    "suggestion": "Kiracı kiralananı ne durumda teslim almışsa sözleşme bitiminde o durumda geri vermekle yükümlüdür; ancak kiracı, sözleşmeye uygun kullanma dolayısıyla meydana gelen olağan eskime ve bozulmalardan sorumlu tutulamaz."
+  },
+  {
+    "source": "yargitay_derleme: Özel 6",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      349
+    ],
+    "explanation": "TBK madde 349 uyarınca aile konutu olarak kiralanan taşınmazlarda kiracı, eşinin açık rızası olmadıkça kira sözleşmesini feshedemez. Eşin rızasını bertaraf eden sözleşme maddesi kanunun emredici hükmüne aykırıdır.",
+    "suggestion": "Kiralananın aile konutu olması durumunda kiracı, eşinin açık rızası olmadıkça kira sözleşmesini feshedemez."
+  },
+  {
+    "source": "yargitay_derleme: Özel 7",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "green",
+    "cited_articles": [
+      349
+    ],
+    "explanation": "Bu madde TBK madde 349/3 hükmüne tamamen uygundur. Kiracı olmayan eş kira ilişkisine taraf olduğunu bildirirse fesih bildirimlerinin her iki eşe ayrı ayrı yapılması kanuni bir zorunluluktur.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 8",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      355
+    ],
+    "explanation": "TBK madde 355 gereğince gereksinim sebebiyle tahliye sağlandığında kiraya veren taşınmazı haklı sebep olmaksızın 3 yıl geçmedikçe eski kiracıdan başkasına kiralayamaz; aksi halde tazminat ödemekle yükümlüdür. Kiracının tazminat hakkını ortadan kaldıran düzenleme kanuna aykırıdır.",
+    "suggestion": "Kiraya veren, gereksinim amacıyla kiralananın boşaltılmasını sağladığında, haklı sebep olmaksızın kiralananı üç yıl geçmedikçe eski kiracısından başkasına kiralayamaz; aksi takdirde eski kiracısına son kira yılında ödenmiş olan bir yıllık kira bedelinden az olmamak üzere tazminat ödemekle yükümlüdür."
+  },
+  {
+    "source": "yargitay_derleme: Özel 9",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "green",
+    "cited_articles": [
+      323
+    ],
+    "explanation": "TBK madde 323 uyarınca kiracı, kiraya verenin yazılı rızasını almadıkça kira ilişkisini başkasına devredemez. Madde düzenlemesi kanun hükmü ile tam bir uyum içindedir.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 10",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "green",
+    "cited_articles": [
+      322
+    ],
+    "explanation": "TBK madde 322/2 uyarınca konut ve çatılı işyeri kiralarında kiracı, kiraya verenin yazılı rızası olmadıkça kiralananı başkasına kiralayamaz ve kullanım hakkını devredemez. Madde kanun hükmüne uygundur.",
+    "suggestion": ""
+  },
+  {
+    "source": "yargitay_derleme: Özel 11",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      340
+    ],
+    "explanation": "Konut kiralarında sözleşmenin kurulması veya sürdürülmesi, kiracının yararı olmaksızın kiralananın kullanımıyla doğrudan ilişkisi olmayan bir borç altına girmesine bağlanamaz. Bu tür bağlantılı sözleşmeler Türk Borçlar Kanunu'nun 340. maddesi uyarınca geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 12",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "green",
+    "cited_articles": [
+      325
+    ],
+    "explanation": "Sözleşme maddesi, Türk Borçlar Kanunu'nun 325. maddesine tam uyum sağlamaktadır. Kiracının erken tahliye halinde makul süre boyunca kira bedelinden sorumlu olacağı düzenlemesi kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 13",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Konut kiralarında kiraya veren, sözleşme süresinin bitimine dayanarak tek taraflı fesih veya tahliye talep edemez. Türk Borçlar Kanunu'nun 347. maddesi uyarınca kiracı bildirimde bulunmadıkça sözleşme kendiliğinden bir yıl uzar.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 14",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 347. maddesine göre kiracının fesih bildirimini sözleşme bitiminden en az 15 gün önce yapması yeterlidir. Sürenin 2 ay önceden bildirim şeklinde kiracı aleyhine uzatılması kanuna aykırıdır.",
+    "suggestion": "Kiracı, sözleşme süresinin bitiminden en az on beş gün önce yazılı bildirimde bulunmadıkça sözleşme aynı koşullarla bir yıl uzamış sayılır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 15",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "green",
+    "cited_articles": [
+      347
+    ],
+    "explanation": "Düzenleme, Türk Borçlar Kanunu'nun 347. maddesinde kiracıya tanınan 15 gün önceden bildirim hakkı ile tamamen örtüşmektedir ve kanuna uygundur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 16",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      348
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 348. maddesi uyarınca konut kiralarında fesih bildiriminin geçerliliği kesin olarak yazılı şekilde yapılmasına bağlıdır. Telefon veya kısa mesajla yapılan fesih bildirimleri hukuken geçersizdir.",
+    "suggestion": "Fesih bildirimlerinin geçerliliği, yazılı şekilde yapılmasına bağlıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 17",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      351
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 351. maddesine göre yeni malik kiracıyı 1 ay içinde hemen çıkaramaz; kendisinin veya yakınlarının ihtiyacı varsa durumu 1 ay içinde yazılı bildirip ancak 6 ay sonra açacağı dava yoluyla tahliye isteyebilir.",
+    "suggestion": "Kiralananı sonradan edinen yeni malik, kendisi, eşi, altsoyu, üstsoyu veya kanun gereği bakmakla yükümlü olduğu diğer kişiler için konut gereksinimi sebebiyle kullanma zorunluluğu varsa, edinme tarihinden başlayarak bir ay içinde durumu kiracıya yazılı olarak bildirmek koşuluyla, kira sözleşmesini altı ay sonra açacağı bir davayla sona erdirebilir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 18",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "green",
+    "cited_articles": [
+      310
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 310. maddesi uyarınca taşınmazın el değiştirmesi durumunda yeni malik kendiliğinden kira sözleşmesinin tarafı olur. Madde kanun hükmüyle tam uyumludur.",
+    "suggestion": null
+  },
+  {
+    "source": "yargitay_derleme: Özel 19",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      343
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 343. maddesi gereğince kira sözleşmelerinde kira bedelinin belirlenmesi dışında kiracı aleyhine hiçbir değişiklik yapılamaz. Kiraya verenin şartları tek taraflı değiştirme yetkisi hukuken geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 20",
+    "label": "risky",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      315
+    ],
+    "explanation": "Kira bedeli ödenmediğinde sözleşme kendiliğinden fesholmaz. Türk Borçlar Kanunu'nun 315. maddesine göre kiraya verenin kiracıya yazılı olarak en az 30 gün süre verip ödenmezse feshedeceğini ihtar etmesi zorunludur.",
+    "suggestion": "Kiracı, muaccel olan kira bedelini veya yan gideri ödemezse, kiraya veren kiracıya yazılı olarak en az otuz gün süre verip, bu sürede de ifa etmeme durumunda sözleşmeyi feshedeceğini bildirebilir."
+  },
+  {
+    "source": "yargitay_derleme: Özel 21",
+    "label": "ambiguous",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "red",
+    "cited_articles": [
+      343,
+      345
+    ],
+    "explanation": "Türk Borçlar Kanunu'nun 345. maddesi uyarınca kira bedelinin belirlenmesine ilişkin dava her zaman açılabilir. Kanunun 343. maddesi gereğince de kira sözleşmelerinde kiracı aleyhine değişiklik yapılması yasaktır, bu nedenle dava hakkından önceden feragat edilmesine ilişkin sözleşme hükmü geçersizdir.",
+    "suggestion": "Bu madde sözleşmeden çıkarılmalıdır."
+  },
+  {
+    "source": "yargitay_derleme: Özel 22",
+    "label": "compliant",
+    "model": "gemini-3.6-flash",
+    "model_version": "gemini-3.6-flash",
+    "prompt_version": 6,
+    "config": "low-t0-s42-run3",
+    "contract_seconds": 10.1,
+    "risk": "green",
+    "cited_articles": [
+      345
+    ],
+    "explanation": "Madde metni, Türk Borçlar Kanunu'nun 345. maddesinde düzenlenen kira bedelinin tespiti davası açma süresi ve mahkeme kararının yeni dönemden itibaren geçerli olma şartları ile tam uyumludur.",
+    "suggestion": ""
   }
 ]
