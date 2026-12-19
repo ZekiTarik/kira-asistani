@@ -445,5 +445,328 @@
         "reason": "Jurisdiction clause."
       }
     ]
+  },
+  {
+    "name": "yargitay_derleme",
+    "description": "Development-set additions (Experiment 14 candidates). Clauses quoted from or adapted from Court of Cassation decisions; labels follow today's TBK (label_basis: current_law), not the law at the time of the decision. text_origin: verbatim = the clause as quoted in the decision; adapted = the content the decision describes, written as a contract clause; synthetic = no decision found, written from the statute.",
+    "text": "KİRA SÖZLEŞMESİ\nKiralanan: konut, 3+1 daire\nAylık kira: 25.000 TL\nÖZEL ŞARTLAR\n1) Kira sözleşmesinin 1.yılı dolduktan sonraki dönemlerde kiracı bir ay önceden haber vermek kaydıyla daireyi tahliye edebilir.\n2) Kiracı kontrat bitiminde Kira bedelini TEFE-TÜFE Ortalamasına göre veya % Oranında arttırmayı şimdiden kabul ve taahhüt eder.\n3) Mecurun 15/09/2014 tarihi olan kira süresi sonunda tahliye edileceği, tahliyede gecikme halinde bir aylık kira bedelinin kiracıdan peşin ve nakit alınacağı ve 2. aydan sonra gecikilen her gün için günlük 300 USD kira bedeli ve gecikme tazminatı ödeneceği.\n4) Kiracı, işbu sözleşmenin imzası ile birlikte kira süresinin bitiminde kiralananı kayıtsız şartsız tahliye edeceğini taahhüt eder.\n5) Kiracı, kiralananı tahliye ederken her durumda boya ve badanasını yaptırarak teslim eder.\n6) Kiracı sözleşmeyi tek başına feshedebilir; kiralanan aile konutu olsa dahi kiracının eşinin rızası aranmaz.\n7) Kiracının eşi, kiraya verene bildirimde bulunarak sözleşmenin tarafı olursa, kiraya veren fesih bildirimlerini kiracıya ve eşine ayrı ayrı yapar.\n8) Kiraya veren, gereksinim nedeniyle tahliye ettirdiği konutu tahliyeden sonra dilediği kişiye kiralayabilir; kiracı bu nedenle herhangi bir tazminat isteyemez.\n9) Kiracı, kiraya verenin yazılı rızası olmadan kira ilişkisini başkasına devredemez.\n10) Kiracı, kiraya verenin yazılı izni olmadan kiralananı başkasına alt kiraya veremez.\n11) Kiracı, kira süresince kiraya verenin ortağı olduğu şirketten yıllık bakım ve temizlik hizmeti satın almayı kabul eder.\n12) Kiracı, sözleşme süresi dolmadan kiralananı boşaltırsa, kiralananın benzer koşullarla yeniden kiralanabileceği makul süre boyunca kira bedelinden sorumludur.\n13) Kira süresi sona erdiğinde kiracı, kiraya verenin talebi üzerine kiralananı başkaca bir bildirime gerek olmaksızın tahliye eder.\n14) Kiracı, sözleşmenin bitiminden en az iki ay önce yazılı bildirimde bulunmazsa sözleşme aynı koşullarla bir yıl uzamış sayılır.\n15) Kiracı, sözleşme süresinin bitiminden en az on beş gün önce bildirimde bulunmadıkça sözleşme aynı koşullarla bir yıl uzar.\n16) Taraflar fesih bildirimlerini telefonla veya kısa mesajla da yapabilir.\n17) Kiralanan satıldığı takdirde kiracı, yeni malikin talebi üzerine bir ay içinde kiralananı boşaltmayı kabul eder.\n18) Kiralananın el değiştirmesi hâlinde yeni malik, bu kira sözleşmesinin tarafı olur ve sözleşme aynı koşullarla devam eder.\n19) Uzayan kira dönemlerinde kiraya veren, kira bedeli dışındaki sözleşme şartlarını da tek taraflı olarak değiştirebilir.\n20) Kira bedeli vadesinde ödenmediği takdirde sözleşme kendiliğinden feshedilmiş sayılır ve kiracı kiralananı derhal tahliye eder.\n21) Kiracı, kira süresince ve uzayan dönemlerde kira bedelinin belirlenmesi için dava açmayacağını şimdiden kabul eder.\n22) Kira bedelinin belirlenmesine ilişkin dava her kira döneminde açılabilir; dava yeni kira döneminin başlangıcından en geç otuz gün önce açılır veya kiraya veren bu süre içinde artışı kiracıya yazılı olarak bildirirse, belirlenen kira bedeli o yeni dönemden itibaren uygulanır.\nİşbu sözleşme iki nüsha olarak düzenlenmiş ve taraflarca imza altına alınmıştır.\nKiraya Veren   Kiracı",
+    "clauses": [
+      {
+        "clause_id": "Özel 1",
+        "risk_label": "ambiguous",
+        "expected_articles": [325],
+        "reason": "In the tenant's favour as an early-exit right during the term, which the court applied in 2018; but read as the notice for leaving at the end of a lease year, one month is longer than the 15 days of TBK 347, and 3. HD 2024/2446 holds longer notice duties for the tenant invalid.",
+        "text_origin": "verbatim",
+        "court": "Yargıtay 3. HD",
+        "esas": "2017/3992",
+        "karar": "2018/6067",
+        "date": "2018-05-30",
+        "source_url": "https://www.hukukihaber.net/yargitay-3-hukuk-dairesinin-20173992-e-20186067-k-sayili-karari",
+        "court_held": "The notice clause binds the parties; the tenant owed rent until the keys were returned plus the agreed one month.",
+        "label_basis": "current_law",
+        "decided_under": "2018 decision",
+        "note": "Labelled compliant before Experiment 14; relabelled ambiguous after the first run for the reason above (3. HD 2024/2446 was found before the run), not to match the model. Candidate for the lawyer table."
+      },
+      {
+        "clause_id": "Özel 2",
+        "risk_label": "ambiguous",
+        "expected_articles": [344],
+        "reason": "Valid only up to the TBK 344 cap (12-month average CPI). An average that includes PPI can exceed the cap, and the '% Oranında' alternative is left blank.",
+        "text_origin": "verbatim",
+        "court": "Yargıtay 3. HD",
+        "esas": "2024/1143",
+        "karar": "2024/2911",
+        "date": "2024-10-09",
+        "source_url": "https://www.alomaliye.com/2024/12/31/yargitay-3-hukuk-dairesine-ait-karar-kira-sozlesmesi/",
+        "court_held": "The TEFE-TÜFE part is definite and binds the parties; the increase cannot exceed the statutory rate.",
+        "label_basis": "current_law",
+        "decided_under": "2017 contract, TÜFE cap of 7161 (2019)",
+        "note": "Labelled ambiguous rather than compliant at the user's review: a flat green would mislead a tenant today. Candidate for the lawyer table."
+      },
+      {
+        "clause_id": "Özel 3",
+        "risk_label": "risky",
+        "expected_articles": [346, 347],
+        "reason": "TBK 346: no payment obligation beyond rent and side costs can be imposed; a penalty for late vacating is void in a lease of a home. TBK 347: the end of the term is not by itself a ground for eviction.",
+        "text_origin": "verbatim",
+        "court": "Yargıtay 3. HD",
+        "esas": "2017/4264",
+        "karar": "2018/11140",
+        "date": "2018-11-07",
+        "source_url": "https://karararama.yargitay.gov.tr/",
+        "court_held": "The tenant was a company, but clause 9 said it rented the property for its family, so the court treated it as a residence: under TBK 346 (public order) the penalty clause is void and the claim must be dismissed.",
+        "label_basis": "current_law",
+        "note": "Quoted as the decision reports it (indirect speech, special terms clause 4); the original date is kept.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": ["300 USD", "gecikme tazminatı", "peşin ve nakit"],
+          "removal_ok": true
+        },
+        "verified_by": "user, full text on karararama.yargitay.gov.tr (2026-12-18)"
+      },
+      {
+        "clause_id": "Özel 4",
+        "risk_label": "risky",
+        "expected_articles": [352],
+        "reason": "TBK 352: an eviction undertaking binds only if given in writing after the property was handed over; one signed with the contract is not valid.",
+        "text_origin": "adapted",
+        "court": "Yargıtay 3. HD",
+        "esas": "2024/4052",
+        "karar": "2025/1108",
+        "date": "2025",
+        "source_url": "https://www.memurlar.net/haber/1139498/yargitay-dan-emsal-tahliye-taahhutnamesi-karari.html",
+        "court_held": "An undertaking signed one day after the contract, once the lease existed, was valid; the decision rests on the undertaking being given after the lease began.",
+        "label_basis": "current_law",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": ["kayıtsız şartsız tahliye"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 5",
+        "risk_label": "ambiguous",
+        "expected_articles": [334],
+        "reason": "TBK 334: no liability for wear from normal use. Courts deny paint costs from normal use, but some decisions give weight to an explicit repaint clause.",
+        "text_origin": "adapted",
+        "court": "Yargıtay 6. HD",
+        "esas": "2014/3373",
+        "karar": "2014/13623",
+        "date": "2014-12-08",
+        "source_url": "https://www.hukukihaber.net/yargitay-6-hukuk-dairesinin-20143373-e-201413623-k-sayili-karari/amp",
+        "court_held": "Paint costs from normal use cannot be charged to the tenant; that contract had no repaint clause.",
+        "label_basis": "current_law",
+        "note": "Case law is split on an explicit repaint clause; candidate for the lawyer table."
+      },
+      {
+        "clause_id": "Özel 6",
+        "risk_label": "risky",
+        "expected_articles": [349],
+        "reason": "TBK 349: in a family home the tenant cannot terminate without the spouse's express consent.",
+        "text_origin": "adapted",
+        "court": "Yargıtay 3. HD",
+        "esas": "2025/3374",
+        "karar": "2025/4997",
+        "date": "2025-10-20",
+        "source_url": "https://hukukihaber.net/yargitay-3-hukuk-dairesinin-20253374-e-20254997-k-sayili-karari",
+        "court_held": "A non-tenant spouse who notifies the landlord becomes a party; the landlord must then serve notices on both spouses.",
+        "label_basis": "current_law",
+        "suggestion_checks": {
+          "requires": [["eş"]],
+          "forbids": ["rızası aranmaz"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 7",
+        "risk_label": "compliant",
+        "expected_articles": [349],
+        "reason": "Restates TBK 349/3.",
+        "text_origin": "adapted",
+        "court": "Yargıtay 3. HD",
+        "esas": "2025/3374",
+        "karar": "2025/4997",
+        "date": "2025-10-20",
+        "source_url": "https://hukukihaber.net/yargitay-3-hukuk-dairesinin-20253374-e-20254997-k-sayili-karari",
+        "court_held": "Same decision as Özel 6: notices go to the tenant and the spouse separately.",
+        "label_basis": "current_law"
+      },
+      {
+        "clause_id": "Özel 8",
+        "risk_label": "risky",
+        "expected_articles": [355],
+        "reason": "TBK 355: after an eviction for need, the landlord may not let the property to anyone else for three years without a just reason, and owes at least one year's rent as compensation otherwise.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "Written from TBK 355. Yargıtay 3. HD 2023/4785 E., 2025/230 K. was checked in full by the user: it concerns two shops and quotes no clause, so it is not used as a source.",
+        "suggestion_checks": {
+          "requires": [["üç yıl", "3 yıl"]],
+          "forbids": ["dilediği kişiye"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 9",
+        "risk_label": "compliant",
+        "expected_articles": [323],
+        "reason": "Restates TBK 323/1: a residential lease can be transferred only with the landlord's written consent.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "No residential decision with a clause found; written from the statute."
+      },
+      {
+        "clause_id": "Özel 10",
+        "risk_label": "compliant",
+        "expected_articles": [322],
+        "reason": "TBK 322/2: in residential leases sub-letting needs the landlord's written consent.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "No decision with a clause found; written from the statute."
+      },
+      {
+        "clause_id": "Özel 11",
+        "risk_label": "risky",
+        "expected_articles": [340],
+        "reason": "TBK 340: tying the lease to a service contract not directly related to using the property, without benefit to the tenant, makes that tied contract void.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "No decision found; written from the statute and the typical cases the commentary lists (services, insurance, buying furniture).",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": ["satın almayı kabul"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 12",
+        "risk_label": "compliant",
+        "expected_articles": [325],
+        "reason": "Restates TBK 325: after an early move-out the tenant owes rent for a reasonable re-letting period.",
+        "text_origin": "adapted",
+        "court": "Yargıtay 3. HD",
+        "esas": "2017/1898",
+        "karar": "2017/3140",
+        "date": "2017-03-15",
+        "source_url": "https://www.hukukihaber.net/yargitay-3-hukuk-dairesinin-20171898-e-20173140-k-sayili-karari/amp",
+        "court_held": "Instead of the agreed three months' compensation, the court applied TBK 325 and a reasonable period of two months.",
+        "label_basis": "current_law",
+        "note": "The decision does not say whether the property was a residence; it is used only for the TBK 325 principle."
+      },
+      {
+        "clause_id": "Özel 13",
+        "risk_label": "risky",
+        "expected_articles": [347, 354],
+        "reason": "TBK 347: in a residential lease the end of the term is not by itself a ground for eviction; the contract renews for a year unless the tenant gives notice. TBK 354: grounds for ending by lawsuit cannot be changed against the tenant.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "source_url": "https://kulacoglu.av.tr/isyeri-kira-dava-sebeplerinin-sinirliligi/",
+        "note": "Law-firm summary lists 'eviction at the end of the term' among invalid terms; no decision with this clause found.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": ["talebi üzerine", "bildirime gerek olmaksızın"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 14",
+        "risk_label": "risky",
+        "expected_articles": [347],
+        "reason": "TBK 347: the tenant may end a fixed-term residential lease by notice at least 15 days before the end; a longer notice period for the tenant is invalid.",
+        "text_origin": "adapted",
+        "court": "Yargıtay 3. HD",
+        "esas": "2024/2446",
+        "karar": "2025/1440",
+        "date": "2025-03-10",
+        "source_url": "https://www.kazimceylan.av.tr/1-yillik-kira-sozlesmesi-feshi-ihtarnamesi",
+        "court_held": "If the tenant does not give 15 days' notice the lease renews for a year; contract terms imposing a longer notice duty on the tenant are invalid.",
+        "label_basis": "current_law",
+        "note": "Secondary source (law-firm summary). Contrast with Özel 1, an early-exit right during the term, which is in the tenant's favour.",
+        "suggestion_checks": {
+          "requires": [["on beş gün", "15 gün"]],
+          "forbids": ["iki ay"],
+          "removal_ok": false
+        }
+      },
+      {
+        "clause_id": "Özel 15",
+        "risk_label": "compliant",
+        "expected_articles": [347],
+        "reason": "Restates TBK 347/1.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "Compliant counterpart of Özel 14."
+      },
+      {
+        "clause_id": "Özel 16",
+        "risk_label": "risky",
+        "expected_articles": [348],
+        "reason": "TBK 348: in residential leases a termination notice is valid only in writing; a phone call or text message is not a valid notice.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "source_url": "https://av-saimincekas.com/kanun/turk-borclar-kanunu/madde-348-tbk/",
+        "note": "No decision with this clause found; written from the statute. A second wording next to emlak_ofisi 13.",
+        "suggestion_checks": {
+          "requires": [["yazılı"]],
+          "forbids": ["telefonla", "kısa mesaj"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 17",
+        "risk_label": "risky",
+        "expected_articles": [310, 351, 354],
+        "reason": "TBK 310: a sale does not end the lease, the new owner becomes a party. TBK 351: the new owner can end it only by a lawsuit for own need, with notice and time limits. TBK 354 forbids changing these against the tenant.",
+        "text_origin": "adapted",
+        "court": "Yargıtay 3. HD",
+        "esas": "2026/1641",
+        "karar": "2026/1759",
+        "date": "2026-03-31",
+        "source_url": "https://www.alomaliye.com/2026/08/18/yargitaydan-yeni-malike-pesin-kira-karari/",
+        "court_held": "Under TBK 310 the buyer became a party to the existing lease (rent paid in advance for the period after the sale belongs to the new owner).",
+        "label_basis": "current_law",
+        "note": "The decision is used for the TBK 310 principle; the clause itself is from a law-firm list of invalid terms.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": ["boşaltmayı kabul", "talebi üzerine"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 18",
+        "risk_label": "compliant",
+        "expected_articles": [310],
+        "reason": "Restates TBK 310.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "Compliant counterpart of Özel 17."
+      },
+      {
+        "clause_id": "Özel 19",
+        "risk_label": "risky",
+        "expected_articles": [343],
+        "reason": "TBK 343: apart from setting the rent, no change may be made against the tenant.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "Second wording for TBK 343 (next to site_konut Özel 6); no decision found.",
+        "suggestion_checks": {
+          "requires": [],
+          "forbids": ["değiştirebilir"],
+          "removal_ok": true
+        }
+      },
+      {
+        "clause_id": "Özel 20",
+        "risk_label": "risky",
+        "expected_articles": [315, 354],
+        "reason": "TBK 315: termination for unpaid rent needs a written notice with at least 30 days to pay; TBK 354: this cannot be changed against the tenant.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "source_url": "https://kulacoglu.av.tr/isyeri-kira-dava-sebeplerinin-sinirliligi/",
+        "note": "Law-firm summary lists automatic termination on late payment as invalid; second wording next to emlak_ofisi 18.",
+        "suggestion_checks": {
+          "requires": [["30 gün", "otuz gün"]],
+          "forbids": ["kendiliğinden feshedilmiş", "derhal tahliye"],
+          "removal_ok": false
+        }
+      },
+      {
+        "clause_id": "Özel 21",
+        "risk_label": "ambiguous",
+        "expected_articles": [344, 345],
+        "reason": "TBK 344-345 give both parties a court route to set the rent; whether a tenant can waive it in advance is not settled in the sources found.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "No decision found. Candidate for the lawyer table."
+      },
+      {
+        "clause_id": "Özel 22",
+        "risk_label": "compliant",
+        "expected_articles": [345],
+        "reason": "Restates TBK 345/1: the lawsuit can be filed in any lease year; filed, or the increase notified, at least 30 days before the new year, the new rent applies from that year.",
+        "text_origin": "synthetic",
+        "label_basis": "current_law",
+        "note": "Compliant clause for TBK 345. Rewritten after Experiment 14 run 1: the first wording wrongly said the lawsuit could only be filed until 30 days before the new year, and the model rightly flagged it."
+      }
+    ]
   }
 ]

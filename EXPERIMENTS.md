@@ -367,3 +367,20 @@ Overall accuracy per run: 67–70 / 73 (68.4 on average). Risk detection: 28/28 
 - site_konut Genel 1: the known retrieval miss. TBK 301 is not among the candidates, so the answer cites no article.
 
 **Decision:** Grounding is reported in every evaluation from now on. Both clauses go to the targeted fixes; the grounding of Genel 14 is also on the list for the lawyer.
+
+## Experiment 14: Development set extended to 100 clauses
+
+**Question:** The 78 clauses cover some mandatory TBK rules with one wording and others not at all. Do the results hold on rules and wordings the set did not have?
+
+**Setup:** A fourth contract, `yargitay_derleme`, with 22 clauses: 11 risky, 7 compliant, 4 ambiguous. It adds TBK 310, 322, 323, 340, 345, 349 and 355, a second wording for 315, 343, 347, 348 and 354, and compliant counterparts to measure false alarms. Every clause records where it comes from: 3 are quoted from Court of Cassation decisions (one checked in full on karararama.yargitay.gov.tr), 7 are adapted from what a decision describes, 12 are written from the statute (`text_origin`). Labels follow the law today (`label_basis`), not the law when a decision was made. Two decisions were dropped after reading them in full: one concerned shops, the other a company tenant.
+
+**Result:**
+
+- Run 1 (first labels): risky 11/11, compliant 6/8. The two false alarms were our mistakes, not the model's:
+  - Özel 22 was meant to restate TBK 345 but wrongly limited the lawsuit to 30 days before the new lease year. The model flagged it in run 1 and passed the same text in run 2. The clause was rewritten.
+  - Özel 1 (leave after the first year with one month's notice) was labelled compliant. The model cited the 15-day notice of TBK 347; a 2025 decision found before the run (3. HD 2024/2446) holds longer notice duties for the tenant invalid. Relabelled ambiguous, as a label change made after seeing a run, and added to the lawyer's list.
+- Run 3 (corrected set): risky 11/11, compliant 7/7, cites an expected article 18/18. All 100 clauses: risky 39/39, compliant 42/44, out of scope 6/8, overall 87/91, cites an expected article 81/83.
+- Suggestions: 34/34 risky clauses flagged with a suggestion. Two failed checks (Özel 17, Özel 19) were checks that were too strict: the suggestions restate the law (TBK 351's one-month notice; "cannot be changed against the tenant"). After fixing the checks, all three runs pass 34/34.
+- New in run 3: site_konut Genel 1 was labelled out of scope. TBK 301 is still missing from its candidates, and now the miss changes the label too.
+
+**Decision:** The development set stays at about 100 clauses: a clean, reviewed set is worth more than a large one, and more clauses would not change the model, since nothing is trained on them. Next: retrieval for TBK 301 and 354, then the lawyer's answers. Özel 22 shows why the held-out set must come from real contracts and be labelled by people: clauses written by the AI that tunes the prompts can be wrong.
