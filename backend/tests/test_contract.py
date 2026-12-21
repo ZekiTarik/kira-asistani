@@ -220,3 +220,21 @@ def test_a_home_that_may_not_be_used_as_a_workplace_is_not_a_commercial_lease():
 
 def test_one_commercial_word_is_not_enough():
     assert not looks_like_commercial_lease("Site aidatı KDV dahil olarak kiracı tarafından ödenir.")
+
+
+
+# ---------- how many articles are retrieved per clause (Experiment 15) ----------
+
+def test_each_clause_gets_the_configured_number_of_candidate_articles(monkeypatch):
+    asked = []
+
+    class RecordingRetriever:
+        def search_many(self, sentences, k=5, *, quick=False, save_to_cache=True):
+            asked.append(k)
+            return [[] for _ in sentences]
+
+    monkeypatch.setattr(contract, "analyze_clauses_batch",
+                        lambda items, **options: ({i["clause_id"]: fake_analysis() for i in items}, "model-a"))
+    contract.analyze_contract(numbered_contract(3), RecordingRetriever())
+
+    assert asked == [contract.CANDIDATE_ARTICLES] and contract.CANDIDATE_ARTICLES == 5

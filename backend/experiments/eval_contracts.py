@@ -66,6 +66,8 @@ def parse_args():
     parser.add_argument("--temperature", type=float, default=gemini_client.TEMPERATURE,
     help="sampling temperature (Experiment 12); the model default if omitted")
     parser.add_argument("--seed", type=int, default=gemini_client.SEED, help="fixed sampling seed (Experiment 12)")
+    parser.add_argument("--candidates", type=int, default=contract_module.CANDIDATE_ARTICLES,
+                        help="TBK articles retrieved per clause (Experiment 15)")
     parser.add_argument("--run", type=int, default=1, help="repeat number, to measure consistency (Experiment 10)")
     parser.add_argument("--show-only", action="store_true", help="show saved results without calling the API")
     parser.add_argument("--split-only", action="store_true", help="only check clause splitting (no API call)")
@@ -85,6 +87,8 @@ def config_name(args):
         parts.append(f"t{args.temperature:g}")
     if args.seed is not None:
         parts.append(f"s{args.seed}")
+    if args.candidates != 5:  # every result before Experiment 15 used 5 candidate articles
+        parts.append(f"k{args.candidates}")
     if args.run > 1:
         parts.append(f"run{args.run}")
     return "-".join(parts)
@@ -125,6 +129,7 @@ def main():
     gemini_client.SEED = args.seed
     contract_module.BATCH_SIZE = args.batch_size
     contract_module.MAX_PARALLEL_BATCHES = args.parallel
+    contract_module.CANDIDATE_ARTICLES = args.candidates
 
     results = load_results()
 

@@ -119,15 +119,17 @@ class LawRetriever:
             vectors = embed(texts, "document")
         self.chunk_vectors = vectors
 
-    def _top_articles(self, query_vector, k):
-        """Finds the articles closest to a query vector. An article scores as its best paragraph."""
+    def rank_articles(self, query_vector):
+        """All article numbers, closest to a query vector first. An article scores as its best paragraph."""
         scores = self.chunk_vectors @ query_vector
         article_scores = {}
         for chunk, score in zip(self.chunks, scores):
             no = chunk["article_no"]
             article_scores[no] = max(score, article_scores.get(no, -1.0))
-        best = sorted(article_scores, key=article_scores.get, reverse=True)[:k]
-        return [self.articles[no] for no in best]
+        return sorted(article_scores, key=article_scores.get, reverse=True)
+
+    def _top_articles(self, query_vector, k):
+        return [self.articles[no] for no in self.rank_articles(query_vector)[:k]]
 
     def search(self, sentence, k=5):
         """Returns the k articles closest to a single sentence."""
