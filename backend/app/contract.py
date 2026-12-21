@@ -21,6 +21,11 @@ BATCH_SIZE = 10  # Number of clauses evaluated per request.
 
 MAX_PARALLEL_BATCHES = 3  # Batches sent to the model at the same time (a 29-clause contract = 3 batches).
 
+# TBK articles retrieved per clause. 7 would put an expected article in front of the model for all 92
+# development clauses (5: 89/92), but more candidates made the model more critical: 6 and 7 added
+# false alarms and scored lower overall in every run (Experiment 15).
+CANDIDATE_ARTICLES = 5
+
 logger = logging.getLogger("kira_asistani.contract")
 
 class ContractTooLong(ValueError):
@@ -215,7 +220,7 @@ def analyze_contract(
             return _unmasked(clauses, results, masker), model_version
     
     candidate_lists = retriever.search_many(
-        [c["text"] for c in clauses], quick=quick, save_to_cache=cache_queries
+        [c["text"] for c in clauses], k=CANDIDATE_ARTICLES, quick=quick, save_to_cache=cache_queries
     )
     for clause, candidates in zip(clauses, candidate_lists):
         clause["articles"] = candidates

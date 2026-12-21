@@ -384,3 +384,26 @@ Overall accuracy per run: 67–70 / 73 (68.4 on average). Risk detection: 28/28 
 - New in run 3: site_konut Genel 1 was labelled out of scope. TBK 301 is still missing from its candidates, and now the miss changes the label too.
 
 **Decision:** The development set stays at about 100 clauses: a clean, reviewed set is worth more than a large one, and more clauses would not change the model, since nothing is trained on them. Next: retrieval for TBK 301 and 354, then the lawyer's answers. Özel 22 shows why the held-out set must come from real contracts and be labelled by people: clauses written by the AI that tunes the prompts can be wrong.
+
+## Experiment 15: More candidate articles per clause?
+
+**Question:** Site_konut Genel 1 is labelled out of scope because TBK 301 is not among its 5 candidate articles. Would more candidates fix such misses without other costs?
+
+**Setup:** `experiments/retrieval_recall.py` ranks all TBK articles for each labelled clause from the query vectors cached by earlier runs, with no API call. Then the 100 clauses were analysed with 6 and 7 candidates (`--candidates`) and compared with run 3 of Experiment 14 (5 candidates).
+
+**Result:**
+
+- Retrieval: an expected article is among the first 5 candidates for 89 of 92 clauses, the first 6 for 91, the first 7 for all 92. The three misses (site_konut Genel 1: TBK 301, emlak_ofisi 25: TBK 316, yargitay_derleme Özel 1: TBK 325) rank 6th or 7th.
+- Template Genel 14 is not a retrieval problem: TBK 341 ranks 3rd, yet the model cites 315/316.
+- Analysis:
+
+| Candidates         | Risky detected | Compliant, no false alarm | Out of scope | Overall |
+| ------------------ | -------------- | ------------------------- | ------------ | ------- |
+| 5 (Exp. 14, run 3) | 39/39          | 42/44                     | 6/8          | 87/91   |
+| 6, run 1           | 39/39          | 41/44                     | 5/8          | 85/91   |
+| 6, run 2           | 39/39          | 39/44                     | 6/8          | 84/91   |
+| 7                  | 39/39          | 37/44                     | 6/8          | 82/91   |
+
+- With 6 or 7 candidates, site_konut Genel 1 was right in every run, but new false alarms appeared: the model flags more clauses when it sees more articles. Example: with TBK 346 among 6 candidates, the stamp-duty clause (template Özel 7) was red in both runs.
+
+**Decision:** Stay at 5 (`CANDIDATE_ARTICLES = 5`). The rule set before the 6-candidate runs was to switch only if both runs fixed Genel 1 and averaged at most one clause below 87/91; they averaged 84.5. A first rule written before the first 6-candidate run checked only false alarms and missed the out-of-scope drop, so a second run was added before deciding. Site_konut Genel 1 remains a known retrieval miss. More context is not always better: retrieval and false alarms pull in opposite directions.
