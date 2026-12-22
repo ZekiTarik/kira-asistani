@@ -238,3 +238,44 @@ def test_each_clause_gets_the_configured_number_of_candidate_articles(monkeypatc
     contract.analyze_contract(numbered_contract(3), RecordingRetriever())
 
     assert asked == [contract.CANDIDATE_ARTICLES] and contract.CANDIDATE_ARTICLES == 5
+
+
+
+
+# ---------- real templates found by the stress test (Experiment 16) ----------
+
+def test_signature_lines_between_pages_are_not_sections():
+    # PDF templates repeat "KİRAYA VEREN KİRACI" and a page number at the foot of every page.
+    text = (
+        "GENEL KOŞULLAR\n1- Kiracı özenle kullanır.\nKİRAYA VEREN KİRACI\n2/4\n"
+        "2- Kira ayın 5'inde ödenir.\nKİRA SÖZLEŞMESİ ÖZEL ŞARTLARI\n1. Kiracı kedi besleyebilir."
+    )
+    clauses = split_into_clauses(text)
+    assert [c["clause_id"] for c in clauses] == ["Genel 1", "Genel 2", "Özel 1"]
+    assert clauses[0]["text"] == "Kiracı özenle kullanır."
+
+
+def test_a_number_carried_over_to_a_new_line_is_not_a_clause_start():
+    text = "1- Kiracı alt kiraya veremez (TBK m. 322–\n323).\n2- Kira ayın 5'inde ödenir."
+    clauses = split_into_clauses(text)
+    assert [c["clause_id"] for c in clauses] == ["1", "2"]
+    assert clauses[0]["text"] == "Kiracı alt kiraya veremez (TBK m. 322– 323)."
+
+
+def test_numbered_upper_case_headings_are_sections_not_clauses():
+    text = (
+        "1. KİRALANAN TAŞINMAZ\nİl / İlçe ..........\n4. ÖZEL HÜKÜMLER\n"
+        "1. Kullanım: Kiracı özenle kullanır.\n2. Devir: Kiracı devredemez.\n5. TARAFLARIN İMZALARI\n"
+        "Düzenleme tarihi: ..... / ..... / .....\nKİRAYA VEREN KİRACI"
+    )
+    clauses = split_into_clauses(text)
+    assert [c["clause_id"] for c in clauses] == ["Özel 1", "Özel 2"]
+    assert clauses[-1]["text"] == "Devir: Kiracı devredemez."  # the signature part is not a clause
+
+
+def test_closing_statement_that_starts_with_a_comma_is_left_out():
+    text = (
+        "1- Kiracı özenle kullanır.\n"
+        "İşbu, on sekiz genel ve on özel koşuldan oluşan sözleşmeyi iki nüsha olarak imzaladık."
+    )
+    assert split_into_clauses(text)[-1]["text"] == "Kiracı özenle kullanır."

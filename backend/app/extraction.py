@@ -73,9 +73,10 @@ def _text_from_docx(data):
     """Reads paragraphs and tables in document order (some templates put clauses in tables)."""
     document = Document(io.BytesIO(data))
     lines = []
+    list_counters = {}  # Word list id -> last number shown
     for element in document.element.body.iterchildren():
         if element.tag.endswith("}p"):
-            lines.append(Paragraph(element, document).text)
+            lines.append(_paragraph_text(Paragraph(element, document), list_counters))
         elif element.tag.endswith("}tbl"):
             for row in Table(element, document).rows:
                 cells = []
@@ -86,6 +87,42 @@ def _text_from_docx(data):
                 lines.append("  ".join(cells))
     return "\n".join(lines)
 
+
+def _paragraph_text(paragraph, list_counters):
+    """
+    The paragraph as the reader sees it. Word can show list numbers and capitals that are not in the
+    text itself: "1- " is written in front of a numbered list item, and text formatted as all capitals
+    is upper-cased, so the clause splitter finds the clause numbers and the section headings.
+    """
+    text = paragraph.text
+    if not text.strip():
+        return text
+    if _shown_in_capitals(paragraph):
+        text = text.replace("i", "İ").replace("ı", "I").upper()  # Turkish capitals: i -> İ, ı -> I
+    numbering = _list_numbering(paragraph)
+    if numbering is not None:
+        list_id, level = numbering
+        if level == 0:  # sub-items ("a)", "1.1") are left as they are
+            list_counters[list_id] = list_counters.get(list_id, 0) + 1
+            text = f"{list_counters[list_id]}- {text.strip()}"
+    return text
+
+
+def _list_numbering(paragraph):
+    """(list id, level) if Word shows the paragraph as a numbered list item, from itself or its style."""
+    for source in (paragraph._p, paragraph.style.element if paragraph.style is not None else None):
+        properties = source.pPr if source is not None else None
+        numbering = properties.numPr if properties is not None else None
+        if numbering is not None and numbering.numId is not None and numbering.numId.val != 0:
+            level = numbering.ilvl.val if numbering.ilvl is not None else 0
+            return numbering.numId.val, level
+    return None
+
+
+def _shown_in_capitals(paragraph):
+    runs = [run for run in paragraph.runs if run.text.strip()]
+    style_caps = paragraph.style is not None and paragraph.style.font.all_caps
+    return bool(runs) and all(run.font.all_caps or (run.font.all_caps is None and style_caps) for run in runs)
 
 def _text_from_txt(data):
     # Old Windows editors may save Turkish text as cp1254 instead of UTF-8.
