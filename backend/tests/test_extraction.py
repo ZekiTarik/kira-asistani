@@ -91,3 +91,21 @@ def test_too_large_file_is_rejected():
 def test_corrupt_file_gets_a_clear_message():
     with pytest.raises(ExtractionError, match="okunamadı"):
         extract_text("bozuk.docx", b"this is not a docx file")
+
+
+
+def test_docx_keeps_word_list_numbers_and_capitals_formatting():
+    # Many Word templates number clauses with Word's list feature, so the numbers are not part of the
+    # text, and type headings in lower case shown as capitals. The splitter needs both.
+    document = Document()
+    document.add_paragraph().add_run("genel koşullar").font.all_caps = True
+    document.add_paragraph("Kiracı, kiralananı özenle kullanmak zorundadır.", style="List Number")
+    document.add_paragraph("Kiracı alt kiraya veremez.", style="List Number")
+    buffer = io.BytesIO()
+    document.save(buffer)
+
+    assert extract_text("sozlesme.docx", buffer.getvalue()).split("\n") == [
+        "GENEL KOŞULLAR",
+        "1- Kiracı, kiralananı özenle kullanmak zorundadır.",
+        "2- Kiracı alt kiraya veremez.",
+    ]

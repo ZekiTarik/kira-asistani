@@ -87,7 +87,7 @@ INLINE_CLAUSE_START = re.compile(r"(?<=[.;:])\s+(\d+)\s*[-.)–]\s*(?=[A-ZÇĞİ
 
 # The closing statement of a contract: "İşbu Sözleşme; 21 genel ve 8 özel koşuldan ibaret olup ...
 # 2 nüsha olarak imza altına alınmıştır." It is followed by the signature lines.
-CLOSING_START = re.compile(r"^[İI]ş\s?bu\s+sözleşme\b", re.IGNORECASE)
+CLOSING_START = re.compile(r"^[İI]ş\s?bu(?:\s+sözleşme\b|\s*,)", re.IGNORECASE)  # also "İşbu, on sekiz genel ..."
 CLOSING_WORDS = re.compile(r"imza|nüsha", re.IGNORECASE)
 
 
@@ -98,13 +98,26 @@ SIGNATURE_LINE = re.compile(
 )
 
 
+# A page number at the foot of a PDF page: "2/4", "2 / 4".
+PAGE_NUMBER = re.compile(r"^\d+\s*/\s*\d+$")
+
+# Words that name a part of a contract, also inside a longer heading: "KİRA SÖZLEŞMESİ ÖZEL ŞARTLARI".
+SECTION_WORDS = ("GENEL", "ÖZEL", "EK", "İLAVE")
+
+
 def _section_name(heading):
     """
-    "GENEL KOŞULLAR" -> "Genel". Turkish-aware: Python's lower() turns "İ" into "i" plus a
-    combining dot (so "KİRA" would read "Ki̇ra"), and "I" into "i" instead of "ı".
+    "GENEL KOŞULLAR" -> "Genel", "KİRA SÖZLEŞMESİ ÖZEL ŞARTLARI" -> "Özel". Turkish-aware: Python's
+    lower() turns "İ" into "i" plus a combining dot (so "KİRA" would read "Ki̇ra"), and "I" into "i".
     """
-    word = heading.split()[0]
+    words = heading.split()
+    word = next((w for w in words if w in SECTION_WORDS), words[0])
     return word[0] + turkish_lower(word[1:])
+
+
+def _is_heading(text):
+    """An upper-case heading such as "GENEL KOŞULLAR" or, after a number, "KİRALANAN TAŞINMAZ"."""
+    return text.isupper() and len(text) < 60 and not text.endswith(".")
 
 def _is_closing_statement(lines, i):
     """True if lines[i] starts the closing statement (checked together with the next two lines)."""
@@ -144,17 +157,24 @@ def split_into_clauses(text):
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     for i, line in enumerate(lines):
         match = CLAUSE_START.match(line)
-        if match:
+        if match and match.group(2).startswith((".", ",", ";", ":", ")")):
+            match = None  # "323)." is the end of "(TBK m. 322–" carried over to a new line
+        if SIGNATURE_LINE.match(line) or PAGE_NUMBER.match(line):
+            continue  # "KİRAYA VEREN   KİRACI" and "2/4" under a clause or at the foot of a page
+        if match and _is_heading(match.group(2)):
+            # "4. ÖZEL HÜKÜMLER" heads a part, it is no clause. What follows until the next clause
+            # (form fields, "5. TARAFLARIN İMZALARI" and the signatures) is not part of the last clause.
+            section = _section_name(match.group(2))
+            in_closing = True
+        elif match:
             in_closing = False
             number = int(match.group(1))
             clause_id = f"{section} {number}".strip()
             clauses.append({"clause_id": clause_id, "number": number, "text": match.group(2)})
-        elif line.isupper() and len(line) < 60:
-            in_closing = False
-            if "SÖZLEŞME" not in line:  # "KİRA SÖZLEŞMESİ" is the document title, not a section
+        elif _is_heading(line):
+            # "KİRA SÖZLEŞMESİ" is the document title, not a section; "KİRA SÖZLEŞMESİ ÖZEL ŞARTLARI" is one.
+            if "SÖZLEŞME" not in line or any(w in SECTION_WORDS for w in line.split()):
                 section = _section_name(line)  # "GENEL KOŞULLAR" -> "Genel"
-        elif SIGNATURE_LINE.match(line):
-            continue  # "Kiraya Veren   Kiracı" under the last clause
         elif in_closing:
             continue  # rest of the closing statement and the signature lines
         elif clauses and _is_closing_statement(lines, i):

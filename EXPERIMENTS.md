@@ -407,3 +407,22 @@ Overall accuracy per run: 67–70 / 73 (68.4 on average). Risk detection: 28/28 
 - With 6 or 7 candidates, site_konut Genel 1 was right in every run, but new false alarms appeared: the model flags more clauses when it sees more articles. Example: with TBK 346 among 6 candidates, the stamp-duty clause (template Özel 7) was red in both runs.
 
 **Decision:** Stay at 5 (`CANDIDATE_ARTICLES = 5`). The rule set before the 6-candidate runs was to switch only if both runs fixed Genel 1 and averaged at most one clause below 87/91; they averaged 84.5. A first rule written before the first 6-candidate run checked only false alarms and missed the out-of-scope drop, so a second run was added before deciding. Site_konut Genel 1 remains a known retrieval miss. More context is not always better: retrieval and false alarms pull in opposite directions.
+
+## Experiment 16: Do real contract files split into the right clauses?
+
+**Question:** The development set is typed text. Real users upload Word and PDF templates from the internet. Does the clause splitter read them correctly?
+
+**Setup:** 11 files downloaded from template websites: 4 different templates, most as both PDF and Word, plus one old `.doc`. They are kept outside the repository (they belong to those sites) and are not used for the held-out set. New `experiments/split_check.py` reads every file in a folder as the website does and prints the clause ids it would analyze, with no API call.
+
+**Result before the fix:**
+
+- The most common template saved as Word (3 files) split into 8 pieces instead of 28: Word's list numbering is not part of the paragraph text, and the "özel koşullar" heading is typed in lower case and only shown as capitals.
+- A PDF template repeats "KİRAYA VEREN KİRACI" at the foot of every page; it was read as a section heading, so the special terms became "Kiraya 1–12". Its heading "KİRA SÖZLEŞMESİ ÖZEL ŞARTLARI" was skipped as a document title.
+- "(TBK m. 322–" broken across lines made "323)." look like clause 323.
+- Numbered headings such as "1. KİRALANAN TAŞINMAZ" and "5. TARAFLARIN İMZALARI" were read as clauses, giving ids like "1 (2)" and signature lines inside the last clause.
+
+**Fix:** Word list numbers and capitals formatting are written into the extracted text; signature and page-number lines are skipped before any heading check; a number followed by punctuation is not a clause start; a numbered upper-case line is a section heading; a heading that contains GENEL, ÖZEL, EK or İLAVE names the section even inside "KİRA SÖZLEŞMESİ ÖZEL ŞARTLARI".
+
+**Result after the fix:** All 10 readable files split as printed: the common template into Genel 1–18 and Özel 1–10, the modern template and its furnished version into Genel 1–16 and Özel 1–12, the "Konut / Çatılı İşyeri" template into Özel 1–15. The `.doc` file is refused with a message to save it as `.docx`. The three development contracts split exactly as before, so earlier results stay valid.
+
+**Decision:** Clause splitting is checked on real files before any change to it is merged. The development set alone would not have found these errors: it has no Word list numbering, page footers or broken lines.
