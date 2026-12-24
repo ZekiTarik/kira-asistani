@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 
+import { initialRisks, startsOpen, toggleRisk, visibleClauses } from "@/lib/report";
 import { RISK_META, RISK_ORDER } from "@/lib/risk";
 import type { AnalyzeResponse, ClauseResult, Risk } from "@/lib/types";
 
-type Filter = Risk | "all";
-
 export default function ContractReport({ result, isSample }: { result: AnalyzeResponse; isSample: boolean }) {
-  const [filter, setFilter] = useState<Filter>("all");
   const { clauses, summary } = result;
-  const visible = filter === "all" ? clauses : clauses.filter((c) => c.risk === filter);
+  const [shown, setShown] = useState<Set<Risk>>(() => initialRisks(summary));
+  const levels = RISK_ORDER.filter((risk) => summary[risk] > 0);
+  const visible = visibleClauses(clauses, shown);
+  const hiddenCount = clauses.length - visible.length;
+  const showingAll = levels.every((risk) => shown.has(risk));
 
   return (
     <section aria-labelledby="report-title" className="mt-16">
@@ -18,6 +20,7 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
         {isSample ? "Örnek sözleşmenin raporu" : "Sözleşmenizin raporu"}
       </h2>
       <p className="mt-3 max-w-2xl text-lg text-ink-soft">{summarySentence(clauses.length, summary)}</p>
+      <SummaryBar summary={summary} total={clauses.length} />
 
       {result.fallback_used && (
         <p
@@ -41,22 +44,47 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
         </p>
       )}
 
-      <div role="group" aria-label="Maddeleri filtrele" className="mt-6 flex flex-wrap gap-2">
-        <FilterButton active={filter === "all"} onClick={() => setFilter("all")}>
-          Tümü <span className="text-ink-soft">{clauses.length}</span>
-        </FilterButton>
-        {RISK_ORDER.filter((risk) => summary[risk] > 0).map((risk) => (
-          <FilterButton key={risk} active={filter === risk} onClick={() => setFilter(risk)}>
-            {RISK_META[risk].label} <span className="text-ink-soft">{summary[risk]}</span>
+      {/* Stays at the top of the screen while the reader scrolls, so the filter is always at hand. */}
+      <div className="sticky top-0 z-10 -mx-2 mt-6 bg-paper/95 px-2 py-3 backdrop-blur-sm">
+        <div role="group" aria-label="Gösterilecek maddeler" className="flex flex-wrap gap-2">
+          <FilterButton active={showingAll} onClick={() => setShown(new Set(levels))}>
+            Tümü <span className="text-ink-soft">{clauses.length}</span>
           </FilterButton>
-        ))}
+          {levels.map((risk) => (
+            <FilterButton
+              key={risk}
+              active={!showingAll && shown.has(risk)}
+              onClick={() => setShown(showingAll ? new Set([risk]) : toggleRisk(shown, risk))}
+            >
+              {RISK_META[risk].label} <span className="text-ink-soft">{summary[risk]}</span>
+            </FilterButton>
+          ))}
+        </div>
+        {hiddenCount > 0 && (
+          <p className="mt-2 text-sm text-ink-soft">
+            {hiddenCount} madde gizli.{" "}
+            <button
+              type="button"
+              onClick={() => setShown(new Set(levels))}
+              className="text-stamp underline underline-offset-2 hover:text-stamp-dark"
+            >
+              Tümünü göster
+            </button>
+          </p>
+        )}
       </div>
 
-      <ol className="mt-6 border border-rule bg-sheet">
-        {visible.map((clause) => (
-          <ClauseRow key={clause.clause_id} clause={clause} />
-        ))}
-      </ol>
+      {visible.length > 0 ? (
+        <ol className="mt-3 border border-rule bg-sheet">
+          {visible.map((clause) => (
+            <ClauseRow key={clause.clause_id} clause={clause} />
+          ))}
+        </ol>
+      ) : (
+        <p className="mt-3 border border-dashed border-rule bg-sheet px-5 py-6 text-ink-soft">
+          Görmek istediğiniz madde türünü yukarıdan seçin.
+        </p>
+      )}
 
       <p className="mt-4 max-w-2xl text-sm text-ink-soft">{result.disclaimer}</p>
     </section>
@@ -70,6 +98,19 @@ function summarySentence(total: number, summary: Record<Risk, number>) {
   );
   if (summary.yellow > 0) parts.push(`${summary.yellow} madde dikkat istiyor.`);
   return parts.join(" ");
+}
+
+// One bar split by level, so the shape of the contract is visible at a glance.
+// Hidden from screen readers: the sentence above already says the same thing.
+function SummaryBar({ summary, total }: { summary: Record<Risk, number>; total: number }) {
+  if (total === 0) return null;
+  return (
+    <div aria-hidden="true" className="mt-4 flex h-2 max-w-2xl gap-0.5 overflow-hidden rounded-full">
+      {RISK_ORDER.filter((risk) => summary[risk] > 0).map((risk) => (
+        <span key={risk} className={RISK_META[risk].fill} style={{ width: `${(summary[risk] / total) * 100}%` }} />
+      ))}
+    </div>
+  );
 }
 
 function FilterButton({
@@ -97,34 +138,65 @@ function FilterButton({
 
 function ClauseRow({ clause }: { clause: ClauseResult }) {
   const meta = RISK_META[clause.risk];
-  return (
-    <li className="grid gap-x-10 gap-y-4 border-b border-rule px-5 py-7 last:border-b-0 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-      {/* The clause itself, marked like on paper: a pen stroke in the margin and on the text. */}
-      <div className={`self-start border-l-[3px] pl-4 ${meta.bar}`}>
-        <p className="text-sm text-ink-soft">{clause.clause_id}</p>
-        <p
-          className={`mt-1 font-serif text-[1.0625rem] leading-8 ${clause.risk === "out_of_scope" ? "text-ink-soft" : ""}`}
-        >
-          <span className={meta.pen}>{clause.text}</span>
-        </p>
-      </div>
+  const [open, setOpen] = useState(() => startsOpen(clause.risk));
+  const panelId = `madde-${clause.clause_id.replace(/\s+/g, "-")}`;
 
-      {/* The margin note (şerh). */}
-      <aside className="md:border-l md:border-dotted md:border-rule md:pl-6">
-        <p className={`text-sm font-semibold ${meta.text}`}>{meta.label}</p>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed">{clause.explanation}</p>
-        {clause.suggestion && <Suggestion text={clause.suggestion} />}
-        {clause.cited_articles.map((article) => (
-          <details key={article.article_no} className="group mt-3 text-sm">
-            <summary className="cursor-pointer text-stamp hover:text-stamp-dark">
-              TBK {article.article_no}: {article.title}
-            </summary>
-            <p className="mt-2 whitespace-pre-line border-l-2 border-rule pl-3 font-serif leading-relaxed text-ink-soft">
-              {article.text}
-            </p>
-          </details>
-        ))}
-      </aside>
+  return (
+    <li className="border-b border-rule last:border-b-0">
+      {/* The card's header: always visible, and the button that opens or closes the card. */}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-start gap-4 px-5 py-4 text-left hover:bg-paper/60 sm:px-8"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-baseline gap-x-3 text-sm">
+            <span className="text-ink-soft">{clause.clause_id}</span>
+            <span className={`font-semibold ${meta.text}`}>{meta.label}</span>
+          </span>
+          {!open && <span className="mt-1 block truncate font-serif text-ink-soft">{clause.text}</span>}
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          className={`mt-0.5 h-5 w-5 shrink-0 text-ink-soft transition-transform ${open ? "rotate-180" : ""}`}
+        >
+          <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </button>
+
+      <div
+        id={panelId}
+        hidden={!open}
+        className="grid gap-x-10 gap-y-4 px-5 pb-7 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"
+      >
+        {/* The clause itself, marked like on paper: a pen stroke in the margin and on the text. */}
+        <div className={`self-start border-l-[3px] pl-4 ${meta.bar}`}>
+          <p
+            className={`font-serif text-[1.0625rem] leading-8 ${clause.risk === "out_of_scope" ? "text-ink-soft" : ""}`}
+          >
+            <span className={meta.pen}>{clause.text}</span>
+          </p>
+        </div>
+
+        {/* The margin note (şerh). */}
+        <aside className="md:border-l md:border-dotted md:border-rule md:pl-6">
+          <p className="text-[0.9375rem] leading-relaxed">{clause.explanation}</p>
+          {clause.suggestion && <Suggestion text={clause.suggestion} />}
+          {clause.cited_articles.map((article) => (
+            <details key={article.article_no} className="group mt-3 text-sm">
+              <summary className="cursor-pointer text-stamp hover:text-stamp-dark">
+                TBK {article.article_no}: {article.title}
+              </summary>
+              <p className="mt-2 whitespace-pre-line border-l-2 border-rule pl-3 font-serif leading-relaxed text-ink-soft">
+                {article.text}
+              </p>
+            </details>
+          ))}
+        </aside>
+      </div>
     </li>
   );
 }
