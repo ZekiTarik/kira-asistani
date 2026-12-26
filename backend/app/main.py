@@ -1,5 +1,5 @@
 """
-Kira Asistanı API.
+Kiracı Kalkanı API.
 Run locally (from the backend folder):  fastapi dev app/main.py
 Interactive documentation:              http://127.0.0.1:8000/docs
 """
@@ -169,7 +169,7 @@ def client_ip(request: Request):
 limiter = Limiter(key_func=client_ip)
 
 # The title appears on the auto-generated documentation page (/docs).
-app = FastAPI(title="Kira Asistanı API", lifespan=lifespan)
+app = FastAPI(title="Kiracı Kalkanı API", lifespan=lifespan)
 app.state.limiter = limiter
 app.add_middleware(
     CORSMiddleware,
@@ -226,7 +226,7 @@ def analyze(request: Request, body: AnalyzeRequest):
         raise HTTPException(
             status_code=422,
             detail=(
-                "Bu metin bir kira sözleşmesine benzemiyor. Kira Asistanı yalnızca konut kira "
+                "Bu metin bir kira sözleşmesine benzemiyor. Kiracı Kalkanı yalnızca konut kira "
                 "sözleşmelerini inceler; kira sözleşmenizin metnini yapıştırın ya da dosyasını yükleyin."
             ),
         )

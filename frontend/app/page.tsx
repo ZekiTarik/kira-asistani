@@ -37,7 +37,7 @@ export default function Home() {
       </p>
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
         <Link href="/" className="font-serif text-xl font-semibold tracking-tight">
-          Kira Asistanı
+          Kiracı Kalkanı
         </Link>
         <nav className="flex gap-6 text-sm">
           <a href="#nasil-calisir" className="hover:text-stamp">
@@ -83,9 +83,9 @@ export default function Home() {
             ))}
           </ol>
           <p className="mt-12 max-w-2xl leading-relaxed text-ink-soft">
-            Kira Asistanı öncelikle kiracılar için tasarlandı: imzalamadan önce hangi maddeleri sorgulamanız gerektiğini
-            gösterir. Ev sahipleri de sözleşmelerinde kanunla çelişen, yani mahkemede geçersiz sayılabilecek bir madde
-            olup olmadığını görmek için kullanabilir.
+            Kiracı Kalkanı öncelikle kiracılar için tasarlandı: imzalamadan önce hangi maddeleri sorgulamanız
+            gerektiğini gösterir. Ev sahipleri de sözleşmelerinde kanunla çelişen, yani mahkemede geçersiz sayılabilecek
+            bir madde olup olmadığını görmek için kullanabilir.
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
             Kanun metni Resmî Gazete’de yayımlanan haliyle{" "}
@@ -100,7 +100,7 @@ export default function Home() {
 
       <footer className="border-t border-rule">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
-          <p>Kira Asistanı hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın.</p>
+          <p>Kiracı Kalkanı hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın.</p>
           <div className="flex gap-6">
             <Link href="/gizlilik" className="hover:text-stamp">
               Gizlilik

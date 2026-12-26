@@ -16,7 +16,7 @@ const albertSans = Albert_Sans({
   subsets: ["latin", "latin-ext"],
 });
 
-const TITLE = "Kira Asistanı: Konut kira sözleşmenizi kanunla karşılaştırın";
+const TITLE = "Kiracı Kalkanı: Konut kira sözleşmenizi kanunla karşılaştırın";
 const DESCRIPTION =
   "Ev kiralarken imzalayacağınız sözleşmenin maddelerini Türk Borçlar Kanunu ile karşılaştırır, kanuna aykırı olanları işaretler ve yerine ne yazılabileceğini gösterir.";
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "/",
-    siteName: "Kira Asistanı",
+    siteName: "Kiracı Kalkanı",
     locale: "tr_TR",
     type: "website",
   },

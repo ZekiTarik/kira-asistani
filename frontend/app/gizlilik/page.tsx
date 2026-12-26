@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Gizlilik: Kira Asistanı",
-  description: "Kira Asistanı'na yapıştırdığınız ya da yüklediğiniz sözleşme metnine ne olduğunu açıklar.",
+  title: "Gizlilik: Kiracı Kalkanı",
+  description: "Kiracı Kalkanı'na yapıştırdığınız ya da yüklediğiniz sözleşme metnine ne olduğunu açıklar.",
 };
 
 // What happens to the user's text, step by step, in the order it happens.
@@ -18,7 +18,7 @@ const FLOW = [
   },
   {
     title: "Gizlenmiş metin Google’a gönderilir",
-    text: "Maddeleri kanunla karşılaştırmak için gizlenmiş metin Google’ın Gemini yapay zekâ servisine gönderilir. Kira Asistanı Gemini’nin ücretli katmanını kullanır; Google’ın şartlarına göre bu katmanda gönderilen içerik Google ürünlerini geliştirmek için kullanılmaz, yalnızca kötüye kullanımı tespit etmek için sınırlı bir süre kayıt altında tutulur.",
+    text: "Maddeleri kanunla karşılaştırmak için gizlenmiş metin Google’ın Gemini yapay zekâ servisine gönderilir. Kiracı Kalkanı Gemini’nin ücretli katmanını kullanır; Google’ın şartlarına göre bu katmanda gönderilen içerik Google ürünlerini geliştirmek için kullanılmaz, yalnızca kötüye kullanımı tespit etmek için sınırlı bir süre kayıt altında tutulur.",
   },
   {
     title: "Diske hiçbir şey yazılmaz",
@@ -30,12 +30,12 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 pt-10 pb-24">
       <Link href="/" className="font-serif text-xl font-semibold tracking-tight">
-        Kira Asistanı
+        Kiracı Kalkanı
       </Link>
 
       <h1 className="mt-12 font-serif text-4xl font-semibold tracking-tight">Verileriniz nereye gidiyor?</h1>
       <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-        Kira Asistanı bir teknik demodur. Aşağıda, yapıştırdığınız ya da yüklediğiniz sözleşmeye sırasıyla ne olduğunu
+        Kiracı Kalkanı bir teknik demodur. Aşağıda, yapıştırdığınız ya da yüklediğiniz sözleşmeye sırasıyla ne olduğunu
         anlatıyoruz.
       </p>
 
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
       </section>
 
       <p className="mt-14 text-sm text-ink-soft">
-        Kira Asistanı hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın.{" "}
+        Kiracı Kalkanı hukuki tavsiye değildir. Önemli kararlar için bir avukata danışın.{" "}
         <Link href="/" className="text-stamp underline underline-offset-4">
           Ana sayfaya dön
         </Link>
