@@ -1,4 +1,4 @@
-// The hero's live example: clauses from a real template contract, marked up the way a lawyer
+// The hero's live example: sample clauses, marked up the way a lawyer
 // marks a paper contract. It also works as the legend for the three pens used in the report.
 // On page load the pens draw, then the margin notes appear (the page's single orchestrated
 // animation; disabled when the visitor prefers reduced motion).
@@ -66,8 +66,7 @@ export default function SpecimenSheet() {
         ))}
       </div>
       <figcaption className="border-t border-rule px-6 py-3 text-sm text-ink-soft sm:px-8">
-        Gerçek bir matbu kira sözleşmesinden alınmış maddeler. Kırmızı: kanuna aykırı, sarı: dikkat edilmeli, yeşil:
-        kanuna uygun.
+        Örnek maddeler. Kırmızı: kanuna aykırı, sarı: dikkat edilmeli, yeşil: kanuna uygun.
       </figcaption>
     </figure>
   );

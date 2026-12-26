@@ -1,4 +1,6 @@
-# Kira Asistanı
+# Kiracı Kalkanı
+
+> Formerly _Kira Asistanı_. The repository and the service addresses keep the old name.
 
 [![CI](https://github.com/ZekiTarik/kira-asistani/actions/workflows/ci.yml/badge.svg)](https://github.com/ZekiTarik/kira-asistani/actions/workflows/ci.yml)
 
@@ -140,7 +142,7 @@ The law text comes from the official legislation portal [mevzuat.gov.tr](https:/
 
 ## Türkçe özet
 
-Kira Asistanı, konut kira sözleşmelerindeki riskli maddeleri yapay zekâyla tespit eden, her uyarıyı
+Kiracı Kalkanı, konut kira sözleşmelerindeki riskli maddeleri yapay zekâyla tespit eden, her uyarıyı
 Türk Borçlar Kanunu'nun ilgili maddesine dayandıran ve kanuna uygun bir ifade öneren bir web
 uygulamasıdır. Kişisel veriler maskelendikten sonra sözleşme maddelere bölünür, her madde için ilgili
 kanun maddeleri anlamsal aramayla bulunur ve yapay zekâ yalnızca bu maddelere dayanarak değerlendirme
