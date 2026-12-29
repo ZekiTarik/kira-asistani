@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import { initialRisks, startsOpen, toggleRisk, visibleClauses } from "@/lib/report";
+import CorrectionsPrint from "@/components/CorrectionsPrint";
+import { correctionsFileName, initialRisks, startsOpen, toggleRisk, visibleClauses } from "@/lib/report";
 import { RISK_META, RISK_ORDER } from "@/lib/risk";
 import type { AnalyzeResponse, ClauseResult, Risk } from "@/lib/types";
 
@@ -21,6 +22,19 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
       </h2>
       <p className="mt-3 max-w-2xl text-lg text-ink-soft">{summarySentence(clauses.length, summary)}</p>
       <SummaryBar summary={summary} total={clauses.length} />
+
+      {summary.red + summary.yellow > 0 && (
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={saveCorrections}
+            className="rounded-full bg-stamp px-5 py-2.5 text-sm font-semibold text-sheet hover:bg-stamp-dark"
+          >
+            Düzeltme önerilerini PDF olarak kaydet
+          </button>
+          <p className="text-sm text-ink-soft">Açılan pencerede hedef olarak “PDF olarak kaydet”i seçin.</p>
+        </div>
+      )}
 
       {result.fallback_used && (
         <p
@@ -87,8 +101,19 @@ export default function ContractReport({ result, isSample }: { result: AnalyzeRe
       )}
 
       <p className="mt-4 max-w-2xl text-sm text-ink-soft">{result.disclaimer}</p>
+
+      {summary.red + summary.yellow > 0 && <CorrectionsPrint result={result} isSample={isSample} />}
     </section>
   );
+}
+
+// Opens the browser's print window, where the reader picks "Save as PDF".
+// The page title becomes the suggested file name, so it is swapped for the print and restored after.
+function saveCorrections() {
+  const pageTitle = document.title;
+  document.title = correctionsFileName(new Date());
+  window.addEventListener("afterprint", () => (document.title = pageTitle), { once: true });
+  window.print();
 }
 
 function summarySentence(total: number, summary: Record<Risk, number>) {

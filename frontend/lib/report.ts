@@ -28,3 +28,16 @@ export function toggleRisk(shown: Set<Risk>, risk: Risk): Set<Risk> {
 export function startsOpen(risk: Risk): boolean {
   return NEEDS_ATTENTION.includes(risk);
 }
+
+// The clauses that go into the corrections PDF: the ones to fix or question before signing.
+export function correctionClauses(clauses: ClauseResult[]): ClauseResult[] {
+  return clauses.filter((clause) => NEEDS_ATTENTION.includes(clause.risk));
+}
+
+// The name the browser offers when the PDF is saved. Browsers take it from the page title.
+// Dated so that several saved reports do not overwrite each other; plain letters for every file system.
+export function correctionsFileName(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `Kiraci-Kalkani-duzeltme-onerileri-${day}`;
+}

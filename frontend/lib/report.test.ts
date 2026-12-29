@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { initialRisks, startsOpen, toggleRisk, visibleClauses } from "./report";
+import { correctionClauses, correctionsFileName, initialRisks, startsOpen, toggleRisk, visibleClauses } from "./report";
 import type { ClauseResult, Risk } from "./types";
 
 function summary(red: number, yellow: number, green: number, outOfScope: number): Record<Risk, number> {
@@ -48,5 +48,23 @@ describe("startsOpen", () => {
     expect(startsOpen("yellow")).toBe(true);
     expect(startsOpen("green")).toBe(false);
     expect(startsOpen("out_of_scope")).toBe(false);
+  });
+});
+
+describe("correctionClauses", () => {
+  it("keeps the red and yellow clauses for the corrections PDF, in contract order", () => {
+    const clauses = [
+      clause("Genel 1", "green"),
+      clause("Genel 9", "red"),
+      clause("Genel 12", "out_of_scope"),
+      clause("Genel 13", "yellow"),
+    ];
+    expect(correctionClauses(clauses).map((c) => c.clause_id)).toEqual(["Genel 9", "Genel 13"]);
+  });
+});
+
+describe("correctionsFileName", () => {
+  it("names the PDF after the product and the local date, with no Turkish letters", () => {
+    expect(correctionsFileName(new Date(2026, 11, 26, 23, 30))).toBe("Kiraci-Kalkani-duzeltme-onerileri-2026-12-26");
   });
 });
