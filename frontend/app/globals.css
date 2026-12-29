@@ -105,3 +105,32 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Corrections PDF ---------- */
+
+/* The print view sits at the end of <body> and is never shown on screen. */
+#corrections-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  /* While a report is on the page, printing produces the corrections alone, not the web page. */
+  body:has(#corrections-print) {
+    background: white;
+  }
+
+  body:has(#corrections-print) > :not(#corrections-print) {
+    display: none !important;
+  }
+
+  #corrections-print {
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
